@@ -1,6 +1,6 @@
-// Plugin versions are centrally managed in settings.gradle.kts.
+// Plugin sürümleri burada açıkça tanımlanır; modül dosyaları bu sürümleri devralır.
 plugins {
-    id("com.android.application") apply false
-    id("org.jetbrains.kotlin.android") apply false
-    id("org.jetbrains.kotlin.plugin.compose") apply false
+    id("com.android.application") version "8.8.2" apply false
+    id("org.jetbrains.kotlin.android") version "2.4.0" apply false
+    id("org.jetbrains.kotlin.plugin.compose") version "2.4.0" apply false
 }
