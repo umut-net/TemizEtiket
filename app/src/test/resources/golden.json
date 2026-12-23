@@ -1,0 +1,2534 @@
+[
+ {
+  "name": "sade ekmek",
+  "text": "İçindekiler: Tam buğday unu, su, zeytinyağı, tuz, maya",
+  "meta": {
+   "verifiedIngredients": true
+  },
+  "expect": {
+   "score": 84,
+   "verdict": "safe",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "un",
+    "zeytinyagi",
+    "tamBugday",
+    "maya",
+    "tuz"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 5,
+   "naturalCount": 5,
+   "additiveCount": 0,
+   "percentCount": 0,
+   "nova": {
+    "group": 2,
+    "confidence": "düşük"
+   },
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [],
+   "columnMode": "unknown",
+   "nutrition": {
+    "energyKcal": null,
+    "energyKj": null,
+    "sugars": null,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": null,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 99,
+    "nutrition": null,
+    "processing": 94,
+    "overall": 84,
+    "category": "genel",
+    "caps": [],
+    "issues": [],
+    "positives": [
+     "Belirgin katkı maddesi tespit edilmedi",
+     "Temel gıda bileşenleri ağırlıklı"
+    ]
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "sade ekmek header only",
+  "text": "İçindekiler: Tam buğday unu, su, zeytinyağı, tuz, maya",
+  "meta": null,
+  "expect": {
+   "score": 84,
+   "verdict": "safe",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "un",
+    "zeytinyagi",
+    "tamBugday",
+    "maya",
+    "tuz"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 5,
+   "naturalCount": 5,
+   "additiveCount": 0,
+   "percentCount": 0,
+   "nova": {
+    "group": 2,
+    "confidence": "düşük"
+   },
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [],
+   "columnMode": "unknown",
+   "nutrition": {
+    "energyKcal": null,
+    "energyKj": null,
+    "sugars": null,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": null,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 99,
+    "nutrition": null,
+    "processing": 94,
+    "overall": 84,
+    "category": "genel",
+    "caps": [],
+    "issues": [],
+    "positives": [
+     "Belirgin katkı maddesi tespit edilmedi",
+     "Temel gıda bileşenleri ağırlıklı"
+    ]
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "büyük harf başlık",
+  "text": "İÇİNDEKİLER: BUĞDAY UNU, ŞEKER, PALM YAĞI, TUZ, KABARTMA TOZU",
+  "meta": null,
+  "expect": {
+   "score": 84,
+   "verdict": "safe",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "palmyagi",
+    "e500",
+    "un",
+    "seker",
+    "tuz"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 5,
+   "naturalCount": 3,
+   "additiveCount": 1,
+   "percentCount": 0,
+   "nova": {
+    "group": 2,
+    "confidence": "düşük"
+   },
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [],
+   "columnMode": "unknown",
+   "nutrition": {
+    "energyKcal": null,
+    "energyKj": null,
+    "sugars": null,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": null,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 97,
+    "nutrition": null,
+    "processing": 94,
+    "overall": 84,
+    "category": "genel",
+    "caps": [],
+    "issues": [
+     "1 dikkat bileşeni"
+    ],
+    "positives": [
+     "Temel gıda bileşenleri ağırlıklı"
+    ]
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "negasyon",
+  "text": "İçindekiler: şeker içermez, badem içermez, gluten içermez",
+  "meta": {
+   "verifiedIngredients": true
+  },
+  "expect": {
+   "score": 54,
+   "verdict": "risky",
+   "confidence": "yüksek",
+   "matchedIds": [],
+   "matchMethods": [],
+   "tokenCount": 3,
+   "naturalCount": 0,
+   "additiveCount": 0,
+   "percentCount": 0,
+   "nova": {
+    "group": 1,
+    "confidence": "düşük"
+   },
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [],
+   "columnMode": "unknown",
+   "nutrition": {
+    "energyKcal": null,
+    "energyKj": null,
+    "sugars": null,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": null,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 99,
+    "nutrition": null,
+    "processing": 99,
+    "overall": 54,
+    "category": "genel",
+    "caps": [],
+    "issues": [],
+    "positives": [
+     "Belirgin katkı maddesi tespit edilmedi"
+    ]
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "benzoat ailesi",
+  "text": "İçindekiler: Sodyum Benzoat, Benzoik Asit, E211",
+  "meta": {
+   "verifiedIngredients": true
+  },
+  "expect": {
+   "score": 84,
+   "verdict": "safe",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "e210"
+   ],
+   "matchMethods": [
+    "exact"
+   ],
+   "tokenCount": 3,
+   "naturalCount": 0,
+   "additiveCount": 1,
+   "percentCount": 0,
+   "nova": {
+    "group": 1,
+    "confidence": "düşük"
+   },
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [],
+   "columnMode": "unknown",
+   "nutrition": {
+    "energyKcal": null,
+    "energyKj": null,
+    "sugars": null,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": null,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 97,
+    "nutrition": null,
+    "processing": 99,
+    "overall": 84,
+    "category": "genel",
+    "caps": [],
+    "issues": [
+     "1 dikkat bileşeni"
+    ],
+    "positives": []
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "hurma fındık kakao",
+  "text": "Fındık (%36), Hurma Tozu, Shea Yağı, Süt tozu (Yağsız), Kakao Tozu (%68), Hindiba Kökü Lifi, Hindistan cevizi yağı",
+  "meta": {
+   "verifiedIngredients": true
+  },
+  "expect": {
+   "score": 84,
+   "verdict": "safe",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "hindistanCeviziYagi",
+    "hindibaLifi",
+    "kakaoTozu",
+    "hurma",
+    "sheaYagi",
+    "sutTozu",
+    "kuruyemis"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 7,
+   "naturalCount": 7,
+   "additiveCount": 0,
+   "percentCount": 2,
+   "nova": {
+    "group": 2,
+    "confidence": "düşük"
+   },
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [],
+   "columnMode": "unknown",
+   "nutrition": {
+    "energyKcal": null,
+    "energyKj": null,
+    "sugars": null,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": null,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 99,
+    "nutrition": null,
+    "processing": 94,
+    "overall": 84,
+    "category": "genel",
+    "caps": [],
+    "issues": [],
+    "positives": [
+     "Belirgin katkı maddesi tespit edilmedi",
+     "Temel gıda bileşenleri ağırlıklı",
+     "Bazı ana bileşenlerin oranı etikette belirtilmiş"
+    ]
+   },
+   "sectionFoundHeader": false,
+   "sectionConfidence": "orta"
+  }
+ },
+ {
+  "name": "doğal tatlandırıcılar",
+  "text": "İçindekiler: Bal, Hurma Tozu, Stevia, Pektin",
+  "meta": {
+   "verifiedIngredients": true
+  },
+  "expect": {
+   "score": 84,
+   "verdict": "safe",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "hurma",
+    "e440",
+    "e960",
+    "bal"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact",
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 4,
+   "naturalCount": 2,
+   "additiveCount": 2,
+   "percentCount": 0,
+   "nova": {
+    "group": 3,
+    "confidence": "orta"
+   },
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [],
+   "columnMode": "unknown",
+   "nutrition": {
+    "energyKcal": null,
+    "energyKj": null,
+    "sugars": null,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": null,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 98,
+    "nutrition": null,
+    "processing": 82,
+    "overall": 84,
+    "category": "genel",
+    "caps": [],
+    "issues": [],
+    "positives": []
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "english clean",
+  "text": "Ingredients: whole wheat flour, water, olive oil, salt, yeast",
+  "meta": {
+   "verifiedIngredients": true
+  },
+  "expect": {
+   "score": 84,
+   "verdict": "safe",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "un",
+    "tamBugday",
+    "zeytinyagi",
+    "maya",
+    "tuz"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 5,
+   "naturalCount": 5,
+   "additiveCount": 0,
+   "percentCount": 0,
+   "nova": {
+    "group": 2,
+    "confidence": "düşük"
+   },
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [],
+   "columnMode": "unknown",
+   "nutrition": {
+    "energyKcal": null,
+    "energyKj": null,
+    "sugars": null,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": null,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 99,
+    "nutrition": null,
+    "processing": 94,
+    "overall": 84,
+    "category": "genel",
+    "caps": [],
+    "issues": [],
+    "positives": [
+     "Belirgin katkı maddesi tespit edilmedi",
+     "Temel gıda bileşenleri ağırlıklı"
+    ]
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "english negation",
+  "text": "Ingredients: sugar free, no added sugar, without nuts",
+  "meta": {
+   "verifiedIngredients": true
+  },
+  "expect": {
+   "score": 54,
+   "verdict": "risky",
+   "confidence": "yüksek",
+   "matchedIds": [],
+   "matchMethods": [],
+   "tokenCount": 3,
+   "naturalCount": 0,
+   "additiveCount": 0,
+   "percentCount": 0,
+   "nova": {
+    "group": 1,
+    "confidence": "düşük"
+   },
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [],
+   "columnMode": "unknown",
+   "nutrition": {
+    "energyKcal": null,
+    "energyKj": null,
+    "sugars": null,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": null,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 99,
+    "nutrition": null,
+    "processing": 99,
+    "overall": 54,
+    "category": "genel",
+    "caps": [],
+    "issues": [],
+    "positives": [
+     "Belirgin katkı maddesi tespit edilmedi"
+    ]
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "ocr diacritic",
+  "text": "İçindekiler: aycicek yagi, bugday unu, tuz, maya",
+  "meta": {
+   "verifiedIngredients": true
+  },
+  "expect": {
+   "score": 84,
+   "verdict": "safe",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "aycicekyagi",
+    "un",
+    "maya",
+    "tuz"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact",
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 4,
+   "naturalCount": 4,
+   "additiveCount": 0,
+   "percentCount": 0,
+   "nova": {
+    "group": 2,
+    "confidence": "düşük"
+   },
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [],
+   "columnMode": "unknown",
+   "nutrition": {
+    "energyKcal": null,
+    "energyKj": null,
+    "sugars": null,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": null,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 99,
+    "nutrition": null,
+    "processing": 94,
+    "overall": 84,
+    "category": "genel",
+    "caps": [],
+    "issues": [],
+    "positives": [
+     "Belirgin katkı maddesi tespit edilmedi",
+     "Temel gıda bileşenleri ağırlıklı"
+    ]
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "cross language dup",
+  "text": "İçindekiler: E211, Sodyum Benzoat, Sodium Benzoate",
+  "meta": {
+   "verifiedIngredients": true
+  },
+  "expect": {
+   "score": 84,
+   "verdict": "safe",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "e210"
+   ],
+   "matchMethods": [
+    "exact"
+   ],
+   "tokenCount": 3,
+   "naturalCount": 0,
+   "additiveCount": 1,
+   "percentCount": 0,
+   "nova": {
+    "group": 1,
+    "confidence": "düşük"
+   },
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [],
+   "columnMode": "unknown",
+   "nutrition": {
+    "energyKcal": null,
+    "energyKj": null,
+    "sugars": null,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": null,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 97,
+    "nutrition": null,
+    "processing": 99,
+    "overall": 84,
+    "category": "genel",
+    "caps": [],
+    "issues": [
+     "1 dikkat bileşeni"
+    ],
+    "positives": []
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "kola",
+  "text": "İçindekiler: Su, Şeker, Karbondioksit, Fosforik Asit, Karamel, Aroma\nBesin Değerleri\n100 ml\nEnerji 42 kcal\nYağ 0 g\nDoymuş yağ 0 g\nŞekerler 10.6 g\nProtein 0 g\nTuz 0 g",
+  "meta": {
+   "productName": "Kola",
+   "categoryText": "gazli icecek",
+   "verifiedIngredients": true
+  },
+  "expect": {
+   "score": 35,
+   "verdict": "risky",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "e338",
+    "seker"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 6,
+   "naturalCount": 1,
+   "additiveCount": 1,
+   "percentCount": 0,
+   "nova": {
+    "group": 2,
+    "confidence": "düşük"
+   },
+   "nutriGrade": "C",
+   "nutriScore": 3,
+   "nutriConfidence": "orta-yüksek",
+   "nutritionFound": [
+    "energyKcal",
+    "sugars",
+    "fat",
+    "saturatedFat",
+    "salt",
+    "proteins"
+   ],
+   "columnMode": "100g-only",
+   "nutrition": {
+    "energyKcal": 42,
+    "energyKj": null,
+    "sugars": 10.6,
+    "fat": 0,
+    "saturatedFat": 0,
+    "salt": 0,
+    "proteins": 0,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 97,
+    "nutrition": 44,
+    "processing": 94,
+    "overall": 35,
+    "category": "icecek",
+    "caps": [
+     "Şekerli içecek kırmızı çizgisi"
+    ],
+    "issues": [
+     "1 dikkat bileşeni",
+     "Yüksek şeker"
+    ],
+    "positives": []
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "granola",
+  "text": "İçindekiler: Yulaf, kuru üzüm, fındık, hurma püresi, ayçiçek yağı",
+  "meta": {
+   "verifiedIngredients": true
+  },
+  "expect": {
+   "score": 84,
+   "verdict": "safe",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "aycicekyagi",
+    "kuruUzum",
+    "kuruyemis",
+    "hurma",
+    "yulaf"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 5,
+   "naturalCount": 5,
+   "additiveCount": 0,
+   "percentCount": 0,
+   "nova": {
+    "group": 2,
+    "confidence": "düşük"
+   },
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [],
+   "columnMode": "unknown",
+   "nutrition": {
+    "energyKcal": null,
+    "energyKj": null,
+    "sugars": null,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": null,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 99,
+    "nutrition": null,
+    "processing": 94,
+    "overall": 84,
+    "category": "genel",
+    "caps": [],
+    "issues": [],
+    "positives": [
+     "Belirgin katkı maddesi tespit edilmedi",
+     "Temel gıda bileşenleri ağırlıklı"
+    ]
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "bisküvi tablo 100g",
+  "text": "İçindekiler: Buğday unu, şeker, palm yağı, glikoz şurubu, kabartıcılar (E500, E503), tuz, emülgatör (soya lesitini), aroma vericiler\nBesin Değerleri\n100 g\nEnerji 480 kcal\nYağ 19 g\nDoymuş yağ 9 g\nŞekerler 24 g\nProtein 6 g\nLif 2 g\nTuz 0.8 g",
+  "meta": {
+   "productName": "Bisküvi",
+   "categoryText": "biskuvi",
+   "verifiedIngredients": true
+  },
+  "expect": {
+   "score": 40,
+   "verdict": "risky",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "aroma",
+    "glikozsurubu",
+    "palmyagi",
+    "e322",
+    "un",
+    "kabartici",
+    "seker",
+    "e500",
+    "tuz"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "morphology",
+    "exact",
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 9,
+   "naturalCount": 3,
+   "additiveCount": 4,
+   "percentCount": 0,
+   "nova": {
+    "group": 4,
+    "confidence": "orta"
+   },
+   "nutriGrade": "E",
+   "nutriScore": 20,
+   "nutriConfidence": "orta-yüksek",
+   "nutritionFound": [
+    "energyKcal",
+    "sugars",
+    "fat",
+    "saturatedFat",
+    "salt",
+    "proteins",
+    "fiber"
+   ],
+   "columnMode": "100g-only",
+   "nutrition": {
+    "energyKcal": 480,
+    "energyKj": null,
+    "sugars": 24,
+    "fat": 19,
+    "saturatedFat": 9,
+    "salt": 0.8,
+    "proteins": 6,
+    "fiber": 2
+   },
+   "breakdown": {
+    "cleanLabel": 86,
+    "nutrition": 34,
+    "processing": 62,
+    "overall": 40,
+    "category": "atıştırmalık",
+    "caps": [
+     "Yüksek şeker"
+    ],
+    "issues": [
+     "3 dikkat bileşeni",
+     "Yüksek şeker",
+     "Yüksek doymuş yağ"
+    ],
+    "positives": [
+     "Temel gıda bileşenleri ağırlıklı"
+    ]
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "çift sütun 100g ilk",
+  "text": "İçindekiler: Yulaf, bal, fındık\nBesin Değerleri\n100 g\t1 porsiyon\nEnerji 450 kcal\t90 kcal\nYağ 20 g\t4 g\nDoymuş yağ 8 g\t1.6 g\nŞekerler 15 g\t3 g\nProtein 8 g\t1.6 g\nLif 5 g\t1 g\nTuz 0.5 g\t0.1 g",
+  "meta": null,
+  "expect": {
+   "score": 73,
+   "verdict": "caution",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "kuruyemis",
+    "yulaf",
+    "bal"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 3,
+   "naturalCount": 3,
+   "additiveCount": 0,
+   "percentCount": 0,
+   "nova": {
+    "group": 1,
+    "confidence": "düşük"
+   },
+   "nutriGrade": "D",
+   "nutriScore": 11,
+   "nutriConfidence": "orta-yüksek",
+   "nutritionFound": [
+    "energyKcal",
+    "sugars",
+    "fat",
+    "saturatedFat",
+    "salt",
+    "proteins",
+    "fiber"
+   ],
+   "columnMode": "100g-first",
+   "nutrition": {
+    "energyKcal": 450,
+    "energyKj": null,
+    "sugars": 15,
+    "fat": 20,
+    "saturatedFat": 8,
+    "salt": 0.5,
+    "proteins": 8,
+    "fiber": 5
+   },
+   "breakdown": {
+    "cleanLabel": 99,
+    "nutrition": 53,
+    "processing": 99,
+    "overall": 73,
+    "category": "genel",
+    "caps": [],
+    "issues": [
+     "Yüksek şeker",
+     "Yüksek doymuş yağ"
+    ],
+    "positives": [
+     "Belirgin katkı maddesi tespit edilmedi",
+     "Temel gıda bileşenleri ağırlıklı"
+    ]
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "çift sütun belirsiz",
+  "text": "İçindekiler: Yulaf, bal, fındık\nBesin Değerleri\n100 g\n1 porsiyon\nEnerji 450 kcal 90 kcal\nYağ 20 g 4 g\nŞekerler 15 g 3 g\nProtein 8 g 1.6 g",
+  "meta": null,
+  "expect": {
+   "score": 84,
+   "verdict": "safe",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "kuruyemis",
+    "yulaf",
+    "bal"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 3,
+   "naturalCount": 3,
+   "additiveCount": 0,
+   "percentCount": 0,
+   "nova": {
+    "group": 1,
+    "confidence": "düşük"
+   },
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [],
+   "columnMode": "ambiguous",
+   "nutrition": {
+    "energyKcal": null,
+    "energyKj": null,
+    "sugars": null,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": null,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 99,
+    "nutrition": null,
+    "processing": 99,
+    "overall": 84,
+    "category": "genel",
+    "caps": [],
+    "issues": [],
+    "positives": [
+     "Belirgin katkı maddesi tespit edilmedi",
+     "Temel gıda bileşenleri ağırlıklı"
+    ]
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "sadece porsiyon",
+  "text": "İçindekiler: Un, şeker\nBesin Değerleri\n1 porsiyon\nEnerji 200 kcal\nŞekerler 4 g\nYağ 5 g\nProtein 3 g\nLif 2 g\nTuz 0.2 g",
+  "meta": null,
+  "expect": {
+   "score": 84,
+   "verdict": "safe",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "seker",
+    "un"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 3,
+   "naturalCount": 2,
+   "additiveCount": 0,
+   "percentCount": 0,
+   "nova": {
+    "group": 1,
+    "confidence": "düşük"
+   },
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [],
+   "columnMode": "serving-only",
+   "nutrition": {
+    "energyKcal": null,
+    "energyKj": null,
+    "sugars": null,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": null,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 99,
+    "nutrition": null,
+    "processing": 99,
+    "overall": 84,
+    "category": "genel",
+    "caps": [],
+    "issues": [],
+    "positives": [
+     "Belirgin katkı maddesi tespit edilmedi"
+    ]
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "tek 100g sütunu",
+  "text": "İçindekiler: Yulaf, kuru üzüm\nBesin Değerleri\n100 g\nEnerji 450 kcal\nYağ 20 g\nDoymuş yağ 8 g\nŞekerler 15 g\nProtein 8 g\nLif 5 g\nTuz 0.5 g",
+  "meta": {
+   "productName": "Granola",
+   "categoryText": "granola"
+  },
+  "expect": {
+   "score": 73,
+   "verdict": "caution",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "kuruUzum",
+    "yulaf"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 2,
+   "naturalCount": 2,
+   "additiveCount": 0,
+   "percentCount": 0,
+   "nova": {
+    "group": 1,
+    "confidence": "düşük"
+   },
+   "nutriGrade": "D",
+   "nutriScore": 13,
+   "nutriConfidence": "orta-yüksek",
+   "nutritionFound": [
+    "energyKcal",
+    "sugars",
+    "fat",
+    "saturatedFat",
+    "salt",
+    "proteins",
+    "fiber"
+   ],
+   "columnMode": "100g-only",
+   "nutrition": {
+    "energyKcal": 450,
+    "energyKj": null,
+    "sugars": 15,
+    "fat": 20,
+    "saturatedFat": 8,
+    "salt": 0.5,
+    "proteins": 8,
+    "fiber": 5
+   },
+   "breakdown": {
+    "cleanLabel": 99,
+    "nutrition": 53,
+    "processing": 99,
+    "overall": 73,
+    "category": "granola",
+    "caps": [],
+    "issues": [
+     "Yüksek şeker",
+     "Yüksek doymuş yağ"
+    ],
+    "positives": [
+     "Belirgin katkı maddesi tespit edilmedi"
+    ]
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "boş",
+  "text": "",
+  "meta": null,
+  "expect": {
+   "score": 54,
+   "verdict": "unknown",
+   "confidence": "düşük",
+   "matchedIds": [],
+   "matchMethods": [],
+   "tokenCount": 0,
+   "naturalCount": 0,
+   "additiveCount": 0,
+   "percentCount": 0,
+   "nova": null,
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [],
+   "columnMode": "unknown",
+   "nutrition": {
+    "energyKcal": null,
+    "energyKj": null,
+    "sugars": null,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": null,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 99,
+    "nutrition": null,
+    "processing": 99,
+    "overall": 54,
+    "category": "genel",
+    "caps": [],
+    "issues": [],
+    "positives": [
+     "Belirgin katkı maddesi tespit edilmedi"
+    ]
+   },
+   "sectionFoundHeader": false,
+   "sectionConfidence": "düşük"
+  }
+ },
+ {
+  "name": "gürültü",
+  "text": "sxn tuz seker un",
+  "meta": null,
+  "expect": {
+   "score": 59,
+   "verdict": "risky",
+   "confidence": "düşük",
+   "matchedIds": [
+    "seker",
+    "tuz",
+    "un"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 1,
+   "naturalCount": 3,
+   "additiveCount": 0,
+   "percentCount": 0,
+   "nova": {
+    "group": 1,
+    "confidence": "düşük"
+   },
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [],
+   "columnMode": "unknown",
+   "nutrition": {
+    "energyKcal": null,
+    "energyKj": null,
+    "sugars": null,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": null,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 99,
+    "nutrition": null,
+    "processing": 99,
+    "overall": 59,
+    "category": "genel",
+    "caps": [],
+    "issues": [],
+    "positives": [
+     "Belirgin katkı maddesi tespit edilmedi",
+     "Temel gıda bileşenleri ağırlıklı"
+    ]
+   },
+   "sectionFoundHeader": false,
+   "sectionConfidence": "düşük"
+  }
+ },
+ {
+  "name": "iki önemsiz",
+  "text": "un, tuz",
+  "meta": null,
+  "expect": {
+   "score": 69,
+   "verdict": "caution",
+   "confidence": "orta",
+   "matchedIds": [
+    "tuz",
+    "un"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 2,
+   "naturalCount": 2,
+   "additiveCount": 0,
+   "percentCount": 0,
+   "nova": {
+    "group": 1,
+    "confidence": "düşük"
+   },
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [],
+   "columnMode": "unknown",
+   "nutrition": {
+    "energyKcal": null,
+    "energyKj": null,
+    "sugars": null,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": null,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 99,
+    "nutrition": null,
+    "processing": 99,
+    "overall": 69,
+    "category": "genel",
+    "caps": [],
+    "issues": [],
+    "positives": [
+     "Belirgin katkı maddesi tespit edilmedi"
+    ]
+   },
+   "sectionFoundHeader": false,
+   "sectionConfidence": "orta"
+  }
+ },
+ {
+  "name": "saçma",
+  "text": "asdkfj 123 xzzz",
+  "meta": null,
+  "expect": {
+   "score": 54,
+   "verdict": "unknown",
+   "confidence": "düşük",
+   "matchedIds": [],
+   "matchMethods": [],
+   "tokenCount": 1,
+   "naturalCount": 0,
+   "additiveCount": 0,
+   "percentCount": 0,
+   "nova": {
+    "group": 1,
+    "confidence": "düşük"
+   },
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [],
+   "columnMode": "unknown",
+   "nutrition": {
+    "energyKcal": null,
+    "energyKj": null,
+    "sugars": null,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": null,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 99,
+    "nutrition": null,
+    "processing": 99,
+    "overall": 54,
+    "category": "genel",
+    "caps": [],
+    "issues": [],
+    "positives": [
+     "Belirgin katkı maddesi tespit edilmedi"
+    ]
+   },
+   "sectionFoundHeader": false,
+   "sectionConfidence": "düşük"
+  }
+ },
+ {
+  "name": "aspartam",
+  "text": "İçindekiler: Su, tatlandırıcılar (aspartam, asesülfam K), asitlik düzenleyici (sitrik asit), aroma",
+  "meta": {
+   "productName": "Light içecek",
+   "verifiedIngredients": true
+  },
+  "expect": {
+   "score": 59,
+   "verdict": "risky",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "e951",
+    "e950",
+    "e330"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 5,
+   "naturalCount": 0,
+   "additiveCount": 3,
+   "percentCount": 0,
+   "nova": {
+    "group": 4,
+    "confidence": "orta"
+   },
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [],
+   "columnMode": "unknown",
+   "nutrition": {
+    "energyKcal": null,
+    "energyKj": null,
+    "sugars": null,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": null,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 75,
+    "nutrition": null,
+    "processing": 65,
+    "overall": 59,
+    "category": "icecek",
+    "caps": [],
+    "issues": [
+     "1 riskli katkı/işlenmiş bileşen",
+     "1 dikkat bileşeni"
+    ],
+    "positives": []
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "sucuk nitrit",
+  "text": "İçindekiler: Dana eti, tuz, baharat, sarımsak, koruyucu (E250), antioksidan (E300)\nBesin Değerleri\n100 g\nEnerji 380 kcal\nYağ 32 g\nDoymuş yağ 12 g\nŞekerler 1 g\nProtein 20 g\nTuz 3.2 g",
+  "meta": {
+   "productName": "Sucuk",
+   "categoryText": "sarkuteri"
+  },
+  "expect": {
+   "score": 37,
+   "verdict": "risky",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "e249",
+    "baharat",
+    "e300",
+    "tuz"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact",
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 6,
+   "naturalCount": 1,
+   "additiveCount": 2,
+   "percentCount": 0,
+   "nova": {
+    "group": 4,
+    "confidence": "orta"
+   },
+   "nutriGrade": "E",
+   "nutriScore": 23,
+   "nutriConfidence": "orta-yüksek",
+   "nutritionFound": [
+    "energyKcal",
+    "sugars",
+    "fat",
+    "saturatedFat",
+    "salt",
+    "proteins"
+   ],
+   "columnMode": "100g-only",
+   "nutrition": {
+    "energyKcal": 380,
+    "energyKj": null,
+    "sugars": 1,
+    "fat": 32,
+    "saturatedFat": 12,
+    "salt": 3.2,
+    "proteins": 20,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 80,
+    "nutrition": 31,
+    "processing": 65,
+    "overall": 37,
+    "category": "işlenmiş et",
+    "caps": [
+     "Yüksek doymuş yağ",
+     "Yüksek tuz"
+    ],
+    "issues": [
+     "1 riskli katkı/işlenmiş bileşen",
+     "Yüksek doymuş yağ",
+     "Yüksek tuz"
+    ],
+    "positives": [
+     "Protein katkısı olumlu"
+    ]
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "E kod boşluklu",
+  "text": "İçindekiler: Şekerli mamul, E 211, tuz, E-102, boya",
+  "meta": null,
+  "expect": {
+   "score": 59,
+   "verdict": "risky",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "e102",
+    "e210",
+    "tuz"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 5,
+   "naturalCount": 1,
+   "additiveCount": 2,
+   "percentCount": 0,
+   "nova": {
+    "group": 4,
+    "confidence": "orta"
+   },
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [],
+   "columnMode": "unknown",
+   "nutrition": {
+    "energyKcal": null,
+    "energyKj": null,
+    "sugars": null,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": null,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 77,
+    "nutrition": null,
+    "processing": 65,
+    "overall": 59,
+    "category": "genel",
+    "caps": [],
+    "issues": [
+     "1 riskli katkı/işlenmiş bileşen",
+     "1 dikkat bileşeni"
+    ],
+    "positives": []
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "çikolata",
+  "text": "İçindekiler: Şeker, kakao yağı, kakao kitlesi, süt tozu, emülgatör (lesitin), vanilin\nBesin Değerleri\n100 g\nEnerji 540 kcal\nYağ 31 g\nDoymuş yağ 18 g\nŞekerler 52 g\nProtein 7 g\nLif 3 g\nTuz 0.2 g",
+  "meta": {
+   "productName": "Sütlü Çikolata",
+   "categoryText": "cikolata"
+  },
+  "expect": {
+   "score": 40,
+   "verdict": "risky",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "vanilin",
+    "sutTozu",
+    "e322",
+    "seker",
+    "kakao"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 6,
+   "naturalCount": 3,
+   "additiveCount": 2,
+   "percentCount": 0,
+   "nova": {
+    "group": 3,
+    "confidence": "orta"
+   },
+   "nutriGrade": "E",
+   "nutriScore": 35,
+   "nutriConfidence": "orta-yüksek",
+   "nutritionFound": [
+    "energyKcal",
+    "sugars",
+    "fat",
+    "saturatedFat",
+    "salt",
+    "proteins",
+    "fiber"
+   ],
+   "columnMode": "100g-only",
+   "nutrition": {
+    "energyKcal": 540,
+    "energyKj": null,
+    "sugars": 52,
+    "fat": 31,
+    "saturatedFat": 18,
+    "salt": 0.2,
+    "proteins": 7,
+    "fiber": 3
+   },
+   "breakdown": {
+    "cleanLabel": 95,
+    "nutrition": 8,
+    "processing": 82,
+    "overall": 40,
+    "category": "çikolata",
+    "caps": [
+     "Çok yüksek şeker",
+     "Yüksek doymuş yağ"
+    ],
+    "issues": [
+     "1 dikkat bileşeni",
+     "Yüksek şeker",
+     "Yüksek doymuş yağ"
+    ],
+    "positives": [
+     "Temel gıda bileşenleri ağırlıklı"
+    ]
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "yoğurt",
+  "text": "İçindekiler: Pastörize süt, yoğurt kültürü",
+  "meta": {
+   "productName": "Yoğurt",
+   "verifiedIngredients": true
+  },
+  "expect": {
+   "score": 84,
+   "verdict": "safe",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "sutyogurt"
+   ],
+   "matchMethods": [
+    "exact"
+   ],
+   "tokenCount": 2,
+   "naturalCount": 1,
+   "additiveCount": 0,
+   "percentCount": 0,
+   "nova": {
+    "group": 1,
+    "confidence": "düşük"
+   },
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [],
+   "columnMode": "unknown",
+   "nutrition": {
+    "energyKcal": null,
+    "energyKj": null,
+    "sugars": null,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": null,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 99,
+    "nutrition": null,
+    "processing": 99,
+    "overall": 84,
+    "category": "süt ürünü",
+    "caps": [],
+    "issues": [],
+    "positives": [
+     "Belirgin katkı maddesi tespit edilmedi"
+    ]
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "uzun liste",
+  "text": "İçindekiler: Şeker, glikoz şurubu, palm yağı, buğday unu, modifiye nişasta, maltodekstrin, emülgatör (E471), aroma vericiler, renklendirici (E102, E110), koruyucu (E202), asitlik düzenleyici (E330), kıvam arttırıcı (E412), tuz, süt tozu, peynir altı suyu tozu, kakao, yumurta tozu, lesitin, vanilin, E500, E503, E450",
+  "meta": null,
+  "expect": {
+   "score": 24,
+   "verdict": "risky",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "e102",
+    "e110",
+    "modifiedstarch",
+    "aroma",
+    "glikozsurubu",
+    "maltodekstrin",
+    "palmyagi",
+    "vanilin",
+    "e200",
+    "e450",
+    "e471",
+    "peynirAltiTozu",
+    "un",
+    "sutTozu",
+    "yumurta",
+    "e322",
+    "seker",
+    "kakao",
+    "e500",
+    "e330",
+    "e412",
+    "tuz"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 23,
+   "naturalCount": 7,
+   "additiveCount": 13,
+   "percentCount": 0,
+   "nova": {
+    "group": 4,
+    "confidence": "orta"
+   },
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [],
+   "columnMode": "unknown",
+   "nutrition": {
+    "energyKcal": null,
+    "energyKj": null,
+    "sugars": null,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": null,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 25,
+    "nutrition": null,
+    "processing": 56,
+    "overall": 24,
+    "category": "genel",
+    "caps": [],
+    "issues": [
+     "2 riskli katkı/işlenmiş bileşen",
+     "9 dikkat bileşeni"
+    ],
+    "positives": [
+     "Temel gıda bileşenleri ağırlıklı"
+    ]
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "stop bölümü",
+  "text": "İçindekiler: Un, su, tuz. Saklama koşulları: serin yerde saklayın. Besin Değerleri 100 g Enerji 250 kcal",
+  "meta": null,
+  "expect": {
+   "score": 62,
+   "verdict": "caution",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "tuz",
+    "un"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 3,
+   "naturalCount": 2,
+   "additiveCount": 0,
+   "percentCount": 0,
+   "nova": {
+    "group": 1,
+    "confidence": "düşük"
+   },
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [
+    "energyKcal",
+    "salt"
+   ],
+   "columnMode": "100g-only",
+   "nutrition": {
+    "energyKcal": 250,
+    "energyKj": null,
+    "sugars": null,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": 100,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 99,
+    "nutrition": 46,
+    "processing": 99,
+    "overall": 62,
+    "category": "genel",
+    "caps": [
+     "Yüksek tuz"
+    ],
+    "issues": [
+     "Yüksek tuz"
+    ],
+    "positives": [
+     "Belirgin katkı maddesi tespit edilmedi"
+    ]
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "fuzzy",
+  "text": "İçindekiler: aycicek yagı, seker, kakao tozu, fistik ezmesi, palm yag, emulgatör",
+  "meta": null,
+  "expect": {
+   "score": 84,
+   "verdict": "safe",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "palmyagi",
+    "aycicekyagi",
+    "kakaoTozu",
+    "kuruyemis",
+    "seker"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 6,
+   "naturalCount": 4,
+   "additiveCount": 0,
+   "percentCount": 0,
+   "nova": {
+    "group": 3,
+    "confidence": "düşük"
+   },
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [],
+   "columnMode": "unknown",
+   "nutrition": {
+    "energyKcal": null,
+    "energyKj": null,
+    "sugars": null,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": null,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 97,
+    "nutrition": null,
+    "processing": 82,
+    "overall": 84,
+    "category": "genel",
+    "caps": [],
+    "issues": [
+     "1 dikkat bileşeni"
+    ],
+    "positives": [
+     "Belirgin katkı maddesi tespit edilmedi",
+     "Temel gıda bileşenleri ağırlıklı"
+    ]
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "soya süt",
+  "text": "İçindekiler: Su, soya (%8), şeker, kalsiyum karbonat, tuz, aroma",
+  "meta": {
+   "productName": "Soya içeceği",
+   "categoryText": "icecek"
+  },
+  "expect": {
+   "score": 84,
+   "verdict": "safe",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "e170",
+    "seker",
+    "soya",
+    "tuz"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact",
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 6,
+   "naturalCount": 3,
+   "additiveCount": 1,
+   "percentCount": 1,
+   "nova": {
+    "group": 2,
+    "confidence": "düşük"
+   },
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [],
+   "columnMode": "unknown",
+   "nutrition": {
+    "energyKcal": null,
+    "energyKj": null,
+    "sugars": null,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": null,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 99,
+    "nutrition": null,
+    "processing": 94,
+    "overall": 84,
+    "category": "icecek",
+    "caps": [],
+    "issues": [],
+    "positives": [
+     "Temel gıda bileşenleri ağırlıklı"
+    ]
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "meyve suyu",
+  "text": "İçindekiler: Elma suyu, vitamin C (askorbik asit)\nBesin Değerleri\n100 ml\nEnerji 46 kcal\nYağ 0 g\nDoymuş yağ 0 g\nŞekerler 10 g\nProtein 0.1 g\nTuz 0 g",
+  "meta": {
+   "productName": "Meyve suyu",
+   "categoryText": "icecek"
+  },
+  "expect": {
+   "score": 35,
+   "verdict": "risky",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "e300",
+    "elmaSuyu"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 2,
+   "naturalCount": 1,
+   "additiveCount": 1,
+   "percentCount": 0,
+   "nova": {
+    "group": 1,
+    "confidence": "düşük"
+   },
+   "nutriGrade": "B",
+   "nutriScore": 2,
+   "nutriConfidence": "orta-yüksek",
+   "nutritionFound": [
+    "energyKcal",
+    "sugars",
+    "fat",
+    "saturatedFat",
+    "salt",
+    "proteins"
+   ],
+   "columnMode": "100g-only",
+   "nutrition": {
+    "energyKcal": 46,
+    "energyKj": null,
+    "sugars": 10,
+    "fat": 0,
+    "saturatedFat": 0,
+    "salt": 0,
+    "proteins": 0.1,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 99,
+    "nutrition": 52,
+    "processing": 99,
+    "overall": 35,
+    "category": "icecek",
+    "caps": [
+     "Şekerli içecek kırmızı çizgisi"
+    ],
+    "issues": [
+     "Yüksek şeker"
+    ],
+    "positives": []
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "kraker tuz",
+  "text": "İçindekiler: Buğday unu, bitkisel yağ (ayçiçek), tuz (%2), maya, kabartıcı\nBesin Değerleri\n100 g\nEnerji 450 kcal\nYağ 14 g\nDoymuş yağ 1.6 g\nŞekerler 2 g\nProtein 10 g\nLif 3 g\nSodyum 800 mg",
+  "meta": {
+   "productName": "Kraker",
+   "categoryText": "kraker"
+  },
+  "expect": {
+   "score": 62,
+   "verdict": "caution",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "un",
+    "kabartici",
+    "maya",
+    "tuz"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact",
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 5,
+   "naturalCount": 3,
+   "additiveCount": 1,
+   "percentCount": 1,
+   "nova": {
+    "group": 2,
+    "confidence": "düşük"
+   },
+   "nutriGrade": "D",
+   "nutriScore": 11,
+   "nutriConfidence": "orta-yüksek",
+   "nutritionFound": [
+    "energyKcal",
+    "sugars",
+    "fat",
+    "saturatedFat",
+    "salt",
+    "proteins",
+    "fiber"
+   ],
+   "columnMode": "100g-only",
+   "nutrition": {
+    "energyKcal": 450,
+    "energyKj": null,
+    "sugars": 2,
+    "fat": 14,
+    "saturatedFat": 1.6,
+    "salt": 2,
+    "proteins": 10,
+    "fiber": 3
+   },
+   "breakdown": {
+    "cleanLabel": 99,
+    "nutrition": 64,
+    "processing": 94,
+    "overall": 62,
+    "category": "atıştırmalık",
+    "caps": [
+     "Yüksek tuz"
+    ],
+    "issues": [
+     "Yüksek tuz"
+    ],
+    "positives": [
+     "Temel gıda bileşenleri ağırlıklı",
+     "Protein katkısı olumlu"
+    ]
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "karma english",
+  "text": "Ingredients: Sugar, palm oil, hazelnuts (13%), skimmed milk powder (8.7%), cocoa (7.4%), emulsifier: lecithins (soy), vanillin. Nutrition facts per 100g Energy 2252 kJ",
+  "meta": null,
+  "expect": {
+   "score": 45,
+   "verdict": "risky",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "palmyagi",
+    "vanilin",
+    "sutTozu",
+    "kuruyemis",
+    "seker",
+    "kakao",
+    "soya"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 7,
+   "naturalCount": 5,
+   "additiveCount": 1,
+   "percentCount": 3,
+   "nova": {
+    "group": 3,
+    "confidence": "orta"
+   },
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [
+    "energyKj",
+    "sugars"
+   ],
+   "columnMode": "100g-only",
+   "nutrition": {
+    "energyKcal": null,
+    "energyKj": 2252,
+    "sugars": 100,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": null,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 94,
+    "nutrition": 34,
+    "processing": 82,
+    "overall": 45,
+    "category": "genel",
+    "caps": [
+     "Çok yüksek şeker"
+    ],
+    "issues": [
+     "2 dikkat bileşeni",
+     "Yüksek şeker"
+    ],
+    "positives": [
+     "Temel gıda bileşenleri ağırlıklı"
+    ]
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "sadece baharat",
+  "text": "İçindekiler: Karabiber, kırmızı biber, kimyon, kekik",
+  "meta": {
+   "verifiedIngredients": true
+  },
+  "expect": {
+   "score": 84,
+   "verdict": "safe",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "karabiber"
+   ],
+   "matchMethods": [
+    "exact"
+   ],
+   "tokenCount": 4,
+   "naturalCount": 0,
+   "additiveCount": 0,
+   "percentCount": 0,
+   "nova": {
+    "group": 2,
+    "confidence": "düşük"
+   },
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [],
+   "columnMode": "unknown",
+   "nutrition": {
+    "energyKcal": null,
+    "energyKj": null,
+    "sugars": null,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": null,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 99,
+    "nutrition": null,
+    "processing": 94,
+    "overall": 84,
+    "category": "genel",
+    "caps": [],
+    "issues": [],
+    "positives": [
+     "Belirgin katkı maddesi tespit edilmedi"
+    ]
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "mercimek",
+  "text": "İçindekiler: Kırmızı mercimek",
+  "meta": {
+   "verifiedIngredients": true
+  },
+  "expect": {
+   "score": 69,
+   "verdict": "caution",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "mercimekKirmizi"
+   ],
+   "matchMethods": [
+    "exact"
+   ],
+   "tokenCount": 1,
+   "naturalCount": 1,
+   "additiveCount": 0,
+   "percentCount": 0,
+   "nova": {
+    "group": 1,
+    "confidence": "düşük"
+   },
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [],
+   "columnMode": "unknown",
+   "nutrition": {
+    "energyKcal": null,
+    "energyKj": null,
+    "sugars": null,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": null,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 99,
+    "nutrition": null,
+    "processing": 99,
+    "overall": 69,
+    "category": "genel",
+    "caps": [],
+    "issues": [],
+    "positives": [
+     "Belirgin katkı maddesi tespit edilmedi"
+    ]
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "düşük"
+  }
+ },
+ {
+  "name": "jelatinli",
+  "text": "İçindekiler: Şeker, glikoz şurubu, jelatin, aroma, renklendirici (karmin), asitlik düzenleyici (sitrik asit)",
+  "meta": null,
+  "expect": {
+   "score": 79,
+   "verdict": "caution",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "glikozsurubu",
+    "e120",
+    "e330",
+    "jelatin",
+    "seker"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 6,
+   "naturalCount": 1,
+   "additiveCount": 3,
+   "percentCount": 0,
+   "nova": {
+    "group": 3,
+    "confidence": "orta"
+   },
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [],
+   "columnMode": "unknown",
+   "nutrition": {
+    "energyKcal": null,
+    "energyKj": null,
+    "sugars": null,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": null,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 90,
+    "nutrition": null,
+    "processing": 79,
+    "overall": 79,
+    "category": "genel",
+    "caps": [],
+    "issues": [
+     "2 dikkat bileşeni"
+    ],
+    "positives": []
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "ocr bozuk",
+  "text": "lçindekiler: Bugday unu, sekeı, palm yagi, tuz, emulsifier E 322, E-471",
+  "meta": null,
+  "expect": {
+   "score": 66,
+   "verdict": "caution",
+   "confidence": "orta",
+   "matchedIds": [
+    "palmyagi",
+    "e471",
+    "un",
+    "e322",
+    "tuz"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 6,
+   "naturalCount": 2,
+   "additiveCount": 2,
+   "percentCount": 0,
+   "nova": {
+    "group": 3,
+    "confidence": "orta"
+   },
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [],
+   "columnMode": "unknown",
+   "nutrition": {
+    "energyKcal": null,
+    "energyKj": null,
+    "sugars": null,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": null,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 92,
+    "nutrition": null,
+    "processing": 82,
+    "overall": 66,
+    "category": "genel",
+    "caps": [],
+    "issues": [
+     "2 dikkat bileşeni"
+    ],
+    "positives": []
+   },
+   "sectionFoundHeader": false,
+   "sectionConfidence": "orta"
+  }
+ },
+ {
+  "name": "üç satır",
+  "text": "İçindekiler:\nSu,\nSebze (domates %70,\nsoğan),\nTuz,\nSitrik asit",
+  "meta": null,
+  "expect": {
+   "score": 84,
+   "verdict": "safe",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "e330",
+    "domates",
+    "tuz"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 5,
+   "naturalCount": 2,
+   "additiveCount": 1,
+   "percentCount": 1,
+   "nova": {
+    "group": 2,
+    "confidence": "düşük"
+   },
+   "nutriGrade": null,
+   "nutriScore": null,
+   "nutriConfidence": "düşük",
+   "nutritionFound": [],
+   "columnMode": "unknown",
+   "nutrition": {
+    "energyKcal": null,
+    "energyKj": null,
+    "sugars": null,
+    "fat": null,
+    "saturatedFat": null,
+    "salt": null,
+    "proteins": null,
+    "fiber": null
+   },
+   "breakdown": {
+    "cleanLabel": 99,
+    "nutrition": null,
+    "processing": 94,
+    "overall": 84,
+    "category": "genel",
+    "caps": [],
+    "issues": [],
+    "positives": [
+     "Bazı ana bileşenlerin oranı etikette belirtilmiş"
+    ]
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ },
+ {
+  "name": "mayonez",
+  "text": "İçindekiler: Ayçiçek yağı, su, yumurta sarısı (%6), sirke, tuz, şeker, hardal, koruyucu (potasyum sorbat), antioksidan (E385)\nBesin Değerleri\n100 g\nEnerji 690 kcal\nYağ 75 g\nDoymuş yağ 6 g\nŞekerler 1.5 g\nProtein 1 g\nLif 0 g\nTuz 1.6 g",
+  "meta": {
+   "productName": "Mayonez",
+   "categoryText": "sos"
+  },
+  "expect": {
+   "score": 58,
+   "verdict": "risky",
+   "confidence": "yüksek",
+   "matchedIds": [
+    "e200",
+    "yumurtaSarisi",
+    "aycicekyagi",
+    "seker",
+    "sirke",
+    "tuz"
+   ],
+   "matchMethods": [
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact",
+    "exact"
+   ],
+   "tokenCount": 9,
+   "naturalCount": 5,
+   "additiveCount": 1,
+   "percentCount": 1,
+   "nova": {
+    "group": 3,
+    "confidence": "düşük"
+   },
+   "nutriGrade": "E",
+   "nutriScore": 20,
+   "nutriConfidence": "orta-yüksek",
+   "nutritionFound": [
+    "energyKcal",
+    "sugars",
+    "fat",
+    "saturatedFat",
+    "salt",
+    "proteins",
+    "fiber"
+   ],
+   "columnMode": "100g-only",
+   "nutrition": {
+    "energyKcal": 690,
+    "energyKj": null,
+    "sugars": 1.5,
+    "fat": 75,
+    "saturatedFat": 6,
+    "salt": 1.6,
+    "proteins": 1,
+    "fiber": 0
+   },
+   "breakdown": {
+    "cleanLabel": 97,
+    "nutrition": 46,
+    "processing": 82,
+    "overall": 58,
+    "category": "genel",
+    "caps": [],
+    "issues": [
+     "1 dikkat bileşeni",
+     "Yüksek doymuş yağ",
+     "Yüksek tuz"
+    ],
+    "positives": [
+     "Temel gıda bileşenleri ağırlıklı"
+    ]
+   },
+   "sectionFoundHeader": true,
+   "sectionConfidence": "yüksek"
+  }
+ }
+]

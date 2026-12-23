@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.TemizEtiket" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#EEF0E6</item>
+        <item name="android:statusBarColor">#1F4B3B</item>
+    </style>
+</resources>

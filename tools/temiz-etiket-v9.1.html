@@ -1,0 +1,2586 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F4B3B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Temiz Etiket</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F4B3B'/%3E%3Cpath d='M18 33l10 10 18-20' stroke='%23EEF0E6' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#EEF0E6;
+    --paper-2:#E3E6D6;
+    --ink:#1C1F1B;
+    --ink-soft:#54574B;
+    --line:#C7C9B6;
+    --brand:#1F4B3B;
+    --brand-2:#B8862E;
+    --safe:#2E7D46;
+    --safe-bg:#E1EEE2;
+    --caution:#AD7A22;
+    --caution-bg:#F3E7CC;
+    --risky:#A6362B;
+    --risky-bg:#F1DBD7;
+    --unknown:#74766B;
+    --unknown-bg:#E4E5DC;
+    --radius:14px;
+    --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "Roboto Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .app{
+    max-width:480px;
+    margin:0 auto;
+    min-height:100vh;
+    padding:calc(env(safe-area-inset-top) + 20px) 18px 40px;
+    position:relative;
+  }
+  h1,h2,h3{margin:0;font-family:var(--font-display);}
+  p{margin:0;line-height:1.5;}
+  button{font-family:inherit;}
+
+  /* ---------- screens ---------- */
+  .screen{display:none;}
+  .screen.active{display:block;animation:fadeIn .25s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+  @media (prefers-reduced-motion:reduce){
+    .screen.active{animation:none;}
+    *{animation-duration:.001s !important;transition-duration:.001s !important;}
+  }
+
+  /* ---------- brand / header ---------- */
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:22px;}
+  .brand__mark{
+    width:34px;height:34px;border-radius:9px;background:var(--brand);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .brand__mark svg{width:18px;height:18px;}
+  .brand__name{
+    font-weight:800;font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase;
+    font-stretch:condensed;color:var(--ink);
+  }
+  .brand__tag{font-size:.72rem;color:var(--ink-soft);letter-spacing:.02em;margin-top:1px;}
+
+  .eyebrow{
+    font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-2);
+    font-weight:700;margin-bottom:6px;
+  }
+  .hero h1{
+    font-size:1.6rem;font-weight:800;letter-spacing:-.01em;line-height:1.2;
+    text-transform:uppercase;font-stretch:condensed;
+  }
+  .hero p{color:var(--ink-soft);margin-top:10px;font-size:.94rem;}
+
+  /* ---------- viewfinder scan button ---------- */
+  .viewfinder{
+    position:relative;margin:26px 0 18px;padding:26px 14px;
+    border-radius:var(--radius);
+  }
+  .viewfinder__corner{
+    position:absolute;width:22px;height:22px;border-color:var(--brand-2);
+  }
+  .viewfinder__corner--tl{top:6px;left:6px;border-top:3px solid var(--brand-2);border-left:3px solid var(--brand-2);border-radius:4px 0 0 0;}
+  .viewfinder__corner--tr{top:6px;right:6px;border-top:3px solid var(--brand-2);border-right:3px solid var(--brand-2);border-radius:0 4px 0 0;}
+  .viewfinder__corner--bl{bottom:6px;left:6px;border-bottom:3px solid var(--brand-2);border-left:3px solid var(--brand-2);border-radius:0 0 0 4px;}
+  .viewfinder__corner--br{bottom:6px;right:6px;border-bottom:3px solid var(--brand-2);border-right:3px solid var(--brand-2);border-radius:0 0 4px 0;}
+
+  .btn{
+    appearance:none;border:none;cursor:pointer;border-radius:11px;
+    font-weight:700;font-size:.98rem;padding:16px 18px;min-height:52px;
+    display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+    transition:transform .12s ease, opacity .12s ease;
+  }
+  .btn:active{transform:scale(.98);}
+  .btn:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px;}
+  .btn-primary{background:var(--brand);color:var(--paper);}
+  .btn-secondary{background:transparent;color:var(--brand);border:2px solid var(--brand);}
+  .btn-ghost{background:transparent;color:var(--ink-soft);text-decoration:underline;padding:10px;min-height:auto;font-weight:600;}
+  .btn-row{display:flex;gap:10px;margin-top:10px;}
+  .btn-row .btn{width:auto;flex:1;}
+  .btn-icon{font-size:1.15rem;line-height:1;}
+
+  .steps{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;}
+  .steps__title{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin-bottom:10px;}
+  .step{display:flex;gap:10px;margin-bottom:10px;font-size:.88rem;}
+  .step__num{
+    width:22px;height:22px;border-radius:50%;border:1.5px solid var(--brand);
+    color:var(--brand);font-family:var(--font-mono);font-weight:700;font-size:.72rem;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .footer-links{margin-top:30px;display:flex;justify-content:space-between;align-items:center;}
+  .footer-note{font-size:.72rem;color:var(--ink-soft);line-height:1.5;margin-top:14px;}
+
+  /* ---------- top bar (inner screens) ---------- */
+  .topbar{display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+  .topbar__back{
+    background:none;border:none;color:var(--brand);font-weight:700;font-size:.9rem;
+    cursor:pointer;padding:8px 0;display:flex;align-items:center;gap:6px;
+  }
+
+  /* ---------- manual entry ---------- */
+  textarea{
+    width:100%;min-height:160px;border-radius:11px;border:1.5px solid var(--line);
+    background:#fff;padding:14px;font-size:16px;font-family:var(--font-body);
+    color:var(--ink);resize:vertical;
+  }
+  textarea:focus-visible{outline:3px solid var(--brand-2);border-color:var(--brand-2);}
+
+  /* ---------- loading ---------- */
+  .loading-wrap{text-align:center;padding:60px 10px;}
+  .scanline-box{
+    position:relative;width:100%;height:150px;border-radius:var(--radius);
+    background:var(--paper-2);overflow:hidden;margin-bottom:26px;
+    border:1.5px dashed var(--line);
+  }
+  .scanline{
+    position:absolute;left:0;right:0;height:3px;background:var(--brand-2);
+    box-shadow:0 0 14px 2px var(--brand-2);
+    animation:scan 1.6s ease-in-out infinite;
+  }
+  @keyframes scan{0%{top:6%;}50%{top:88%;}100%{top:6%;}}
+  .progress-track{
+    width:100%;height:8px;border-radius:6px;background:var(--paper-2);
+    overflow:hidden;border:1px solid var(--line);
+  }
+  .progress-fill{height:100%;width:0%;background:var(--brand);transition:width .2s ease;}
+  .loading-label{margin-top:12px;font-size:.85rem;color:var(--ink-soft);font-family:var(--font-mono);}
+
+  /* ---------- stamp / result ---------- */
+  .result-top{text-align:center;padding:8px 0 20px;}
+  .stamp{
+    width:104px;height:104px;border-radius:50%;margin:0 auto 14px;
+    display:flex;align-items:center;justify-content:center;
+    transform:rotate(-7deg);
+    font-family:var(--font-display);font-weight:800;letter-spacing:.03em;
+    text-transform:uppercase;font-size:.92rem;
+  }
+  .stamp--safe{border:3px double var(--safe);color:var(--safe);}
+  .stamp--caution{border:3px double var(--caution);color:var(--caution);}
+  .stamp--risky{border:3px double var(--risky);color:var(--risky);}
+  .stamp--unknown{border:3px double var(--unknown);color:var(--unknown);}
+  .score-num{font-family:var(--font-mono);font-weight:800;font-size:2.4rem;line-height:1;}
+  .score-label{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-top:4px;}
+  .verdict-desc{margin-top:12px;font-size:.9rem;color:var(--ink-soft);padding:0 8px;}
+
+  .section-title{
+    font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;
+    color:var(--ink-soft);margin:22px 0 10px;border-top:1px solid var(--line);padding-top:16px;
+  }
+  .ing-row{border-bottom:1px solid var(--line);padding:12px 0;}
+  .ing-row__head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .ing-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+  .ing-row--safe .ing-dot{background:var(--safe);}
+  .ing-row--caution .ing-dot{background:var(--caution);}
+  .ing-row--risky .ing-dot{background:var(--risky);}
+  .ing-name{font-weight:700;font-size:.92rem;}
+  .ing-cat{
+    font-size:.66rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);
+    background:var(--paper-2);padding:2px 8px;border-radius:20px;margin-left:auto;
+  }
+  .ing-note{font-size:.84rem;color:var(--ink-soft);margin-top:6px;line-height:1.5;}
+  .empty-note{font-size:.88rem;color:var(--ink-soft);line-height:1.6;padding:10px 0;}
+
+  details.raw-details{margin-top:20px;border-top:1px solid var(--line);padding-top:14px;}
+  details.raw-details summary{cursor:pointer;font-size:.82rem;color:var(--brand);font-weight:700;}
+  details.raw-details pre{
+    white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid var(--line);
+    border-radius:10px;padding:12px;font-size:.78rem;margin-top:10px;color:var(--ink-soft);
+    font-family:var(--font-mono);max-height:220px;overflow:auto;
+  }
+
+  .disclaimer{
+    margin-top:28px;font-size:.72rem;color:var(--ink-soft);line-height:1.6;
+    border-top:1px solid var(--line);padding-top:14px;
+  }
+
+  /* ---------- history ---------- */
+  .history-row{border-bottom:1px solid var(--line);padding:12px 0;}
+  .history-row__top{display:flex;align-items:center;gap:8px;}
+  .history-badge{
+    font-size:.66rem;font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:20px;
+  }
+  .history-row--safe .history-badge{background:var(--safe-bg);color:var(--safe);}
+  .history-row--caution .history-badge{background:var(--caution-bg);color:var(--caution);}
+  .history-row--risky .history-badge{background:var(--risky-bg);color:var(--risky);}
+  .history-row--unknown .history-badge{background:var(--unknown-bg);color:var(--unknown);}
+  .history-score{font-family:var(--font-mono);font-weight:700;}
+  .history-date{margin-left:auto;font-size:.74rem;color:var(--ink-soft);}
+  .history-issues{margin-top:6px;font-size:.82rem;color:var(--ink-soft);}
+
+  /* ---------- barcode scanner ---------- */
+  .barcode-viewfinder{
+    position:relative;width:100%;aspect-ratio:4/3;border-radius:var(--radius);
+    overflow:hidden;background:#14160f;margin-top:18px;
+  }
+  .barcode-viewfinder video{width:100%;height:100%;object-fit:cover;display:block;}
+  .barcode-frame{position:absolute;inset:0;pointer-events:none;}
+  .barcode-frame .scanline{
+    position:absolute;left:8%;right:8%;height:3px;background:var(--brand-2);
+    box-shadow:0 0 14px 2px var(--brand-2);animation:scan 1.6s ease-in-out infinite;
+  }
+  .barcode-manual-box{margin-top:14px;}
+  .barcode-manual-box input{
+    width:100%;padding:14px;font-size:16px;border-radius:11px;
+    border:1.5px solid var(--line);background:#fff;color:var(--ink);font-family:var(--font-mono);
+  }
+  .barcode-manual-box input:focus-visible{outline:3px solid var(--brand-2);border-color:var(--brand-2);}
+
+  .ocr-crop-card{max-width:760px;} .ocr-review-card{max-width:760px;} .ocr-review-text{width:100%;min-height:190px;resize:vertical;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:500 .9rem/1.55 var(--font-mono);} .ocr-review-meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;} .ocr-review-chip{padding:6px 10px;border-radius:18px;background:var(--paper-2);font-size:.72rem;font-weight:700;color:var(--ink-soft);} .ocr-review-note{font-size:.78rem;line-height:1.5;color:var(--ink-soft);margin:8px 0 12px;} .ocr-crop-stage{position:relative;margin-top:14px;border-radius:12px;overflow:hidden;background:#111;touch-action:none;user-select:none;} .ocr-crop-stage img{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain;} #ocr-crop-selection{position:absolute;border:2px solid var(--brand-2);background:rgba(255,255,255,.08);box-shadow:0 0 0 9999px rgba(0,0,0,.45);display:none;pointer-events:none;}
+
+  /* ---------- product meta (barcode lookups) ---------- */
+  .product-meta{text-align:center;margin-bottom:4px;}
+  .product-meta__name{font-weight:800;font-size:1.05rem;}
+  .product-meta__sub{font-size:.78rem;color:var(--ink-soft);margin-top:2px;}
+  .product-meta__code{font-family:var(--font-mono);font-size:.72rem;color:var(--ink-soft);margin-top:2px;}
+
+  /* ---------- profile screen ---------- */
+  .chip-group{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+  .chip{
+    padding:9px 14px;border-radius:20px;border:1.5px solid var(--line);background:#fff;
+    font-size:.84rem;font-weight:600;color:var(--ink-soft);cursor:pointer;user-select:none;
+    transition:background .12s ease, color .12s ease, border-color .12s ease;
+  }
+  .chip.active{background:var(--brand);border-color:var(--brand);color:var(--paper);}
+  .profile-group-title{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin-top:22px;}
+  .profile-saved-note{font-size:.8rem;color:var(--safe);margin-top:10px;display:none;}
+
+  /* ---------- allergen / diet warning banner ---------- */
+  .warn-banner{
+    background:var(--risky-bg);border:1.5px solid var(--risky);border-radius:12px;
+    padding:12px 14px;margin-bottom:16px;
+  }
+  .warn-banner__title{font-weight:800;font-size:.82rem;color:var(--risky);text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px;}
+  .warn-banner__item{font-size:.85rem;color:var(--ink);margin-top:3px;}
+
+  /* ---------- nutrition facts (barcode only) ---------- */
+  .nutri-badges{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap;}
+  .badge-pill{
+    display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:20px;
+    font-size:.72rem;font-weight:700;letter-spacing:.02em;
+  }
+  .badge-pill--safe{background:var(--safe-bg);color:var(--safe);}
+  .badge-pill--caution{background:var(--caution-bg);color:var(--caution);}
+  .badge-pill--risky{background:var(--risky-bg);color:var(--risky);}
+  .nutri-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.85rem;}
+  .nutri-table td{padding:7px 2px;border-bottom:1px solid var(--line);}
+  .nutri-table td:last-child{text-align:right;font-family:var(--font-mono);font-weight:700;}
+
+  /* ---------- alternatives ---------- */
+  .alt-card{border:1.5px solid var(--line);border-radius:11px;padding:12px;margin-bottom:10px;background:#fff;}
+  .alt-card__name{font-weight:700;font-size:.9rem;}
+  .alt-card__brand{font-size:.78rem;color:var(--ink-soft);margin-top:2px;}
+  .alt-loading{font-size:.82rem;color:var(--ink-soft);padding:6px 0;}
+
+  /* ---------- error ---------- */
+  .error-box{text-align:center;padding:50px 10px;}
+  .error-box__icon{font-size:2.4rem;margin-bottom:14px;}
+
+  /* ---------- modal ---------- */
+  .modal{
+    display:none;position:fixed;inset:0;background:rgba(28,31,27,.5);
+    z-index:50;align-items:flex-end;justify-content:center;
+  }
+  .modal.open{display:flex;}
+  .modal__card{
+    background:var(--paper);width:100%;max-width:480px;border-radius:18px 18px 0 0;
+    padding:22px 20px calc(env(safe-area-inset-bottom) + 22px);max-height:80vh;overflow:auto;
+  }
+  .modal__title{font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:1rem;margin-bottom:12px;}
+  .modal__card p{font-size:.86rem;color:var(--ink-soft);margin-bottom:12px;}
+  .modal__close{margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ HOME ============ -->
+  <section id="screen-home" class="screen active">
+    <div class="brand">
+      <div class="brand__mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6" stroke="#EEF0E6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <div class="brand__name">Temiz Etiket</div>
+        <div class="brand__tag">İçindekiler listesini oku, kararı sen ver</div>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="eyebrow">Market Alışverişi</div>
+      <h1>Ürünü tara,<br>içeriğini öğren</h1>
+      <p>Bir ürünün içindekiler listesinin fotoğrafını çek; katkı maddelerini tanıyalım, sana sade bir dille anlatalım.</p>
+    </div>
+
+    <div class="viewfinder">
+      <span class="viewfinder__corner viewfinder__corner--tl"></span>
+      <span class="viewfinder__corner viewfinder__corner--tr"></span>
+      <span class="viewfinder__corner viewfinder__corner--bl"></span>
+      <span class="viewfinder__corner viewfinder__corner--br"></span>
+      <button class="btn btn-primary" id="btn-scan">
+        <span class="btn-icon">📷</span> Etiketi Tara
+      </button>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" id="btn-barcode"><span class="btn-icon">🔍</span> Barkod Tara</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" id="btn-manual"><span class="btn-icon">✍️</span> Elle Yaz</button>
+      <button class="btn btn-secondary" id="btn-history"><span class="btn-icon">🕓</span> Geçmiş</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" id="btn-profile"><span class="btn-icon">👤</span> Profilim</button>
+    </div>
+
+    <div class="steps">
+      <div class="steps__title">Nasıl çalışır</div>
+      <div class="step"><span class="step__num">1</span><span>İçindekiler listesinin net bir fotoğrafını çek ya da galeriden seç.</span></div>
+      <div class="step"><span class="step__num">2</span><span>Metni okuyup bildiğimiz katkı maddeleriyle karşılaştırırız.</span></div>
+      <div class="step"><span class="step__num">3</span><span>Sana bir temizlik skoru ve madde madde açıklama gösteririz.</span></div>
+    </div>
+
+    <div class="footer-links">
+      <button class="btn-ghost" id="btn-about">Hakkında ve Sınırlamalar</button>
+    </div>
+    <div class="footer-note">Bu uygulama tıbbi tavsiye niteliği taşımaz; yalnızca genel bilgilendirme amaçlıdır.</div>
+  </section>
+
+  <!-- ============ MANUAL ENTRY ============ -->
+  <section id="screen-manual" class="screen">
+    <div class="topbar">
+      <button class="topbar__back" data-go="home">← Geri</button>
+    </div>
+    <h2 class="hero" style="font-size:1.2rem;">İçindekiler Listesini Yaz</h2>
+    <p style="color:var(--ink-soft);font-size:.88rem;margin-top:8px;">Ürün etiketindeki "içindekiler" kısmını olduğu gibi yapıştır ya da yaz.</p>
+    <div style="margin-top:14px;">
+      <textarea id="manual-text" placeholder="Örn: Un, şeker, bitkisel yağ (palm), kabartıcı (E500), aroma vericiler, tuz, E102, sodyum benzoat..."></textarea>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btn-manual-analyze">Analiz Et</button>
+    </div>
+  </section>
+
+  <!-- ============ PROFILE ============ -->
+  <section id="screen-profile" class="screen">
+    <div class="topbar">
+      <button class="topbar__back" data-go="home">← Geri</button>
+    </div>
+    <h2 class="hero" style="font-size:1.2rem;">Profilim</h2>
+    <p style="color:var(--ink-soft);font-size:.88rem;margin-top:8px;">Seçimlerine göre, taradığın ürünlerde uygun olmayan içerikler bulunursa seni özellikle uyarırız.</p>
+
+    <div class="profile-group-title">Beslenme Tercihi</div>
+    <div class="chip-group" id="diet-chips" data-group="diet">
+      <span class="chip" data-value="vegan">Vegan</span>
+      <span class="chip" data-value="vejetaryen">Vejetaryen</span>
+      <span class="chip" data-value="glutensiz">Glütensiz</span>
+      <span class="chip" data-value="laktozsuz">Laktozsuz</span>
+    </div>
+
+    <div class="profile-group-title">Alerjenler</div>
+    <div class="chip-group" id="allergen-chips" data-group="allergen">
+      <span class="chip" data-value="gluten">Gluten</span>
+      <span class="chip" data-value="milk">Süt</span>
+      <span class="chip" data-value="egg">Yumurta</span>
+      <span class="chip" data-value="soy">Soya</span>
+      <span class="chip" data-value="nuts">Kuruyemiş</span>
+      <span class="chip" data-value="sesame">Susam</span>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btn-profile-save">Kaydet</button>
+    </div>
+    <div class="profile-saved-note" id="profile-saved-note">✓ Profil kaydedildi</div>
+    <div class="footer-note" style="margin-top:20px;">Bu bilgiler yalnızca cihazında saklanır, hiçbir yere gönderilmez. Alerjisi ciddi olan biriyseniz, bu uygulamayı tek bilgi kaynağı olarak kullanmayın; ürün etiketini her zaman kendiniz de kontrol edin.</div>
+  </section>
+
+  <!-- ============ BARCODE SCAN ============ -->
+  <section id="screen-barcode" class="screen">
+    <div class="topbar">
+      <button class="topbar__back" id="btn-barcode-back">← Geri</button>
+    </div>
+    <h2 class="hero" style="font-size:1.2rem;">Barkodu Okut</h2>
+    <p style="color:var(--ink-soft);font-size:.88rem;margin-top:8px;">Kamerayı ürünün barkoduna doğru tut. EAN/UPC kontrol basamağını doğrulayıp ürünü Open Food Facts'te ararız; bulursak mevcut içerik ve besin verilerini otomatik kullanırız.</p>
+
+    <div class="barcode-viewfinder">
+      <video id="barcode-video" playsinline muted></video>
+      <div class="barcode-frame">
+        <span class="viewfinder__corner viewfinder__corner--tl"></span>
+        <span class="viewfinder__corner viewfinder__corner--tr"></span>
+        <span class="viewfinder__corner viewfinder__corner--bl"></span>
+        <span class="viewfinder__corner viewfinder__corner--br"></span>
+        <div class="scanline"></div>
+      </div>
+    </div>
+    <p class="loading-label" id="barcode-status" style="text-align:center;margin-top:10px;">Kamera başlatılıyor…</p>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" id="btn-barcode-manual-toggle">🔢 Barkodu Elle Gir</button>
+    </div>
+    <div class="barcode-manual-box" id="barcode-manual-box" style="display:none;">
+      <input type="text" inputmode="numeric" pattern="[0-9]*" id="barcode-manual-input" placeholder="Örn: 8690504041304">
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-barcode-manual-search">Ürünü Ara</button>
+      </div>
+    </div>
+    <div class="footer-note" style="margin-top:20px;">Barkod arama için internet bağlantısı gereklidir; sonuçlar <a href="https://world.openfoodfacts.org" style="color:var(--brand);">Open Food Facts</a> topluluk veri tabanından gelir ve her ürünü kapsamayabilir.</div>
+  </section>
+
+  <!-- ============ LOADING ============ -->
+  <section id="screen-loading" class="screen">
+    <div class="loading-wrap">
+      <div class="scanline-box"><div class="scanline"></div></div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="loading-label" id="progress-label">Hazırlanıyor…</div>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="screen-result" class="screen">
+    <div class="topbar">
+      <button class="topbar__back" data-go="home">← Yeni Tarama</button>
+    </div>
+
+    <div class="warn-banner" id="result-warn-banner" style="display:none;">
+      <div class="warn-banner__title">⚠️ Profilinle Uyuşmayabilir</div>
+      <div id="result-warn-list"></div>
+    </div>
+
+    <div class="product-meta" id="result-product-meta" style="display:none;">
+      <div class="product-meta__name" id="result-product-name"></div>
+      <div class="product-meta__sub" id="result-product-brand"></div>
+      <div class="product-meta__code" id="result-product-code"></div>
+    </div>
+    <div class="result-top">
+      <div class="stamp" id="result-stamp">—</div>
+      <div class="score-num" id="result-score">—</div>
+      <div class="score-label">/ 100 Genel Sağlık Skoru</div>
+      <div id="result-score-breakdown" style="margin-top:12px;font-size:.74rem;color:var(--ink-soft);line-height:1.55;"></div>
+      <p class="verdict-desc" id="result-desc"></p>
+      <div class="nutri-badges" id="result-badges" style="display:none;"></div>
+    </div>
+
+    <div id="result-nutrition-wrap" style="display:none;">
+      <div class="section-title">Besin Değerleri (100g)</div>
+      <table class="nutri-table" id="result-nutri-table"></table>
+    </div>
+
+    <div class="section-title">Tespit Edilen İçerikler</div>
+    <div id="result-list"></div>
+
+    <div id="result-alt-wrap" style="display:none;">
+      <div class="section-title">Daha Temiz Alternatifler</div>
+      <div id="result-alt-list"></div>
+    </div>
+
+    <details class="raw-details">
+      <summary>Okunan metni gör</summary>
+      <pre id="raw-text"></pre>
+    </details>
+
+    <div class="disclaimer">Skor ve açıklamalar genel düzenleyici kaynaklardan ve bilimsel görüş birliğinden derlenmiştir; OCR (görüntüden metin okuma) hata yapabilir ve veri tabanımız her katkı maddesini kapsamayabilir. Bu bir tıbbi değerlendirme değildir. Alternatif ürün önerileri otomatik oluşturulur, bir onay ya da reklam değildir.</div>
+  </section>
+
+  <!-- ============ HISTORY ============ -->
+  <section id="screen-history" class="screen">
+    <div class="topbar">
+      <button class="topbar__back" data-go="home">← Geri</button>
+    </div>
+    <h2 class="hero" style="font-size:1.2rem;">Geçmiş Taramalar</h2>
+    <div id="history-list" style="margin-top:14px;"></div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" id="btn-clear-history">Geçmişi Temizle</button>
+    </div>
+  </section>
+
+  <!-- ============ ERROR ============ -->
+  <section id="screen-error" class="screen">
+    <div class="error-box">
+      <div class="error-box__icon">⚠️</div>
+      <h2 style="font-size:1.1rem;">Bir şeyler ters gitti</h2>
+      <p style="color:var(--ink-soft);margin-top:10px;font-size:.88rem;" id="error-message">Fotoğraf okunamadı. Daha net bir görüntüyle tekrar dene ya da içeriği elle yaz.</p>
+      <div class="btn-row" style="margin-top:20px;">
+        <button class="btn btn-secondary" data-go="home">Ana Sayfa</button>
+        <button class="btn btn-primary" data-go="manual">Elle Yaz</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============ ABOUT MODAL ============ -->
+<div class="modal" id="about-modal">
+  <div class="modal__card">
+    <div class="modal__title">Hakkında ve Sınırlamalar</div>
+    <p><strong>Ne yapar:</strong> Fotoğrafını çektiğin ya da yazdığın içindekiler listesini, bilinen katkı maddesi ve bileşen veri tabanımızla karşılaştırır; genel düzenleyici kaynaklara (AB gıda mevzuatı, IARC, WHO gibi) dayanan kısa notlar ve bir temizlik skoru sunar.</p>
+    <p><strong>Ne yapmaz:</strong> Tıbbi teşhis, beslenme reçetesi ya da kişiye özel sağlık tavsiyesi vermez. Alerji ya da kronik bir rahatsızlığın varsa ürün seçimlerini mutlaka bir sağlık profesyoneliyle değerlendir.</p>
+    <p><strong>Sınırlamalar:</strong> Görüntüden metin okuma (OCR) bulanık, kırışık ya da çok küçük yazılarda hata yapabilir. Veri tabanımız en yaygın katkı maddelerini kapsar ama her ürünü ya da her yerel ismi tanımayabilir. Tanınmayan bir madde "zararlı değildir" anlamına gelmez, yalnızca veri tabanımızda karşılığı bulunmadığı anlamına gelir.</p>
+    <p><strong>Skor nasıl hesaplanır:</strong> Genel skor; beslenme kalitesi, temiz etiket, katkı profili ve işlenmişlikten oluşur. Ürün kategorisine göre besin eşikleri uygulanır; yüksek şeker/tuz/doymuş yağ gibi güçlü olumsuzluklarda skor üst sınırı konabilir. Barkodla taranan ürünlerde mevcut NOVA/Nutri-Score verisi skora yansır. OCR/elle girişte besin tablosu okunabildiyse Nutri-Score ve içerik sinyallerinden tahmini NOVA hesaplanır. Veri yetersizse skor bilinçli olarak belirsiz kalabilir; 100 puan yalnızca güçlü ve sade kanıt bulunan ürünlerde mümkün olur.</p>
+    <p><strong>Profilim:</strong> Vegan/vejetaryen/glütensiz/laktozsuz tercihlerin ve alerjenlerin cihazında saklanır; bir üründe uyuşmayan bir içerik tespit edilirse sonuç ekranında ayrıca uyarılırsın. Bu, tıbbi bir alerjen taraması değildir — ciddi alerjin varsa etiketi mutlaka kendin de kontrol et.</p>
+    <p><strong>Besin değerleri ve alternatifler:</strong> Bu bilgiler yalnızca barkodla bulunan ürünlerde, Open Food Facts verisi mevcutsa gösterilir. Alternatif ürün önerileri aynı kategorideki, veri tabanına göre daha iyi puanlı ürünlerdir; bir onay, sponsorluk ya da reklam değildir.</p>
+    <p><strong>Çevrimdışı kullanım:</strong> Fotoğraftan okuma (OCR) ve barkod tarama motorları ilk başarılı kullanımdan sonra cihazda önbelleğe alınır ve internet olmadan da çalışabilir. Ancak barkodla ürün arama her zaman internet gerektirir, çünkü canlı bir veri tabanı sorgusudur.</p>
+    <button class="btn btn-secondary modal__close" id="btn-close-about">Kapat</button>
+  </div>
+</div>
+
+<input type="file" id="camera-input" accept="image/*" capture="environment" hidden>
+<input type="file" id="gallery-input" accept="image/*" hidden>
+<div class="modal" id="ocr-crop-modal"><div class="modal__card ocr-crop-card"><div class="modal__title">İçindekiler alanını seç</div><p style="color:var(--ink-soft);font-size:.82rem;line-height:1.5;">Gereksiz yazıları dışarıda bırakmak için sadece içindekiler/besin tablosunu seç.</p><div class="ocr-crop-stage" id="ocr-crop-stage"><img id="ocr-crop-image" alt="OCR fotoğrafı"><div id="ocr-crop-selection"></div></div><div class="btn-row" style="margin-top:14px;"><button class="btn btn-secondary" id="btn-crop-cancel">İptal</button><button class="btn btn-primary" id="btn-crop-analyze">Oku</button></div></div></div><div class="modal" id="ocr-review-modal"><div class="modal__card ocr-review-card"><div class="modal__title">Okunan içeriği kontrol et</div><p class="ocr-review-note">OCR sonucu otomatik olarak düzeltilmeye çalışıldı. Yalnızca gerçekten etikette gördüğün bilgileri bırak. Emin olmadığın bir maddeyi eklemek yerine fotoğrafı yeniden çekmek daha güvenlidir.</p><div class="ocr-review-meta"><span class="ocr-review-chip" id="ocr-review-confidence">OCR güveni —</span><span class="ocr-review-chip" id="ocr-review-source">Çoklu okuma</span></div><textarea id="ocr-review-text" class="ocr-review-text"></textarea><div class="btn-row" style="margin-top:14px;"><button class="btn btn-secondary" id="btn-ocr-review-cancel">İptal</button><button class="btn btn-primary" id="btn-ocr-review-analyze">Analiz Et</button></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.23.0/umd/index.min.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  /* ========================================================
+     1) İÇERİK / KATKI MADDESİ VERİ TABANI
+     tier: 'safe' | 'caution' | 'risky'
+     match: normalize() sonrası aranacak (aksansız, küçük harf) varyantlar
+     ======================================================== */
+  var INGREDIENT_DB = [
+    // ---- SAFE / doğal ve temel bileşenler ----
+    {id:'tuz', display:`Tuz (Sodyum Klorür)`, cat:`Temel Bileşen`, tier:'safe', weight:0, match:['tuz','sodyum klorur','salt'], note:`Doğal bir bileşendir; günlük toplam tuz tüketiminin fazla olmamasına dikkat etmek genel sağlık açısından önemlidir.`},
+    {id:'seker', display:`Şeker (Sakaroz)`, cat:`Tatlandırıcı (Doğal)`, tier:'safe', weight:0, match:['seker','sakaroz','sugar','sucrose'], note:`Doğal bir tatlandırıcıdır; sık ve yüksek miktarda tüketimi genel beslenme önerilerinde sınırlandırılır.`},
+    {id:'un', display:`Buğday Unu`, cat:`Temel Bileşen`, tier:'safe', weight:0, match:['bugday unu','tam bugday unu','un','wheat flour','flour'], flags:['gluten'], note:`Temel bir tahıl bileşenidir, katkı maddesi değildir.`},
+    {id:'zeytinyagi', display:`Zeytinyağı`, cat:`Yağ`, tier:'safe', match:['zeytinyagi','zeytin yagi','olive oil'], note:`Doğal bitkisel yağdır, genel olarak sağlıklı bir yağ kaynağı kabul edilir.`},
+    {id:'aycicekyagi', display:`Ayçiçek Yağı`, cat:`Yağ`, tier:'safe', match:['aycicek yagi','sunflower oil'], note:`Yaygın kullanılan bitkisel bir yağdır; işlenme derecesine göre değerlendirilmelidir.`},
+    {id:'yumurta', display:`Yumurta`, cat:`Temel Bileşen`, tier:'safe', match:['yumurta','egg','eggs'], flags:['egg','not_vegan'], note:`Doğal bir gıda bileşenidir, katkı maddesi değildir.`},
+    {id:'sutyogurt', display:`Süt / Yoğurt`, cat:`Temel Bileşen`, tier:'safe', weight:0, match:['yogurt','sut','milk','yoghurt'], flags:['milk','not_vegan'], note:`Doğal süt ürünüdür, katkı maddesi değildir.`},
+    {id:'sutTozu', display:`Süt Tozu`, cat:`Süt Ürünü`, tier:'safe', weight:0, match:['sut tozu','milk powder','skimmed milk powder','yagsiz sut tozu'], flags:['milk','not_vegan'], note:`Sütten elde edilen bir bileşendir; katkı maddesi değildir.`},
+    {id:'maya', display:`Maya`, cat:`Temel Bileşen`, tier:'safe', weight:0, match:['maya','yeast'], note:`Doğal bir fermantasyon ajanıdır.`},
+    {id:'e500', display:`Kabartma Tozu / Sodyum Bikarbonat (E500)`, cat:`Kabartıcı`, tier:'safe', match:['e500','kabartma tozu','sodyum bikarbonat'], note:`Yaygın ve genel olarak güvenli kabul edilen bir kabartma ajanıdır.`},
+    {id:'sirke', display:`Sirke`, cat:`Temel Bileşen`, tier:'safe', match:['sirke','vinegar'], note:`Doğal fermente bir üründür.`},
+    {id:'bal', display:`Bal`, cat:`Tatlandırıcı (Doğal)`, tier:'safe', weight:0, match:['bal','honey'], flags:['not_vegan'], note:`Doğal bir tatlandırıcıdır; veganlar tarafından genellikle tercih edilmez.`},
+    {id:'jelatin', display:`Jelatin`, cat:`Kıvam/Jelleştirici`, tier:'safe', match:['jelatin','gelatin'], flags:['not_vegan','not_vegetarian'], note:`Genellikle hayvansal kaynaklıdır (sığır/domuz); vejetaryen ve veganlar için uygun değildir.`},
+    {id:'peynialtisuyu', display:`Peynir Altı Suyu (Whey)`, cat:`Süt Ürünü`, tier:'safe', match:['peynir alti suyu','whey'], flags:['milk','not_vegan'], note:`Süt bazlı bir yan üründür, birçok işlenmiş gıdada dolgu/protein kaynağı olarak kullanılır.`},
+    {id:'kazein', display:`Kazein`, cat:`Süt Ürünü`, tier:'safe', match:['kazein','casein'], flags:['milk','not_vegan'], note:`Süt kaynaklı bir proteindir.`},
+    {id:'kuruyemis', display:`Kuruyemiş (Fındık/Badem/Ceviz vb.)`, cat:`Temel Bileşen`, tier:'safe', match:['findik','badem','ceviz','fistik','kaju','kuruyemis','nuts','hazelnut','hazelnuts','almond','almonds','walnut','walnuts','peanut','peanuts','cashew','cashews'], flags:['nuts'], note:`Doğal bir bileşendir; yaygın bir alerjen olduğu için alerjisi olanların dikkat etmesi gerekir.`},
+    {id:'susam', display:`Susam`, cat:`Temel Bileşen`, tier:'safe', match:['susam','sesame'], flags:['sesame'], note:`Doğal bir bileşendir; yaygın bir alerjen olarak kabul edilir.`},
+    {id:'kakao', display:`Kakao`, cat:`Temel Bileşen`, tier:'safe', match:['kakao','cocoa','cacao'], note:`Doğal bir bileşendir.`},
+    {id:'kakaoTozu', display:`Kakao Tozu`, cat:`Temel Bileşen`, tier:'safe', match:['kakao tozu','cocoa powder','cacao powder'], note:`Kakao çekirdeklerinden elde edilen temel bir bileşendir.`},
+    {id:'hurma', display:`Hurma / Hurma Tozu`, cat:`Meyve / Tatlandırıcı`, tier:'safe', weight:0, match:['hurma tozu','hurma','date powder','dates','date'], note:`Meyve kaynaklı bir bileşendir; hurma doğal olarak şeker içerir. Toplam şeker miktarı besin tablosundan ayrıca değerlendirilmelidir.`},
+    {id:'sheaYagi', display:`Shea Yağı`, cat:`Yağ`, tier:'safe', weight:0, match:['shea yagi','shea butter','shea fat'], note:`Bitkisel yağ kaynağıdır; miktarı ve doymuş yağ profili besin tablosuyla birlikte değerlendirilmelidir.`},
+    {id:'hindistanCeviziYagi', display:`Hindistan Cevizi Yağı`, cat:`Yağ`, tier:'safe', weight:0, match:['hindistan cevizi yagi','hindistancevizi yagi','coconut oil'], note:`Bitkisel yağ kaynağıdır; doymuş yağ oranı yüksek olabildiği için miktarı besin tablosuyla birlikte değerlendirilmelidir.`},
+    {id:'hindibaLifi', display:`Hindiba Kökü Lifi`, cat:`Lif`, tier:'safe', weight:0, match:['hindiba koku lifi','hindiba kok lifi','chicory root fiber','chicory root fibre'], note:`Lif kaynağıdır; toplam lif miktarı besin tablosundan ayrıca değerlendirilmelidir.`},
+    {id:'e100', display:`Kurkumin (E100)`, cat:`Renklendirici (Doğal)`, tier:'safe', match:['e100','kurkumin'], note:`Zerdeçaldan elde edilen doğal bir renklendiricidir, genel olarak güvenli kabul edilir.`},
+    {id:'e140', display:`Klorofiller (E140)`, cat:`Renklendirici (Doğal)`, tier:'safe', match:['e140','klorofil'], note:`Bitkilerden elde edilen doğal yeşil renklendiricidir.`},
+    {id:'e141', display:`Bakır Klorofil Kompleksleri (E141)`, cat:`Renklendirici (Doğal)`, tier:'safe', match:['e141'], note:`Klorofilin daha stabil bir türevidir, genel olarak güvenli kabul edilir.`},
+    {id:'e160a', display:`Karotenoidler / Beta-Karoten (E160a)`, cat:`Renklendirici (Doğal)`, tier:'safe', match:['e160a','beta karoten','karotenoidler'], note:`Doğada bulunan turuncu-sarı doğal bir renklendiricidir; A vitamini öncüsüdür.`},
+    {id:'e162', display:`Pancar Kırmızısı / Betanin (E162)`, cat:`Renklendirici (Doğal)`, tier:'safe', match:['e162','pancar kirmizisi','betanin'], note:`Kırmızı pancardan elde edilen doğal bir renklendiricidir.`},
+    {id:'e163', display:`Antosiyaninler (E163)`, cat:`Renklendirici (Doğal)`, tier:'safe', match:['e163','antosiyaninler'], note:`Üzüm, lahana gibi bitkilerden elde edilen doğal renklendiricilerdir.`},
+    {id:'e172', display:`Demir Oksitler (E172)`, cat:`Renklendirici`, tier:'safe', match:['e172','demir oksit'], note:`Genel olarak güvenli kabul edilen mineral kökenli bir renklendiricidir.`},
+    {id:'e300', display:`Askorbik Asit / C Vitamini (E300)`, cat:`Antioksidan`, tier:'safe', match:['e300','askorbik asit','vitamin c','c vitamini'], note:`Hem besin öğesi hem antioksidan olarak kullanılır, genel olarak güvenlidir.`},
+    {id:'e301', display:`Sodyum Askorbat (E301)`, cat:`Antioksidan`, tier:'safe', match:['e301','sodyum askorbat'], note:`C vitamininin bir formudur, genel olarak güvenli kabul edilir.`},
+    {id:'e306', display:`Tokoferoller / E Vitamini (E306)`, cat:`Antioksidan`, tier:'safe', match:['e306','tokoferoller','vitamin e','e vitamini'], note:`Doğal bir antioksidandır, genel olarak güvenlidir.`},
+    {id:'e322', display:`Lesitin (E322)`, cat:`Emülgatör`, tier:'safe', match:['e322','lesitin','soya lesitini'], flags:['soy'], note:`Genellikle soyadan elde edilen doğal bir emülgatördür; soya alerjisi olanların dikkat etmesi gerekir.`},
+    {id:'e330', display:`Sitrik Asit (E330)`, cat:`Asitlik Düzenleyici`, tier:'safe', match:['e330','sitrik asit'], note:`Turunçgillerde doğal olarak bulunur, geniş çapta güvenli kabul edilir.`},
+    {id:'e331', display:`Sodyum Sitrat (E331)`, cat:`Asitlik Düzenleyici`, tier:'safe', match:['e331','sodyum sitrat'], note:`Genel olarak güvenli kabul edilen bir asitlik düzenleyicidir.`},
+    {id:'e332', display:`Potasyum Sitrat (E332)`, cat:`Asitlik Düzenleyici`, tier:'safe', match:['e332','potasyum sitrat'], note:`Genel olarak güvenli kabul edilir.`},
+    {id:'e410', display:`Keçiboynuzu Gamı (E410)`, cat:`Kıvam Arttırıcı`, tier:'safe', match:['e410','keciboynuzu gami','karob gami'], note:`Doğal bitki kaynaklı bir kıvam arttırıcıdır.`},
+    {id:'e412', display:`Guar Gamı (E412)`, cat:`Kıvam Arttırıcı`, tier:'safe', match:['e412','guar gami','guar sakizi'], note:`Doğal bir kıvam arttırıcıdır, genel olarak güvenlidir.`},
+    {id:'e415', display:`Ksantan Gamı (E415)`, cat:`Kıvam Arttırıcı`, tier:'safe', match:['e415','ksantan gami','ksantan sakizi'], note:`Fermantasyon yoluyla üretilen, yaygın ve güvenli kabul edilen bir kıvam arttırıcıdır.`},
+    {id:'e440', display:`Pektin (E440)`, cat:`Jelleştirici`, tier:'safe', match:['e440','pektin'], note:`Meyvelerde doğal olarak bulunan bir jelleştiricidir.`},
+    {id:'e960', display:`Steviol Glikozitleri / Stevia (E960)`, cat:`Tatlandırıcı (Doğal)`, tier:'safe', match:['e960','steviol glikozitleri','stevia'], note:`Stevia bitkisinden elde edilen doğal, kalorisiz bir tatlandırıcıdır.`},
+
+    // ---- CAUTION / dikkat, ölçülü tüketim ----
+    {id:'e200', display:`Sorbik Asit / Sorbatlar (E200-203)`, cat:`Koruyucu`, tier:'caution', match:['e200','e201','e202','e203','sorbik asit','sorbic acid','potasyum sorbat','potassium sorbate','kalsiyum sorbat','calcium sorbate'], note:`Yaygın kullanılan koruyuculardır; genel olarak güvenli kabul edilse de bazı kişilerde hafif deri veya solunum duyarlılığı bildirilmiştir.`},
+    {id:'e210', display:`Benzoik Asit / Benzoatlar (E210-213)`, cat:`Koruyucu`, tier:'caution', match:['e210','e211','e212','e213','benzoik asit','benzoic acid','benzoatlar','benzoates','sodyum benzoat','sodium benzoate','potasyum benzoat','kalsiyum benzoat','calcium benzoate'], note:`C vitamini ile birlikte bulunduğunda eser miktarda benzen oluşabileceği ve bazı çocuklarda hiperaktiviteyle ilişkilendirildiği bildirilmiştir.`},
+    {id:'e220', display:`Sülfitler / Sülfür Dioksit (E220-228)`, cat:`Koruyucu`, tier:'caution', match:['e220','e221','e222','e223','e224','e226','e227','e228','sulfur dioksit','sulfitler','potasyum metabisulfit','potassium metabisulfite','kalsiyum sulfit','calcium sulphite','kalsiyum hidrojensulfit','potasyum hidrojensulfit'], note:`Özellikle astımı olan kişilerde alerjik reaksiyona yol açabilir; AB'de içerikte belirtilmesi zorunludur.`},
+    {id:'e280', display:`Propiyonik Asit / Propiyonatlar (E280-283)`, cat:`Koruyucu`, tier:'caution', match:['e280','e281','e282','e283','propiyonik asit','propionat'], note:`Genel olarak güvenli kabul edilir; bazı çalışmalarda yüksek miktarda tüketimde baş ağrısıyla ilişkilendirilmiştir.`},
+    {id:'e310', display:`Gallatlar (E310-312)`, cat:`Antioksidan`, tier:'caution', match:['e310','e311','e312','propil gallat','gallat'], note:`Sentetik antioksidanlardır; yüksek dozlarda bazı hayvan çalışmalarında olumsuz etkiler bildirilmiştir.`},
+    {id:'e338', display:`Fosforik Asit / Fosfatlar (E338-341)`, cat:`Asitlik Düzenleyici`, tier:'caution', match:['e338','e339','e340','e341','fosforik asit','fosfat','kalsiyum fosfat','calcium phosphate'], note:`Yüksek miktarda ve sık tüketimin kemik ve böbrek sağlığı üzerine olumsuz etkisi olabileceği tartışılmaktadır.`},
+    {id:'e407', display:`Karragenan (E407)`, cat:`Kıvam Arttırıcı`, tier:'caution', match:['e407','karragenan'], note:`Deniz yosunundan elde edilir; bazı araştırmalarda sindirim sistemi iltihaplanmasıyla ilişkilendirilmiştir, tartışmalı bir maddedir.`},
+    {id:'e420', display:`Sorbitol (E420)`, cat:`Tatlandırıcı`, tier:'caution', match:['e420','sorbitol'], note:`Bir şeker alkolüdür; yüksek miktarda tüketildiğinde şişkinlik ve ishal gibi sindirim sorunlarına yol açabilir.`},
+    {id:'e421', display:`Mannitol (E421)`, cat:`Tatlandırıcı`, tier:'caution', match:['e421','mannitol'], note:`Bir şeker alkolüdür; fazla tüketimi sindirim rahatsızlığı yapabilir.`},
+    {id:'e450', display:`Difosfatlar / Polifosfatlar (E450-452)`, cat:`Kıvam Arttırıcı`, tier:'caution', match:['e450','e451','e452','polifosfat','difosfat','diphosphates','trifosfat','triphosphates','polyphosphates'], note:`İşlenmiş et ve şarküteri ürünlerinde yaygındır; yüksek fosfat alımı böbrek ve kemik sağlığıyla ilişkilendirilmiştir.`},
+    {id:'e471', display:`Mono ve Digliseritler (E471)`, cat:`Emülgatör`, tier:'caution', match:['e471','monogliserit','digliserit'], note:`Bitkisel veya hayvansal kaynaklı olabilir; kaynağı etikette genelde belirtilmediği için bazı tüketiciler açısından belirsizlik yaratır.`},
+    {id:'e472', display:`Yağ Asidi Esterleri (E472)`, cat:`Emülgatör`, tier:'caution', match:['e472'], note:`Emülgatör olarak kullanılır; genel olarak güvenli kabul edilir ama kaynağı belirsiz olabilir.`},
+    {id:'e120', display:`Koşnil / Karmin (E120)`, cat:`Renklendirici`, tier:'caution', match:['e120','kosnil','karmin','cochineal','carmine'], flags:['not_vegan','not_vegetarian'], note:`Böcek kaynaklı doğal bir kırmızı renklendiricidir; nadiren alerjik reaksiyona yol açabilir, vejetaryen ve veganlar için uygun değildir.`},
+    {id:'e621', display:`Monosodyum Glutamat / MSG (E621)`, cat:`Lezzet Arttırıcı`, tier:'caution', match:['e621','monosodyum glutamat','msg'], note:`Bilimsel kanıtlar genel popülasyon için güvenli olduğunu gösterse de bazı hassas kişiler baş ağrısı gibi belirtiler bildirmektedir.`},
+    {id:'e622', display:`Diğer Glutamatlar (E622-625)`, cat:`Lezzet Arttırıcı`, tier:'caution', match:['e622','e623','e624','e625'], note:`MSG'ye benzer şekilde lezzet arttırıcı olarak kullanılır.`},
+    {id:'e626', display:`İnosinat / Guanilat (E626-635)`, cat:`Lezzet Arttırıcı`, tier:'caution', match:['e626','e627','e628','e629','e630','e631','e632','e633','e634','e635','inosinat','guanilat'], note:`Genellikle MSG ile birlikte kullanılan lezzet arttırıcılardır.`},
+    {id:'e900', display:`Dimetil Polisiloksan (E900)`, cat:`Köpük Önleyici`, tier:'caution', match:['e900','dimetil polisiloksan','dimetilpolisiloksan','dimethylpolysiloxane'], note:`Köpük önleyici olarak az miktarda kullanılır, genel olarak güvenli kabul edilir.`},
+    {id:'e950', display:`Asesülfam K (E950)`, cat:`Yapay Tatlandırıcı`, tier:'caution', match:['e950','asesulfam'], note:`Kalorisiz yapay bir tatlandırıcıdır; güvenliği bilim çevrelerinde tartışılmaya devam etmektedir.`},
+    {id:'e952', display:`Siklamat (E952)`, cat:`Yapay Tatlandırıcı`, tier:'caution', match:['e952','siklamat'], note:`Bazı ülkelerde (ör. ABD) yasaklıdır; AB'de belirli miktarlarla kullanımına izin verilmektedir.`},
+    {id:'e954', display:`Sakarin (E954)`, cat:`Yapay Tatlandırıcı`, tier:'caution', match:['e954','sakarin'], note:`Uzun süredir kullanılan yapay bir tatlandırıcıdır; geçmişte kanser tartışmaları olsa da güncel değerlendirmeler düşük risk göstermektedir.`},
+    {id:'e955', display:`Sukraloz (E955)`, cat:`Yapay Tatlandırıcı`, tier:'caution', match:['e955','sukraloz'], note:`Kalorisiz yapay bir tatlandırıcıdır; bağırsak mikrobiyotası üzerindeki etkileri hâlâ araştırılmaktadır.`},
+    {id:'e961', display:`Neotam (E961)`, cat:`Yapay Tatlandırıcı`, tier:'caution', match:['e961','neotam'], note:`Çok az miktarda kullanılan, yoğun tatlı bir yapay tatlandırıcıdır.`},
+    {id:'palmyagi', display:`Palm Yağı`, cat:`Yağ`, tier:'caution', match:['palm yagi','palm yag','palm oil'], note:`Doymuş yağ oranı yüksektir; ayrıca üretimi çevresel etkileri nedeniyle tartışmalıdır.`},
+    {id:'glikozsurubu', display:`Glikoz(-Früktoz) Şurubu`, cat:`Tatlandırıcı`, tier:'caution', match:['glikoz fruktoz surubu','glikoz surubu','glucose syrup','glucose-fructose syrup','glucose fructose syrup'], note:`Yoğun işlenmiş bir şekerdir; sık tüketimi kan şekeri ve kilo yönetimi açısından dikkat gerektirir.`},
+    {id:'maltodekstrin', display:`Maltodekstrin`, cat:`Dolgu / Kıvam Maddesi`, tier:'caution', match:['maltodekstrin','maltodextrin'], note:`Yüksek glisemik indekse sahiptir, kan şekerini hızla yükseltebilir.`},
+
+    // ---- RISKY / kaçınılması sıkça önerilen ----
+    {id:'e102', display:`Tartrazin (E102)`, cat:`Renklendirici (Yapay)`, tier:'risky', match:['e102','tartrazin'], note:`AB düzenlemelerine göre "çocuklarda aktivite ve dikkatte olumsuz etkiye yol açabilir" uyarısı taşıması zorunlu yapay renklendiricilerden biridir.`},
+    {id:'e104', display:`Kinolin Sarısı (E104)`, cat:`Renklendirici (Yapay)`, tier:'risky', match:['e104','kinolin sarisi'], note:`AB'nin çocuklarla ilgili uyarı etiketini zorunlu kıldığı yapay renklendiricilerden biridir.`},
+    {id:'e110', display:`Günbatımı Sarısı / Sunset Yellow (E110)`, cat:`Renklendirici (Yapay)`, tier:'risky', match:['e110','gunbatimi sarisi','sunset yellow'], note:`Çocuklarda dikkat ve aktivite üzerinde olası olumsuz etki uyarısı taşıması AB'de zorunlu olan renklendiricilerdendir.`},
+    {id:'e122', display:`Karmozin / Azorubin (E122)`, cat:`Renklendirici (Yapay)`, tier:'risky', match:['e122','karmozin','azorubin'], note:`AB'nin çocuklara yönelik uyarı etiketini zorunlu kıldığı renklendiricilerdendir.`},
+    {id:'e123', display:`Amarant (E123)`, cat:`Renklendirici (Yapay)`, tier:'risky', match:['e123','amarant'], note:`ABD'de gıdalarda kullanımı yasaklanmıştır; bazı ülkelerde sınırlı miktarlarda kullanımına hâlâ izin verilmektedir.`},
+    {id:'e124', display:`Ponceau 4R (E124)`, cat:`Renklendirici (Yapay)`, tier:'risky', match:['e124','ponceau'], note:`AB'nin çocuklara yönelik uyarı etiketini zorunlu kıldığı yapay renklendiricilerdendir.`},
+    {id:'e127', display:`Eritrosin (E127)`, cat:`Renklendirici (Yapay)`, tier:'risky', match:['e127','eritrosin'], note:`Yüksek dozlarda tiroid fonksiyonlarını etkileyebileceği bazı çalışmalarda öne sürülmüştür.`},
+    {id:'e129', display:`Allura Kırmızısı (E129)`, cat:`Renklendirici (Yapay)`, tier:'risky', match:['e129','allura kirmizisi','allura red'], note:`AB'nin çocuklara yönelik uyarı etiketini zorunlu kıldığı yapay renklendiricilerdendir.`},
+    {id:'e171', display:`Titanyum Dioksit (E171)`, cat:`Renklendirici`, tier:'risky', match:['e171','titanyum dioksit'], note:`Genotoksisite endişeleri nedeniyle Avrupa Birliği'nde 2022'den itibaren gıda katkı maddesi olarak kullanımı yasaklanmıştır.`},
+    {id:'e249', display:`Nitrit / Nitrat (E249-252)`, cat:`Koruyucu`, tier:'risky', match:['e249','e250','e251','e252','sodyum nitrit','sodium nitrite','potasyum nitrat','potassium nitrate','sodyum nitrat','sodium nitrate'], note:`Özellikle işlenmiş et ürünlerinde pişirme sırasında kanserojen nitrozaminlerin oluşumuna katkıda bulunabileceği için yakından takip edilen bir katkı maddesi grubudur.`},
+    {id:'e319', display:`TBHQ / BHA / BHT (E319-321)`, cat:`Antioksidan (Sentetik)`, tier:'risky', match:['e319','e320','e321','tbhq','bha','bht','butilhidroksianizol','butilhidroksitoluen'], note:`Bazı ülkelerde kullanımı sınırlandırılmış sentetik antioksidanlardır; yüksek dozda hayvan çalışmalarında olumsuz etkiler bildirilmiştir.`},
+    {id:'transyag', display:`Kısmen Hidrojenize Yağ / Trans Yağ`, cat:`Yağ`, tier:'risky', match:['kismen hidrojene','trans yag','hidrojene bitkisel yag','hydrogenated vegetable oil','partially hydrogenated','trans fat'], note:`Kalp-damar hastalığı riskini artırdığı geniş çapta bilimsel olarak kabul edilmiştir; birçok ülkede kullanımı sınırlandırılmıştır.`},
+    {id:'yfms', display:`Yüksek Früktozlu Mısır Şurubu (YFMŞ)`, cat:`Tatlandırıcı`, tier:'risky', match:['yuksek fruktozlu misir surubu','misir surubu','high fructose corn syrup','corn syrup'], note:`Yoğun işlenmiş bir tatlandırıcıdır; aşırı tüketiminin obezite ve metabolik sorunlarla ilişkili olduğu sıkça belirtilir.`},
+    {id:'e951', display:`Aspartam (E951)`, cat:`Yapay Tatlandırıcı`, tier:'risky', match:['e951','aspartam'], note:`Dünya Sağlık Örgütü'ne bağlı IARC tarafından 2023'te "insanlar için muhtemel kanserojen" (Grup 2B) olarak sınıflandırılmıştır; ayrıca fenilketonüri (PKU) hastaları için tehlikelidir.`},
+
+    // ---- EK KAPSAM / yaygın bileşenler, katkılar ve alerjenler ----
+    {id:'e262', display:`Asetatlar (E262)`, cat:`Asitlik Düzenleyici`, tier:'safe', weight:0, match:['e262','sodyum asetat','sodium acetate'], note:`Asitlik düzenleyici/koruyucu olarak kullanılan asetat tuzlarıdır.`},
+    {id:'e296', display:`Malik Asit (E296)`, cat:`Asitlik Düzenleyici`, tier:'safe', weight:0, match:['e296','malik asit','malic acid'], note:`Meyvelerde doğal olarak bulunan bir organik asittir.`},
+    {id:'e334', display:`Tartarik Asit (E334)`, cat:`Asitlik Düzenleyici`, tier:'safe', weight:0, match:['e334','tartarik asit','tartaric acid'], note:`Üzüm gibi bazı meyvelerde doğal olarak bulunan bir asittir.`},
+    {id:'e418', display:`Gellan Gamı (E418)`, cat:`Kıvam Arttırıcı`, tier:'safe', weight:0, match:['e418','gellan gum','gellan gami','gellan gam'], note:`Fermentasyonla üretilen kıvam arttırıcıdır.`},
+    {id:'e425', display:`Konjak (E425)`, cat:`Kıvam Arttırıcı`, tier:'safe', weight:0, match:['e425','konjak','konjac','glucomannan'], note:`Bitki kaynaklı bir kıvam arttırıcıdır.`},
+    {id:'e460', display:`Selüloz (E460)`, cat:`Kıvam Arttırıcı`, tier:'safe', weight:0, match:['e460','seluloz','cellulose'], note:`Bitkilerde bulunan lif yapısının bir türevidir.`},
+    {id:'e466', display:`Karboksimetil Selüloz (E466)`, cat:`Kıvam Arttırıcı`, tier:'caution', weight:1, match:['e466','karboksimetil seluloz','carboxymethyl cellulose'], note:`Kıvam ve stabilite sağlamak için kullanılır; katkı sayısının artması ürünün işlenmişlik profilini yükseltebilir.`},
+    {id:'e476', display:`Poligliserol Polirisinoleat (E476)`, cat:`Emülgatör`, tier:'caution', weight:1, match:['e476','pgpr','poligliserol polirisinoleat'], note:`Özellikle çikolata ürünlerinde kullanılan bir emülgatördür.`},
+    {id:'e481', display:`Sodyum Stearoil-2-Laktilat (E481)`, cat:`Emülgatör`, tier:'caution', weight:1, match:['e481','sodyum stearoil 2 laktilat','sodium stearoyl lactylate'], note:`Emülgatör ve hamur düzenleyici olarak kullanılır.`},
+    {id:'e482', display:`Kalsiyum Stearoil-2-Laktilat (E482)`, cat:`Emülgatör`, tier:'caution', weight:1, match:['e482','kalsiyum stearoil 2 laktilat'], note:`Emülgatör ve hamur düzenleyici olarak kullanılır.`},
+    {id:'e551', display:`Silisyum Dioksit (E551)`, cat:`Topaklanma Önleyici`, tier:'safe', weight:0, match:['e551','silisyum dioksit','silica'], note:`Topaklanmayı önlemek için kullanılan mineral kökenli bir katkıdır.`},
+    {id:'e508', display:`Potasyum Klorür (E508)`, cat:`Mineral Tuz`, tier:'safe', weight:0, match:['e508','potasyum klorur','potassium chloride'], note:`Tuz azaltıcı formülasyonlarda sodyum klorüre alternatif olarak kullanılabilir.`},
+    {id:'e509', display:`Kalsiyum Klorür (E509)`, cat:`Sertleştirici`, tier:'safe', weight:0, match:['e509','kalsiyum klorur','calcium chloride'], note:`Sertleştirici ve stabilizör olarak kullanılan mineral tuzdur.`},
+    {id:'modifiedstarch', display:`Modifiye Nişasta`, cat:`Kıvam / Stabilizör`, tier:'caution', weight:1, match:['modifiye nisasta','modifiye mısır nisastasi','modified starch','modified corn starch'], note:`Nişastanın teknolojik özelliklerini değiştirmek için işlenmiş formudur; tek başına zararlı anlamına gelmez ancak işlenmişlik sinyalidir.`},
+    {id:'invertSugar', display:`İnvert Şeker`, cat:`Tatlandırıcı`, tier:'caution', weight:2, match:['invert seker','invert sugar'], note:`Serbest şeker içeren yoğun bir tatlandırıcıdır; sık tüketiminde dikkat edilmelidir.`},
+    {id:'fructose', display:`Fruktoz`, cat:`Şeker`, tier:'caution', weight:1, match:['fruktoz','fructose'], note:`Basit şekerdir; toplam ve eklenmiş şeker miktarı önemlidir.`},
+    {id:'mısırşurubu', display:`Mısır Şurubu`, cat:`Tatlandırıcı`, tier:'caution', weight:2, match:['misir surubu','corn syrup'], note:`Eklenmiş şeker/tatlandırıcı olarak kullanılan yoğun bir şuruptur.`},
+    {id:'aroma', display:`Aroma Vericiler`, cat:`Aroma`, tier:'caution', weight:1, match:['aroma verici','aroma vericiler','flavoring','flavouring','aromalar'], note:`Tek başına güvenli/zararlı hükmü vermez; ancak ürünün daha yoğun formülasyonlu olduğuna dair bir işaret olabilir.`},
+    {id:'renklendirici', display:`Renklendirici`, cat:`Renklendirici`, tier:'caution', weight:1, match:['renklendirici','renklendiriciler','colorant','colouring'], note:`Katkı türünü belirtir; mümkünse spesifik E-kodu üzerinden ayrıca değerlendirilmelidir.`},
+    {id:'koruyucu', display:`Koruyucular`, cat:`Koruyucu`, tier:'caution', weight:1, match:['koruyucu','koruyucular','preservative','preservatives'], note:`Spesifik madde belirtilmediyse kesin risk çıkarımı yapmayız; içerik listesinin ayrıntılı okunması gerekir.`},
+    {id:'lif', display:`Lif`, cat:`Besin Öğesi`, tier:'safe', weight:0, match:['lif','fiber','fibre'], note:`Beslenme açısından olumlu bir bileşendir; Nutri-Score hesabında da olumlu puan sağlayabilir.`},
+    {id:'pirinc', display:`Pirinç`, cat:`Temel Bileşen`, tier:'safe', weight:0, match:['pirinc','rice'], note:`Temel tahıl bileşenidir.`},
+    {id:'yulaf', display:`Yulaf`, cat:`Temel Bileşen`, tier:'safe', weight:0, match:['yulaf','oat','oats'], note:`Lif içerebilen temel tahıl bileşenidir.`},
+    {id:'mısır', display:`Mısır`, cat:`Temel Bileşen`, tier:'safe', weight:0, match:['misir','corn','maize'], note:`Temel bitkisel bileşendir.`},
+    {id:'patates', display:`Patates`, cat:`Temel Bileşen`, tier:'safe', weight:0, match:['patates','potato'], note:`Temel sebze/tuber bileşenidir.`},
+    {id:'domates', display:`Domates`, cat:`Sebze`, tier:'safe', weight:0, match:['domates','tomato','tomatoes'], note:`Sebze bileşenidir.`},
+    {id:'mercimek', display:`Mercimek`, cat:`Baklagil`, tier:'safe', weight:0, match:['mercimek','lentil','lentils'], note:`Baklagildir; protein ve lif sağlayabilir.`},
+    {id:'nohut', display:`Nohut`, cat:`Baklagil`, tier:'safe', weight:0, match:['nohut','chickpea','chickpeas'], note:`Baklagildir; protein ve lif sağlayabilir.`},
+    {id:'fasulye', display:`Fasulye`, cat:`Baklagil`, tier:'safe', weight:0, match:['fasulye','bean','beans'], note:`Baklagildir; protein ve lif sağlayabilir.`},
+    {id:'balık', display:`Balık`, cat:`Hayvansal Bileşen`, tier:'safe', weight:0, match:['balik','fish'], note:`Protein kaynağıdır; ürünün toplam besin profili ayrıca değerlendirilmelidir.`},
+    {id:'tavuk', display:`Tavuk`, cat:`Hayvansal Bileşen`, tier:'safe', weight:0, match:['tavuk','chicken'], note:`Protein kaynağıdır; işlenmiş ürünlerde diğer bileşenler de önemlidir.`},
+    {id:'et', display:`Et`, cat:`Hayvansal Bileşen`, tier:'safe', weight:0, match:['et','beef','meat'], note:`Temel hayvansal bileşendir; işlenmiş etlerde tuz, nitrit ve diğer katkılar ayrıca değerlendirilmelidir.`},
+
+    {id:'tamBugday',display:`Tam Buğday`,cat:`Tahıl`,tier:'safe',match:["tam bugday","whole wheat","wholegrain wheat","whole grain wheat"]},
+    {id:'bugdayKepegi',display:`Buğday Kepeği`,cat:`Tahıl / Lif`,tier:'safe',match:["bugday kepegi","wheat bran"]},
+    {id:'bugdayRuşeymi',display:`Buğday Rüşeymi`,cat:`Tahıl`,tier:'safe',match:["bugday ruseymi","wheat germ"]},
+    {id:'arpa',display:`Arpa`,cat:`Tahıl`,tier:'safe',match:["arpa","barley"]},
+    {id:'arpaMalt',display:`Arpa Maltı`,cat:`Tahıl`,tier:'safe',match:["arpa maltı","arpa malti","barley malt"]},
+    {id:'cavdar',display:`Çavdar`,cat:`Tahıl`,tier:'safe',match:["cavdar","rye"]},
+    {id:'cavdarUnu',display:`Çavdar Unu`,cat:`Tahıl`,tier:'safe',match:["cavdar unu","rye flour"]},
+    {id:'karabugday',display:`Karabuğday`,cat:`Tahıl / Tohum`,tier:'safe',match:["karabugday","buckwheat"]},
+    {id:'kinoa',display:`Kinoa`,cat:`Tahıl / Tohum`,tier:'safe',match:["kinoa","quinoa"]},
+    {id:'amaranth',display:`Amarant`,cat:`Tahıl / Tohum`,tier:'safe',match:["amarant","amaranth"]},
+    {id:'darı',display:`Darı`,cat:`Tahıl`,tier:'safe',match:["dari","millet"]},
+    {id:'sorgum',display:`Sorgum`,cat:`Tahıl`,tier:'safe',match:["sorgum","sorghum"]},
+    {id:'teff',display:`Teff`,cat:`Tahıl`,tier:'safe',match:["teff"]},
+    {id:'misirUnu',display:`Mısır Unu`,cat:`Tahıl`,tier:'safe',match:["misir unu","corn flour","maize flour"]},
+    {id:'misirNisastasi',display:`Mısır Nişastası`,cat:`Nişasta`,tier:'safe',match:["misir nisastasi","corn starch","maize starch"]},
+    {id:'patatesNisastasi',display:`Patates Nişastası`,cat:`Nişasta`,tier:'safe',match:["patates nisastasi","potato starch"]},
+    {id:'tapioka',display:`Tapioka`,cat:`Nişasta`,tier:'safe',match:["tapioka","tapioca"]},
+    {id:'pirincUnu',display:`Pirinç Unu`,cat:`Tahıl`,tier:'safe',match:["pirinc unu","rice flour"]},
+    {id:'yulafUnu',display:`Yulaf Unu`,cat:`Tahıl`,tier:'safe',match:["yulaf unu","oat flour"]},
+    {id:'yulafKepegi',display:`Yulaf Kepeği`,cat:`Tahıl / Lif`,tier:'safe',match:["yulaf kepegi","oat bran"]},
+    {id:'bulgur',display:`Bulgur`,cat:`Tahıl`,tier:'safe',match:["bulgur"]},
+    {id:'irmik',display:`İrmik`,cat:`Tahıl`,tier:'safe',match:["irmik","semolina"]},
+    {id:'makarna',display:`Makarna`,cat:`Tahıl`,tier:'safe',match:["makarna","pasta"]},
+    {id:'elma',display:`Elma`,cat:`Meyve`,tier:'safe',match:["elma","apple","apples"]},
+    {id:'armut',display:`Armut`,cat:`Meyve`,tier:'safe',match:["armut","pear","pears"]},
+    {id:'muz',display:`Muz`,cat:`Meyve`,tier:'safe',match:["muz","banana","bananas"]},
+    {id:'cilek',display:`Çilek`,cat:`Meyve`,tier:'safe',match:["cilek","strawberry","strawberries"]},
+    {id:'ahududu',display:`Ahududu`,cat:`Meyve`,tier:'safe',match:["ahududu","raspberry","raspberries"]},
+    {id:'yabanMersini',display:`Yaban Mersini`,cat:`Meyve`,tier:'safe',match:["yaban mersini","blueberry","blueberries"]},
+    {id:'portakal',display:`Portakal`,cat:`Meyve`,tier:'safe',match:["portakal","orange","oranges"]},
+    {id:'limon',display:`Limon`,cat:`Meyve`,tier:'safe',match:["limon","lemon","lemons"]},
+    {id:'hindistanCevizi',display:`Hindistan Cevizi`,cat:`Meyve / Kuruyemiş`,tier:'safe',match:["hindistan cevizi","coconut"]},
+    {id:'uzum',display:`Üzüm`,cat:`Meyve`,tier:'safe',match:["uzum","grape","grapes"]},
+    {id:'kuruUzum',display:`Kuru Üzüm`,cat:`Meyve`,tier:'safe',match:["kuru uzum","raisins","raisin"]},
+    {id:'incir',display:`İncir`,cat:`Meyve`,tier:'safe',match:["incir","fig","figs"]},
+    {id:'kayisi',display:`Kayısı`,cat:`Meyve`,tier:'safe',match:["kayisi","apricot","apricots"]},
+    {id:'visne',display:`Vişne`,cat:`Meyve`,tier:'safe',match:["visne","sour cherry","sour cherries"]},
+    {id:'kiraz',display:`Kiraz`,cat:`Meyve`,tier:'safe',match:["kiraz","cherry","cherries"]},
+    {id:'nar',display:`Nar`,cat:`Meyve`,tier:'safe',match:["nar","pomegranate"]},
+    {id:'havuc',display:`Havuç`,cat:`Sebze`,tier:'safe',match:["havuc","carrot","carrots"]},
+    {id:'ispanak',display:`Ispanak`,cat:`Sebze`,tier:'safe',match:["ispanak","spinach"]},
+    {id:'brokoli',display:`Brokoli`,cat:`Sebze`,tier:'safe',match:["brokoli","broccoli"]},
+    {id:'karnabahar',display:`Karnabahar`,cat:`Sebze`,tier:'safe',match:["karnabahar","cauliflower"]},
+    {id:'kabak',display:`Kabak`,cat:`Sebze`,tier:'safe',match:["kabak","zucchini","courgette"]},
+    {id:'bezelye',display:`Bezelye`,cat:`Baklagil`,tier:'safe',match:["bezelye","pea","peas"]},
+    {id:'soya',display:`Soya`,cat:`Baklagil`,tier:'safe',match:["soya","soy","soybean","soybeans"]},
+    {id:'soyaUnu',display:`Soya Unu`,cat:`Baklagil`,tier:'safe',match:["soya unu","soy flour"]},
+    {id:'tofu',display:`Tofu`,cat:`Soya Ürünü`,tier:'safe',match:["tofu"]},
+    {id:'nohutUnu',display:`Nohut Unu`,cat:`Baklagil`,tier:'safe',match:["nohut unu","chickpea flour"]},
+    {id:'bezelyeProteini',display:`Bezelye Proteini`,cat:`Protein`,tier:'safe',match:["bezelye proteini","pea protein"]},
+    {id:'pirincProteini',display:`Pirinç Proteini`,cat:`Protein`,tier:'safe',match:["pirinc proteini","rice protein"]},
+    {id:'bezelyeLifi',display:`Bezelye Lifi`,cat:`Lif`,tier:'safe',match:["bezelye lifi","pea fiber","pea fibre"]},
+    {id:'bademYagi',display:`Badem Yağı`,cat:`Yağ`,tier:'safe',match:["badem yagi","almond oil"]},
+    {id:'findikYagi',display:`Fındık Yağı`,cat:`Yağ`,tier:'safe',match:["findik yagi","hazelnut oil"]},
+    {id:'cevizYagi',display:`Ceviz Yağı`,cat:`Yağ`,tier:'safe',match:["ceviz yagi","walnut oil"]},
+    {id:'kanolaYagi',display:`Kanola Yağı`,cat:`Yağ`,tier:'safe',match:["kanola yagi","rapeseed oil","canola oil"]},
+    {id:'avokadoYagi',display:`Avokado Yağı`,cat:`Yağ`,tier:'safe',match:["avokado yagi","avocado oil"]},
+    {id:'susamYagi',display:`Susam Yağı`,cat:`Yağ`,tier:'safe',match:["susam yagi","sesame oil"]},
+    {id:'misirYagi',display:`Mısır Yağı`,cat:`Yağ`,tier:'safe',match:["misir yagi","corn oil","maize oil"]},
+    {id:'palmYagiFraksiyon',display:`Palm Çekirdeği Yağı`,cat:`Yağ`,tier:'caution',match:["palm cekirdegi yagi","palm kernel oil"]},
+    {id:'tereyagi',display:`Tereyağı`,cat:`Süt Ürünü / Yağ`,tier:'safe',match:["tereyagi","butter"]},
+    {id:'krema',display:`Krema`,cat:`Süt Ürünü`,tier:'safe',match:["krema","cream"]},
+    {id:'peynir',display:`Peynir`,cat:`Süt Ürünü`,tier:'safe',match:["peynir","cheese"]},
+    {id:'peynirTozu',display:`Peynir Tozu`,cat:`Süt Ürünü`,tier:'safe',match:["peynir tozu","cheese powder"]},
+    {id:'ayran',display:`Ayran`,cat:`Süt Ürünü`,tier:'safe',match:["ayran"]},
+    {id:'kefir',display:`Kefir`,cat:`Süt Ürünü`,tier:'safe',match:["kefir"]},
+    {id:'laktoz',display:`Laktoz`,cat:`Süt Şekeri`,tier:'safe',match:["laktoz","lactose"]},
+    {id:'sodyumKazeinat',display:`Sodyum Kazeinat`,cat:`Süt Ürünü`,tier:'safe',match:["sodyum kazeinat","sodium caseinate"]},
+    {id:'peynirAltiTozu',display:`Peynir Altı Suyu Tozu`,cat:`Süt Ürünü`,tier:'safe',match:["peynir alti suyu tozu","whey powder"]},
+    {id:'badem',display:`Badem`,cat:`Kuruyemiş`,tier:'safe',match:["badem","almond","almonds"],flags:["nuts"],note:`Doğal bir bileşendir; kuruyemiş alerjeni olarak değerlendirilir.`},
+    {id:'fistik',display:`Yer Fıstığı`,cat:`Kuruyemiş`,tier:'safe',match:["yer fistigi","fistik","peanut","peanuts"],flags:["peanut"],note:`Doğal bir bileşendir; yer fıstığı alerjeni olarak değerlendirilir.`},
+    {id:'ceviz',display:`Ceviz`,cat:`Kuruyemiş`,tier:'safe',match:["ceviz","walnut","walnuts"],flags:["nuts"],note:`Doğal bir bileşendir; kuruyemiş alerjeni olarak değerlendirilir.`},
+    {id:'antepFistigi',display:`Antep Fıstığı`,cat:`Kuruyemiş`,tier:'safe',match:["antep fistigi","pistachio","pistachios"],flags:["nuts"],note:`Doğal bir bileşendir; kuruyemiş alerjeni olarak değerlendirilir.`},
+    {id:'makademya',display:`Makademya`,cat:`Kuruyemiş`,tier:'safe',match:["makademya","macadamia"]},
+    {id:'pecan',display:`Pekan Cevizi`,cat:`Kuruyemiş`,tier:'safe',match:["pekan cevizi","pecan","pecans"]},
+    {id:'brezilya',display:`Brezilya Cevizi`,cat:`Kuruyemiş`,tier:'safe',match:["brezilya cevizi","brazil nut","brazil nuts"]},
+    {id:'chia',display:`Chia Tohumu`,cat:`Tohum / Lif`,tier:'safe',match:["chia","chia seed","chia seeds"]},
+    {id:'keten',display:`Keten Tohumu`,cat:`Tohum / Lif`,tier:'safe',match:["keten tohumu","flaxseed","linseed"]},
+    {id:'kabakCekirdegi',display:`Kabak Çekirdeği`,cat:`Tohum`,tier:'safe',match:["kabak cekirdegi","pumpkin seed","pumpkin seeds"]},
+    {id:'aycekirdegi',display:`Ay Çekirdeği`,cat:`Tohum`,tier:'safe',match:["ay cekirdegi","sunflower seed","sunflower seeds"]},
+    {id:'pekmez',display:`Pekmez`,cat:`Tatlandırıcı`,tier:'safe',match:["pekmez","grape molasses","fruit molasses"]},
+    {id:'akcaagacSurubu',display:`Akçaağaç Şurubu`,cat:`Tatlandırıcı`,tier:'caution',match:["akcaagac surubu","maple syrup"]},
+    {id:'agaveSurubu',display:`Agave Şurubu`,cat:`Tatlandırıcı`,tier:'caution',match:["agave surubu","agave syrup"]},
+    {id:'hindistanCeviziSekeri',display:`Hindistan Cevizi Şekeri`,cat:`Tatlandırıcı`,tier:'caution',match:["hindistan cevizi sekeri","coconut sugar"]},
+    {id:'esmerSeker',display:`Esmer Şeker`,cat:`Tatlandırıcı`,tier:'caution',match:["esmer seker","brown sugar"]},
+    {id:'pudraSekeri',display:`Pudra Şekeri`,cat:`Tatlandırıcı`,tier:'caution',match:["pudra sekeri","powdered sugar","icing sugar","confectioners sugar"]},
+    {id:'kamısSekeri',display:`Kamış Şekeri`,cat:`Tatlandırıcı`,tier:'caution',match:["kamis sekeri","cane sugar"]},
+    {id:'maltodekstrinEn',display:`Maltodekstrin`,cat:`Karbonhidrat`,tier:'caution',match:["maltodextrin"]},
+    {id:'elmaSuyuKonsantresi',display:`Elma Suyu Konsantresi`,cat:`Tatlandırıcı`,tier:'caution',match:["elma suyu konsantresi","apple juice concentrate"]},
+    {id:'uzumSuyuKonsantresi',display:`Üzüm Suyu Konsantresi`,cat:`Tatlandırıcı`,tier:'caution',match:["uzum suyu konsantresi","grape juice concentrate"]},
+    {id:'pirincSurubu',display:`Pirinç Şurubu`,cat:`Tatlandırıcı`,tier:'caution',match:["pirinc surubu","rice syrup"]},
+    {id:'arpaMaltSurubu',display:`Arpa Malt Şurubu`,cat:`Tatlandırıcı`,tier:'caution',match:["arpa malt surubu","barley malt syrup"]},
+    {id:'mercimekKirmizi',display:`Kırmızı Mercimek`,cat:`Baklagil`,tier:'safe',match:["kirmizi mercimek","red lentil","red lentils"]},
+    {id:'mercimekYesil',display:`Yeşil Mercimek`,cat:`Baklagil`,tier:'safe',match:["yesil mercimek","green lentil","green lentils"]},
+    {id:'fasulyeBeyaz',display:`Beyaz Fasulye`,cat:`Baklagil`,tier:'safe',match:["beyaz fasulye","white bean","white beans"]},
+    {id:'e101',display:`Riboflavin (E101)`,cat:`Renklendirici / Vitamin`,tier:'safe',match:["e101","riboflavin","vitamin b2","b2 vitamini"]},
+    {id:'e153',display:`Bitkisel Karbon (E153)`,cat:`Renklendirici`,tier:'safe',match:["e153","bitkisel karbon","vegetable carbon"]},
+    {id:'e170',display:`Kalsiyum Karbonat (E170)`,cat:`Asitlik / Mineral`,tier:'safe',match:["e170","kalsiyum karbonat","calcium carbonate"]},
+    {id:'e214',display:`Etil Parahidroksibenzoat (E214)`,cat:`Koruyucu`,tier:'caution',match:["e214","etil parahidroksibenzoat","ethyl parahydroxybenzoate"]},
+    {id:'e215',display:`Sodyum Etilparaben (E215)`,cat:`Koruyucu`,tier:'caution',match:["e215","sodyum etilparaben","sodium ethylparaben"]},
+    {id:'e216',display:`Propil Parahidroksibenzoat (E216)`,cat:`Koruyucu`,tier:'caution',match:["e216","propil parahidroksibenzoat","propylparaben"]},
+    {id:'e217',display:`Sodyum Propilparaben (E217)`,cat:`Koruyucu`,tier:'caution',match:["e217","sodyum propilparaben"]},
+    {id:'e218',display:`Metil Parahidroksibenzoat (E218)`,cat:`Koruyucu`,tier:'caution',match:["e218","metil parahidroksibenzoat","methylparaben"]},
+    {id:'e219',display:`Sodyum Metilparaben (E219)`,cat:`Koruyucu`,tier:'caution',match:["e219","sodyum metilparaben"]},
+    {id:'e234',display:`Nisin (E234)`,cat:`Koruyucu`,tier:'caution',match:["e234","nisin"]},
+    {id:'e235',display:`Natamisin (E235)`,cat:`Koruyucu`,tier:'caution',match:["e235","natamisin","natamycin"]},
+    {id:'e239',display:`Heksametilentetramin (E239)`,cat:`Koruyucu`,tier:'caution',match:["e239","heksametilentetramin"]},
+    {id:'e270',display:`Laktik Asit (E270)`,cat:`Asitlik Düzenleyici`,tier:'safe',match:["e270","laktik asit","lactic acid"]},
+    {id:'e297',display:`Fumarik Asit (E297)`,cat:`Asitlik Düzenleyici`,tier:'safe',match:["e297","fumarik asit","fumaric acid"]},
+    {id:'e325',display:`Sodyum Laktat (E325)`,cat:`Asitlik Düzenleyici`,tier:'safe',match:["e325","sodyum laktat","sodium lactate"]},
+    {id:'e326',display:`Potasyum Laktat (E326)`,cat:`Asitlik Düzenleyici`,tier:'safe',match:["e326","potasyum laktat"]},
+    {id:'e327',display:`Kalsiyum Laktat (E327)`,cat:`Asitlik Düzenleyici`,tier:'safe',match:["e327","kalsiyum laktat"]},
+    {id:'e343',display:`Magnezyum Fosfatlar (E343)`,cat:`Stabilizör`,tier:'safe',match:["e343","magnezyum fosfat","magnesium phosphate"]},
+    {id:'e400',display:`Aljinik Asit (E400)`,cat:`Kıvam Arttırıcı`,tier:'safe',match:["e400","aljinik asit","alginic acid"]},
+    {id:'e401',display:`Sodyum Aljinat (E401)`,cat:`Kıvam Arttırıcı`,tier:'safe',match:["e401","sodyum aljinat","sodium alginate"]},
+    {id:'e402',display:`Potasyum Aljinat (E402)`,cat:`Kıvam Arttırıcı`,tier:'safe',match:["e402","potasyum aljinat"]},
+    {id:'e403',display:`Amonyum Aljinat (E403)`,cat:`Kıvam Arttırıcı`,tier:'safe',match:["e403","amonyum aljinat"]},
+    {id:'e404',display:`Kalsiyum Aljinat (E404)`,cat:`Kıvam Arttırıcı`,tier:'safe',match:["e404","kalsiyum aljinat"]},
+    {id:'e406',display:`Agar (E406)`,cat:`Jelleştirici`,tier:'safe',match:["e406","agar","agar agar"]},
+    {id:'e407a',display:`İşlenmiş Euchema Yosunu (E407a)`,cat:`Kıvam Arttırıcı`,tier:'safe',match:["e407a","processed eucheuma seaweed"]},
+    {id:'e413',display:`Tragakant Gamı (E413)`,cat:`Kıvam Arttırıcı`,tier:'safe',match:["e413","tragakant gami","tragacanth"]},
+    {id:'e414',display:`Arap Gamı (E414)`,cat:`Kıvam Arttırıcı`,tier:'safe',match:["e414","arap gami","gum arabic","acacia gum"]},
+    {id:'e416',display:`Karaya Gamı (E416)`,cat:`Kıvam Arttırıcı`,tier:'safe',match:["e416","karaya gami","karaya gum"]},
+    {id:'e417',display:`Tara Gamı (E417)`,cat:`Kıvam Arttırıcı`,tier:'safe',match:["e417","tara gami","tara gum"]},
+    {id:'e427',display:`Cassia Gamı (E427)`,cat:`Kıvam Arttırıcı`,tier:'safe',match:["e427","cassia gum","cassia gami"]},
+    {id:'e432',display:`Polisorbat 20 (E432)`,cat:`Emülgatör`,tier:'caution',match:["e432","polisorbat 20","polysorbate 20"]},
+    {id:'e433',display:`Polisorbat 80 (E433)`,cat:`Emülgatör`,tier:'caution',match:["e433","polisorbat 80","polysorbate 80"]},
+    {id:'e434',display:`Polisorbat 40 (E434)`,cat:`Emülgatör`,tier:'caution',match:["e434","polisorbat 40"]},
+    {id:'e435',display:`Polisorbat 60 (E435)`,cat:`Emülgatör`,tier:'caution',match:["e435","polisorbat 60"]},
+    {id:'e436',display:`Polisorbat 65 (E436)`,cat:`Emülgatör`,tier:'caution',match:["e436","polisorbat 65"]},
+    {id:'e453',display:`Polifosfatlar (E453)`,cat:`Stabilizör`,tier:'caution',match:["e453"]},
+    {id:'e454',display:`Polifosfatlar (E454)`,cat:`Stabilizör`,tier:'caution',match:["e454"]},
+    {id:'e461',display:`Metil Selüloz (E461)`,cat:`Kıvam Arttırıcı`,tier:'safe',match:["e461","metil seluloz","methyl cellulose"]},
+    {id:'e463',display:`Hidroksipropil Selüloz (E463)`,cat:`Kıvam Arttırıcı`,tier:'safe',match:["e463","hidroksipropil seluloz","hydroxypropyl cellulose"]},
+    {id:'e464',display:`Hidroksipropil Metil Selüloz (E464)`,cat:`Kıvam Arttırıcı`,tier:'safe',match:["e464","hidroksipropil metil seluloz","hydroxypropyl methylcellulose"]},
+    {id:'e470a',display:`Yağ Asitlerinin Sodyum Tuzları (E470a)`,cat:`Emülgatör`,tier:'safe',match:["e470a","sodyum tuzlari","salts of fatty acids"]},
+    {id:'e470b',display:`Yağ Asitlerinin Magnezyum Tuzları (E470b)`,cat:`Emülgatör`,tier:'safe',match:["e470b","magnezyum tuzlari"]},
+    {id:'e472a',display:`Mono ve Digliseritlerin Asetik Asit Esterleri (E472a)`,cat:`Emülgatör`,tier:'caution',match:["e472a","mono digliseritlerin asetik asit esterleri"]},
+    {id:'e472b',display:`Mono ve Digliseritlerin Laktik Asit Esterleri (E472b)`,cat:`Emülgatör`,tier:'caution',match:["e472b"]},
+    {id:'e472c',display:`Mono ve Digliseritlerin Sitrik Asit Esterleri (E472c)`,cat:`Emülgatör`,tier:'caution',match:["e472c"]},
+    {id:'e472e',display:`Mono ve Digliseritlerin Diasetil Tartarik Asit Esterleri (E472e)`,cat:`Emülgatör`,tier:'caution',match:["e472e"]},
+    {id:'e472f',display:`Karışık Mono ve Digliserit Esterleri (E472f)`,cat:`Emülgatör`,tier:'caution',match:["e472f"]},
+    {id:'e473',display:`Sükroz Esterleri (E473)`,cat:`Emülgatör`,tier:'caution',match:["e473","sukroz esterleri","sucrose esters"]},
+    {id:'e474',display:`Sükrogliseritler (E474)`,cat:`Emülgatör`,tier:'caution',match:["e474","sukrogliseritler","sucroglycerides"]},
+    {id:'e477',display:`Propilen Glikol Esterleri (E477)`,cat:`Emülgatör`,tier:'caution',match:["e477","propilen glikol esterleri","propylene glycol esters"]},
+    {id:'e478',display:`Laktile Yağ Asidi Esterleri (E478)`,cat:`Emülgatör`,tier:'caution',match:["e478","lactylated fatty acid esters"]},
+    {id:'e479b',display:`Termal Oksitlenmiş Soya Yağı (E479b)`,cat:`Emülgatör`,tier:'caution',match:["e479b","thermally oxidized soya bean oil"]},
+    {id:'e491',display:`Sorbitan Monostearat (E491)`,cat:`Emülgatör`,tier:'caution',match:["e491","sorbitan monostearate"]},
+    {id:'e492',display:`Sorbitan Tristearat (E492)`,cat:`Emülgatör`,tier:'caution',match:["e492","sorbitan tristearate"]},
+    {id:'e493',display:`Sorbitan Monolaurat (E493)`,cat:`Emülgatör`,tier:'caution',match:["e493","sorbitan monolaurate"]},
+    {id:'e494',display:`Sorbitan Monooleat (E494)`,cat:`Emülgatör`,tier:'caution',match:["e494","sorbitan monooleate"]},
+    {id:'e495',display:`Sorbitan Monopalmitat (E495)`,cat:`Emülgatör`,tier:'caution',match:["e495","sorbitan monopalmitate"]},
+    {id:'e903',display:`Karnauba Mumu (E903)`,cat:`Kaplama`,tier:'safe',match:["e903","karnauba mumu","carnauba wax"]},
+    {id:'e904',display:`Şellak (E904)`,cat:`Kaplama`,tier:'safe',match:["e904","shellac"]},
+    {id:'e905',display:`Mikrokristalin Mum (E905)`,cat:`Kaplama`,tier:'caution',match:["e905","mikrokristalin mum","microcrystalline wax"]},
+    {id:'e907',display:`Hidrojenlenmiş Poli-1-deken (E907)`,cat:`Kaplama`,tier:'caution',match:["e907","hydrogenated poly-1-decene"]},
+    {id:'e920',display:`L-Sistein (E920)`,cat:`Hamur Düzenleyici`,tier:'caution',match:["e920","l sistein","l-cysteine"]},
+    {id:'e927b',display:`Karbamid (E927b)`,cat:`Hamur Düzenleyici`,tier:'caution',match:["e927b","karbamid","urea"]},
+    {id:'e938',display:`Argon (E938)`,cat:`Gaz`,tier:'safe',match:["e938","argon"]},
+    {id:'e939',display:`Helyum (E939)`,cat:`Gaz`,tier:'safe',match:["e939","helyum","helium"]},
+    {id:'e941',display:`Azot (E941)`,cat:`Gaz`,tier:'safe',match:["e941","azot","nitrogen"]},
+    {id:'e942',display:`Diazot Monoksit (E942)`,cat:`Gaz`,tier:'safe',match:["e942","diazot monoksit","nitrous oxide"]},
+    {id:'e948',display:`Oksijen (E948)`,cat:`Gaz`,tier:'safe',match:["e948","oksijen","oxygen"]},
+    {id:'e949',display:`Hidrojen (E949)`,cat:`Gaz`,tier:'safe',match:["e949","hidrojen","hydrogen"]},
+    {id:'e953',display:`İzomalt (E953)`,cat:`Tatlandırıcı`,tier:'caution',match:["e953","izomalt","isomalt"]},
+    {id:'e957',display:`Taumatin (E957)`,cat:`Tatlandırıcı`,tier:'safe',match:["e957","taumatin","thaumatin"]},
+    {id:'e958',display:`Glisirizinik Asit / Glisirizin (E958)`,cat:`Tatlandırıcı`,tier:'caution',match:["e958","glisirizin","glycyrrhizin"]},
+    {id:'e962',display:`Aspartam-Acesulfame Tuzu (E962)`,cat:`Tatlandırıcı`,tier:'caution',match:["e962","aspartam asesulfam","aspartame acesulfame salt"]},
+    {id:'e965',display:`Maltitol (E965)`,cat:`Tatlandırıcı`,tier:'caution',match:["e965","maltitol"]},
+    {id:'e966',display:`Laktitol (E966)`,cat:`Tatlandırıcı`,tier:'caution',match:["e966","laktitol"]},
+    {id:'e967',display:`Ksilitol (E967)`,cat:`Tatlandırıcı`,tier:'caution',match:["e967","ksilitol","xylitol"]},
+    {id:'e968',display:`Eritritol (E968)`,cat:`Tatlandırıcı`,tier:'safe',match:["e968","eritritol","erythritol"]},
+    {id:'e999',display:`Quillaia Ekstresi (E999)`,cat:`Köpürtücü`,tier:'caution',match:["e999","quillaia","quillaia extract"]},
+    {id:'bitkiselProtein',display:`Bitkisel Protein`,cat:`Protein`,tier:'safe',match:["bitkisel protein","plant protein"]},
+    {id:'bezelyeProteinIzolati',display:`Bezelye Protein İzolatı`,cat:`Protein`,tier:'safe',match:["bezelye protein izolatı","bezelye proteini izolatı","pea protein isolate"]},
+    {id:'soyaProteinIzolati',display:`Soya Protein İzolatı`,cat:`Protein`,tier:'safe',match:["soya protein izolatı","soy protein isolate"]},
+    {id:'pirincSutu',display:`Pirinç İçeceği / Sütü`,cat:`Bitkisel İçecek`,tier:'safe',match:["pirinc sutu","pirinc icecegi","rice milk","rice drink"]},
+    {id:'bademSutu',display:`Badem İçeceği / Sütü`,cat:`Bitkisel İçecek`,tier:'safe',match:["badem sutu","badem icecegi","almond milk","almond drink"]},
+    {id:'yulafSutu',display:`Yulaf İçeceği / Sütü`,cat:`Bitkisel İçecek`,tier:'safe',match:["yulaf sutu","yulaf icecegi","oat milk","oat drink"]},
+    {id:'soyaSutu',display:`Soya İçeceği / Sütü`,cat:`Bitkisel İçecek`,tier:'safe',match:["soya sutu","soya icecegi","soy milk","soy drink"]},
+    {id:'inulin',display:`İnülin`,cat:`Lif`,tier:'safe',match:["inulin","inulin fiber","inulin fibre"]},
+    {id:'psyllium',display:`Psyllium / Kılçıksız Muz Lifi`,cat:`Lif`,tier:'safe',match:["psyllium","psyllium husk","karnıyarık otu lifi","karnıyarik otu lifi"]},
+    {id:'elmaLifi',display:`Elma Lifi`,cat:`Lif`,tier:'safe',match:["elma lifi","apple fiber","apple fibre"]},
+    {id:'narenciyeLifi',display:`Narenciye Lifi`,cat:`Lif`,tier:'safe',match:["narenciye lifi","citrus fiber","citrus fibre"]},
+    {id:'bambuLifi',display:`Bambu Lifi`,cat:`Lif`,tier:'safe',match:["bambu lifi","bamboo fiber","bamboo fibre"]},
+    {id:'bezelyeLifi2',display:`Bezelye Lifi`,cat:`Lif`,tier:'safe',match:["pea fiber","pea fibre"]},
+    {id:'pirincKepegi',display:`Pirinç Kepeği`,cat:`Lif / Tahıl`,tier:'safe',match:["pirinc kepegi","rice bran"]},
+    {id:'maltEkstrakti',display:`Malt Ekstraktı`,cat:`Tahıl / Tatlandırıcı`,tier:'caution',match:["malt ekstrakti","malt extract"]},
+    {id:'arpaEkstrakti',display:`Arpa Ekstraktı`,cat:`Tahıl`,tier:'safe',match:["arpa ekstrakti","barley extract"]},
+    {id:'mayaEkstrakti',display:`Maya Ekstraktı`,cat:`Aroma / Umami`,tier:'caution',match:["maya ekstrakti","yeast extract"]},
+    {id:'sebzeTozu',display:`Sebze Tozu`,cat:`Sebze`,tier:'safe',match:["sebze tozu","vegetable powder"]},
+    {id:'meyvePuresi',display:`Meyve Püresi`,cat:`Meyve`,tier:'safe',match:["meyve puresi","fruit puree","fruit puree"]},
+    {id:'domatesPuresi',display:`Domates Püresi`,cat:`Sebze`,tier:'safe',match:["domates puresi","tomato puree"]},
+    {id:'limonSuyu',display:`Limon Suyu`,cat:`Meyve`,tier:'safe',match:["limon suyu","lemon juice"]},
+    {id:'elmaSuyu',display:`Elma Suyu`,cat:`Meyve`,tier:'safe',match:["elma suyu","apple juice"]},
+    {id:'narSuyu',display:`Nar Suyu`,cat:`Meyve`,tier:'safe',match:["nar suyu","pomegranate juice"]},
+    {id:'baharat',display:`Baharat`,cat:`Baharat`,tier:'safe',match:["baharat","baharatlar","spices","seasoning"]},
+    {id:'karabiber',display:`Karabiber`,cat:`Baharat`,tier:'safe',match:["karabiber","black pepper"]},
+    {id:'tarçın',display:`Tarçın`,cat:`Baharat`,tier:'safe',match:["tarcin","cinnamon"]},
+    {id:'vanilya',display:`Vanilya`,cat:`Aroma / Baharat`,tier:'safe',match:["vanilya","vanilla"]},
+    {id:'vanilin',display:`Vanilin`,cat:`Aroma`,tier:'caution',match:["vanilin","vanillin"]},
+    {id:'kabartici',display:`Kabartıcı`,cat:`Kabartıcı`,tier:'safe',match:["kabartici","raising agent","leavening agent"]},
+    {id:'mayaTozu',display:`Kuru Maya`,cat:`Fermantasyon`,tier:'safe',match:["kuru maya","dry yeast","instant yeast"]},
+    {id:'yumurtaAki',display:`Yumurta Akı`,cat:`Temel Bileşen`,tier:'safe',match:["yumurta aki","egg white","albumen"]},
+    {id:'yumurtaSarisi',display:`Yumurta Sarısı`,cat:`Temel Bileşen`,tier:'safe',match:["yumurta sarisi","egg yolk"]},
+    {id:'balikYagi',display:`Balık Yağı`,cat:`Yağ`,tier:'safe',match:["balik yagi","fish oil"]},
+    {id:'zeytinEzmesi',display:`Zeytin Ezmesi`,cat:`Bitkisel Bileşen`,tier:'safe',match:["zeytin ezmesi","olive paste","olive puree"]},
+  ];
+
+  // Aynı katkının farklı adlarla iki kez görünmesini engelleyen canonical kimlik.
+  // E-kodları E211/E211dup/E211c gibi yerel kayıt adlarından bağımsız olarak tek
+  // bir canonical kimlikte birleştirilir.
+  // Canonical/family kimliği + açık ingredient/additive metadata.
+  // Aynı ailedeki E-kodları (örn. E210-E213) tek bir aile altında toplanır;
+  // ancak kullanıcıya mümkün olduğunca spesifik bulunan kayıt gösterilir.
+  var ADDITIVE_FAMILIES = {
+    '200':'e200','201':'e200','202':'e200','203':'e200',
+    '210':'e210','211':'e210','212':'e210','213':'e210',
+    '220':'e220','221':'e220','222':'e220','223':'e220','224':'e220','225':'e220','226':'e220','227':'e220','228':'e220',
+    '280':'e280','281':'e280','282':'e280','283':'e280',
+    '300':'e300','301':'e300','302':'e300','304':'e300','305':'e300','306':'e300',
+    '307':'e307','308':'e307','309':'e307','310':'e310','311':'e310','312':'e310',
+    '320':'e320','321':'e320','322':'e322','323':'e320','324':'e320','325':'e320','326':'e320','327':'e320',
+    '330':'e330','331':'e330','332':'e330','333':'e330','334':'e330','335':'e330','336':'e330','337':'e330','338':'e338','339':'e338','340':'e338','341':'e338','343':'e343','344':'e344',
+    '400':'e400','401':'e400','402':'e400','403':'e400','404':'e400','405':'e400','406':'e400','407':'e407','410':'e410','412':'e412','413':'e413','414':'e414','415':'e415','416':'e416','417':'e417','418':'e418','419':'e419','420':'e420','421':'e421','422':'e422','423':'e423','424':'e424','425':'e425','426':'e426','427':'e427','428':'e428','429':'e429','430':'e430','431':'e431','432':'e432','433':'e433','434':'e434','435':'e435','436':'e436','440':'e440','441':'e441','442':'e442','443':'e443','444':'e444','445':'e445','450':'e450','451':'e451','452':'e452','460':'e460','461':'e461','462':'e462','463':'e463','464':'e464','465':'e465','466':'e466','468':'e468','469':'e469','470':'e470','471':'e471','472':'e472','473':'e473','474':'e474','475':'e475','476':'e476','477':'e477','478':'e478','479':'e479','480':'e480','481':'e481','482':'e482','483':'e483','491':'e491','492':'e492','493':'e493','494':'e494','495':'e495','496':'e496','497':'e497','498':'e498','499':'e499','500':'e500','501':'e500','503':'e500','504':'e500','507':'e500','508':'e500','509':'e500','510':'e500','511':'e500','512':'e500','513':'e500','514':'e500','515':'e500','516':'e500','517':'e500','520':'e520','521':'e520','522':'e520','523':'e520','524':'e520','525':'e520','526':'e520','527':'e520','528':'e520','529':'e520','530':'e530','535':'e535','536':'e536','538':'e538','541':'e541','542':'e542','550':'e550','551':'e550','552':'e550','553':'e550','554':'e550','555':'e550','556':'e550','557':'e550','558':'e550','559':'e550','570':'e570','575':'e575','576':'e576','577':'e577','578':'e578','579':'e579','585':'e585','620':'e620','621':'e621','622':'e622','623':'e623','624':'e624','625':'e625','626':'e626','627':'e627','628':'e628','629':'e629','630':'e630','631':'e631','632':'e632','633':'e633','634':'e634','635':'e635','636':'e636','637':'e637','638':'e638','639':'e639','640':'e640','650':'e650','900':'e900','901':'e900','902':'e900','903':'e900','904':'e900','905':'e900','906':'e900','907':'e900','908':'e900','909':'e900','910':'e900','911':'e900','912':'e900','913':'e900','914':'e900','915':'e900','916':'e900','917':'e900','918':'e900','920':'e920','927':'e927','928':'e928','950':'e950','951':'e951','952':'e952','953':'e953','954':'e954','955':'e955','957':'e957','959':'e959','960':'e960','961':'e961','962':'e962','963':'e963','964':'e964','965':'e965','966':'e966','967':'e967','968':'e968','969':'e969','999':'e999'
+  };
+  var FOOD_CATEGORIES=/temel bilesen|sut urunu|hayvansal bilesen|kuruyemis|tahil|baklagil|sebze|meyve|lif|yag$|meyve \/ tatlandirici|tatlandirici \(dogal\)/i;
+  var ADDITIVE_CATEGORIES=/koruyucu|renklendirici|emulgator|kivam|jellestirici|kabartici|asitlik|antioksidan|topaklanma|kopuk|humektan|glaz|enzim|stabiliz|aroma/i;
+  INGREDIENT_DB.forEach(function(item){
+    var m=String(item.id||'').match(/^e(\d{3})[a-z]?/i);
+    var code=m ? m[1] : null;
+    item.canonicalId = code ? (ADDITIVE_FAMILIES[code] || ('e'+code)) : String(item.id||'');
+    var cat=String(item.cat||'');
+    var naturalSweetener=/tatlandirici \(dogal\)|meyve \/ tatlandirici/i.test(normalizeTr(cat));
+    if(item.isFoodIngredient==null) item.isFoodIngredient = !!(item.tier==='safe' && (FOOD_CATEGORIES.test(normalizeTr(cat)) || naturalSweetener));
+    if(item.isFoodAdditive==null) item.isFoodAdditive = !!(ADDITIVE_CATEGORIES.test(normalizeTr(cat)) && !naturalSweetener);
+    // E-numaralı kayıtlar mevzuat anlamında gıda katkı maddesi kimliği taşır;
+    // doğal kaynaklı olsalar bile (E300, E440, E960 vb.) bu metadata'da katkıdır.
+    if(/^e\d{3}/i.test(String(item.id||''))){ item.isFoodAdditive=true; item.isFoodIngredient=false; }
+  });
+
+  /* ========================================================
+     2) YARDIMCI FONKSİYONLAR
+     ======================================================== */
+  function normalizeTr(s){
+    return String(s)
+      .toLocaleLowerCase('tr-TR')
+      .replace(/[çÇ]/g,'c').replace(/[ğĞ]/g,'g').replace(/[ıİ]/g,'i')
+      .replace(/[öÖ]/g,'o').replace(/[şŞ]/g,'s').replace(/[üÜ]/g,'u')
+      .replace(/[^a-z0-9\s()%.,;:+-]/g,' ')
+      .replace(/\s+/g,' ')
+      .trim();
+  }
+  function escapeRegExp(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  var TIER_RANK = {risky:0, caution:1, safe:2};
+
+  // E-kodu benzeri varyantlar için (ör. 'e211') OCR'ın harf/rakam arasına
+  // yanlışlıkla boşluk ya da tire koyma ihtimaline karşı toleranslı bir
+  // regex üretir. Diğer tüm varyantlar için standart kelime-sınırı eşleşmesi kullanılır.
+  function buildVariantRegex(variant){
+    var m = variant.match(/^e(\d{3})([a-z]?)$/);
+    if (m){
+      return new RegExp('\\be[\\s-]?'+m[1]+m[2]+'\\b','i');
+    }
+    return new RegExp('\\b'+escapeRegExp(variant).replace(/\s+/g,'\\s+')+'\\b','i');
+  }
+
+  /* ========================================================
+     2A) INGREDIENT INTELLIGENCE ENGINE 1.0
+     - canonical/alias yaklaşımı
+     - Türkçe hafif morfolojik normalizasyon
+     - OCR varyant toleransı
+     - olumsuzlama (negation) koruması
+     - belirsiz OCR eşleşmelerinde temkinli davranış
+     ======================================================== */
+  var TURKISH_SUFFIXES = [
+    'lerinizden','larinizdan','lerimizden','larimizdan','lerinizde','larinizda','lerimizde','larimizda',
+    'lerden','lardan','lerde','larda','lerinde','larinda','lerinde','larinda','leriniz','lariniz','lerimiz','larimiz','ler','lar',
+    'lerden','lardan','lerin','larin','leri','lari','lere','lara','ler','lar',
+    'inda','inde','unda','unde','indan','inden','undan','unden','ine','una','une','ini','unu',
+    'imiz','ımız','umuz','ümüz','iniz','ınız','unuz','ünüz','imizde','ımızda','umuzda','ümüzda',
+    'imizden','ımızdan','umuzdan','ümüzden','inizden','ınızdan','unuzdan','ünüzden',
+    'lerle','larla','yle','yla','ile','den','dan','ten','tan','de','da','te','ta','e','a','in','ın','un','ün','i','ı','u','ü'
+  ];
+
+  var KNOWN_ROOT_TOKENS={};
+  INGREDIENT_DB.forEach(function(item){ ingredientAliasList(item).forEach(function(a){ normalizeTr(a).split(/\s+/).forEach(function(t){ if(t.length>=4) KNOWN_ROOT_TOKENS[t]=true; }); }); });
+  // Türkçe sözlükte sık görülen yalınlaştırılmış yağ/yağı, su/suyu vb. biçimleri.
+  Object.keys(KNOWN_ROOT_TOKENS).forEach(function(t){ if(/(yagi|suyu|tozu|lifi|unu)$/.test(t) && t.length>=4){ KNOWN_ROOT_TOKENS[t.replace(/(i|u)$/,'')]=true; } });
+
+  function lightStemTr(token){
+    var w=normalizeTr(token).replace(/[^a-z0-9]/g,'');
+    if(w.length<4) return w;
+    // Türkçede 'yağı/yağında', 'cevizi' gibi biçimlerde son ses değişebilir.
+    // Aynı kök sözlükte bulunuyorsa son i/ı/u/ü varyantını da köke indiriyoruz.
+    var noFinalVowel=w.replace(/[iu]$/,'');
+    if((/[iu]$/.test(w)) && KNOWN_ROOT_TOKENS[noFinalVowel]) return noFinalVowel;
+    if(KNOWN_ROOT_TOKENS[w]) return w;
+    // Olumsuzluk eklerini kökten sökmeyiz: şekersiz/tuzsuz gibi ifadeler
+    // önce negation katmanında yakalanır ve içerik olarak işaretlenmez.
+    if(/(siz|sız|suz|süz)$/.test(w)) return w;
+    for(var i=0;i<TURKISH_SUFFIXES.length;i++){
+      var suf=TURKISH_SUFFIXES[i];
+      if(w.length-suf.length>=3 && w.slice(-suf.length)===suf){
+        return w.slice(0,-suf.length);
+      }
+    }
+    return w;
+  }
+
+  function stemmedTokens(text){
+    return normalizeTr(text).split(/\s+/).filter(Boolean).map(lightStemTr);
+  }
+
+  function stemmedPhrase(text){ return stemmedTokens(text).join(' '); }
+
+  function hasNegatedIngredientContext(text, alias){
+    var n=normalizeTr(text), a=normalizeTr(alias);
+    if(!a) return false;
+    var idx=n.indexOf(a);
+    if(idx<0) return false;
+    var left=n.slice(Math.max(0,idx-48),idx);
+    var right=n.slice(idx+a.length,Math.min(n.length,idx+a.length+55));
+    var negLeft=/(?:yok|yoktur|yokdur|icermez|icermezler|icermezdir|icermeyen|icermiyor|ilavesiz|ilave edilmemis|ilave edilmemiş|sekersiz|tuzsuz|unsuz|without|free from|free-of|no added|no|does not contain|doesn't contain)\s*$/.test(left);
+    var negRight=/^\s*(?:yok|yoktur|yokdur|icermez|icermezler|icermezdir|icermeyen|icermiyor|ilavesiz|ilave edilmemis|ilave edilmemiş|free|free-of|sugar-free|sugar free)/.test(right);
+    var mayContain=/(?:eser miktarda|iz miktarda|may contain|may contain traces|traces of)\s*$/.test(left) && /(?:icerebilir|bulunabilir|may contain)/.test(right);
+    return negLeft||negRight||mayContain;
+  }
+
+  function levenshtein(a,b){
+    if(a===b) return 0;
+    if(!a) return b.length;
+    if(!b) return a.length;
+    var prev=new Array(b.length+1), cur=new Array(b.length+1), i,j;
+    for(j=0;j<=b.length;j++) prev[j]=j;
+    for(i=1;i<=a.length;i++){
+      cur[0]=i;
+      for(j=1;j<=b.length;j++){
+        var cost=a.charAt(i-1)===b.charAt(j-1)?0:1;
+        cur[j]=Math.min(cur[j-1]+1,prev[j]+1,prev[j-1]+cost);
+      }
+      var tmp=prev;prev=cur;cur=tmp;
+    }
+    return prev[b.length];
+  }
+
+  function ingredientAliasList(item){
+    var arr=(item.match||[]).slice();
+    if(item.aliases) arr=arr.concat(item.aliases);
+    return arr.filter(Boolean);
+  }
+
+  function directIngredientMatch(item,norm){
+    var aliases=ingredientAliasList(item);
+    for(var i=0;i<aliases.length;i++){
+      var a=normalizeTr(aliases[i]);
+      if(!a) continue;
+      if(buildVariantRegex(a).test(norm) && !hasNegatedIngredientContext(norm,a)) return {ok:true,confidence:'yüksek',method:'exact',alias:a};
+    }
+    return null;
+  }
+
+  function morphologicalIngredientMatch(item,norm){
+    var aliases=ingredientAliasList(item);
+    // DÜZELTME (v9.1): Token pencereleri virgül/noktalı virgül/satır sonunu aşmamalı.
+    // Aksi halde "(aspartam, asesülfam K)" gibi ardışık iki ayrı bileşen,
+    // "aspartam asesulfam" gibi iki kelimelik bir alias ile yanlış eşleşiyordu
+    // ve gerçek riskli katkı (E951) gölgelenip kayboluyordu.
+    var segments=norm.split(/[,;\n]+/).map(stemmedTokens).filter(function(s){return s.length>0;});
+    if(!segments.length) return null;
+    for(var i=0;i<aliases.length;i++){
+      var a=normalizeTr(aliases[i]);
+      var at=stemmedTokens(a);
+      // Tek/çok kısa köklerde morfolojik eşleşme yanlış pozitif üretebilir.
+      if(!at.length || (at.length===1 && at[0].length<4)) continue;
+      for(var si=0;si<segments.length;si++){
+        var textTokens=segments[si];
+        for(var start=0;start<=textTokens.length-at.length;start++){
+          var ok=true;
+          for(var j=0;j<at.length;j++) if(textTokens[start+j]!==at[j]){ok=false;break;}
+          if(ok && !hasNegatedIngredientContext(norm,a)) return {ok:true,confidence:'yüksek',method:'morphology',alias:a};
+        }
+      }
+    }
+    return null;
+  }
+
+  function fuzzyIngredientMatch(item,norm){
+    var aliases=ingredientAliasList(item), pieces=norm.split(/[,;\n]+/).map(function(x){return x.trim();}).filter(Boolean);
+    var best=null;
+    for(var i=0;i<aliases.length;i++){
+      var a=normalizeTr(aliases[i]);
+      if(a.length<5 || a.indexOf(' ')<0 && a.length<6) continue;
+      for(var j=0;j<pieces.length;j++){
+        var p=pieces[j];
+        // Parantez içindeki yüzde ve miktarları karşılaştırmadan çıkar.
+        p=p.replace(/\([^)]*\d+\s*%[^)]*\)/g,'').trim();
+        var d=levenshtein(a,p), max=Math.max(a.length,p.length), ratio=d/max;
+        if(d<=2 && ratio<=0.22 && !hasNegatedIngredientContext(norm,a)){
+          if(!best || ratio<best.ratio) best={ok:true,confidence:'düşük',method:'fuzzy',alias:a,ratio:ratio};
+        }
+      }
+    }
+    return best;
+  }
+
+  function matchIngredientIntelligently(item,rawSection,norm){
+    return directIngredientMatch(item,norm) || morphologicalIngredientMatch(item,norm) || fuzzyIngredientMatch(item,norm);
+  }
+
+  function enrichIngredientRecord(item,hit){
+    var copy=Object.assign({},item);
+    copy._matchConfidence=hit&&hit.confidence||'yüksek';
+    copy._matchMethod=hit&&hit.method||'exact';
+    copy._matchedAlias=hit&&hit.alias||'';
+    return copy;
+  }
+
+  // En az kaç "güvenilir" (E-kodu/dikkat/riskli ya da belirgin) eşleşme olursa
+  // ürünün gerçekten sade olduğuna güvenebiliriz. Bunun altında kalan, yalnızca
+  // 1-2 genel/kısa kelimeye (tuz, şeker, un vb.) dayanan sonuçlar "belirsiz"
+  // sayılır — çünkü bunlar OCR gürültüsünden yanlışlıkla da türeyebilir.
+  var MIN_NONTRIVIAL_SAFE_MATCHES = 2;
+  var MIN_TOTAL_SAFE_MATCHES = 4;
+
+  /* ========================================================
+     3) ANALİZ MOTORU
+     ======================================================== */
+
+  // Türkçe büyük İ/I harfleri JS'in varsayılan case-insensitive (/i) regex
+  // eşleştirmesinde küçük i/ı'ya doğru katlanmaz (örn. "İçindekiler" gerçek
+  // etiketlerde hep büyük başlar ama eski regex bunu hiç yakalayamıyordu).
+  // Bu yüzden ham metnin AYNI UZUNLUKTA, yalnızca harf büyüklüğü/aksan
+  // katlanmış bir kopyasını çıkarıp başlığı onun üzerinde arıyoruz; eşleşme
+  // index'i orijinal ham metinden dilimlemek için birebir geçerli kalır.
+  function foldTrPreserveLength(s){
+    return String(s)
+      .toLocaleLowerCase('tr-TR')
+      .replace(/[çÇ]/g,'c').replace(/[ğĞ]/g,'g').replace(/[ıİ]/g,'i')
+      .replace(/[öÖ]/g,'o').replace(/[şŞ]/g,'s').replace(/[üÜ]/g,'u');
+  }
+
+  function extractIngredientSection(rawText){
+    var raw=String(rawText||'').replace(/\r/g,'\n').replace(/[\t ]+/g,' ');
+    if(!raw.trim()) return {text:'',foundHeader:false,confidence:'düşük'};
+
+    // Başlığı, uzunluk-koruyan Türkçe-katlanmış bir kopya üzerinde arıyoruz
+    // (bkz. foldTrPreserveLength) ki "İÇİNDEKİLER"/"İçindekiler" gibi gerçek
+    // etiketlerde hep büyük başlayan Türkçe İ doğru şekilde yakalansın.
+    // Bulunan index, ham metni dilimlemek için birebir kullanılabilir.
+    var folded=foldTrPreserveLength(raw);
+    var headerRe=/(?:^|\n|\b)(?:icindekiler|ingredients|bilesenler)\s*[:\-]?/;
+    var hm=headerRe.exec(folded);
+    var found=!!hm;
+    var text=found ? raw.slice(hm.index+hm[0].length) : raw;
+    var foldedStop=foldTrPreserveLength(text);
+    var stopRe=/(?:\n\s*)?(?:besin\s+degerleri|nutrition\s+facts|nutritional\s+information|enerji\s+ve\s+besin|net\s+miktar|saklama\s+kosullari|son\s+tuketim|tavsiye\s+edilen\s+tuketim)\s*[:\-]?/;
+    var sm=stopRe.exec(foldedStop);
+    if(sm && sm.index>10) text=text.slice(0,sm.index);
+
+    // Besin tablosu satırlarını içerik maddesi sanma.
+    var lines=text.split(/\n+/).map(function(line){return line.trim();}).filter(Boolean);
+    lines=lines.filter(function(line){
+      var n=normalizeTr(line);
+      if(/(?:enerji|energy|protein|yag|doymus|seker|karbonhidrat|lif|tuz|sodyum|fat|saturates|sugars|salt)\s*[^0-9]{0,8}[0-9]+(?:[,.][0-9]+)?\s*(?:g|mg|kj|kcal)\b/i.test(n)) return false;
+      if(/^(?:besin degerleri|nutrition facts|nutrition|enerji|energy|kalori)$/i.test(n)) return false;
+      return true;
+    });
+    text=lines.join('\n');
+    var pieces=text.split(/[,;\n]+/).map(function(x){return x.trim();}).filter(function(x){return x.length>=2;});
+    var ingredientSignals=pieces.filter(function(x){
+      var n=normalizeTr(x);
+      return /\b(?:e\s*\d{3}|un|su|seker|tuz|yag|nisasta|süt|sut|yumurta|kakao|pirinc|yulaf|aroma|koruyucu|renklendirici|emulgator|tatlandirici|sirke|baharat|meyve|sebze|baklagil)\b/i.test(n);
+    }).length;
+    return {text:text,foundHeader:found,confidence:found&&pieces.length>=2?'yüksek':ingredientSignals>=2?'orta':'düşük',pieces:pieces};
+  }
+
+  function countIngredientLikeTokens(rawText){
+    var t=normalizeTr(extractIngredientSection(rawText).text||rawText||'');
+    return t?t.split(/[,\n;]+/).map(function(x){return x.trim();}).filter(function(x){return x.length>=2;}).length:0;
+  }
+  function hasAny(norm, arr){
+    return arr.some(function(x){ return buildVariantRegex(normalizeTr(x)).test(norm); });
+  }
+
+  function parseNutritionFromOCR(rawText){
+    var raw=String(rawText||'').replace(/\r/g,'\n');
+    var t=normalizeTr(raw);
+    var out={energyKcal:null,energyKj:null,sugars:null,fat:null,saturatedFat:null,salt:null,sodium:null,proteins:null,fiber:null,isBeverage:false,found:[],source:'ocr',columnMode:'unknown',columnAmbiguous:false,confidence:'düşük'};
+    if(!t) return out;
+    out.isBeverage=/(?:icecek|drink|beverage|gazli icecek|meyve suyu|sütlü icecek|sutlu icecek)/i.test(t);
+
+    var lines=raw.split(/\n+/).map(function(x){return x.replace(/[\t]+/g,' ').trim();}).filter(Boolean);
+    var normLines=lines.map(normalizeTr);
+    var headerInfo={has100:false,hasServing:false,first100:false,second100:false,headerIndex:-1};
+    for(var hi=0;hi<normLines.length;hi++){
+      var l=normLines[hi];
+      if(/100\s*(?:g|gr|ml)\b/.test(l) || /100g|100ml/.test(l)) headerInfo.has100=true;
+      if(/porsiyon|per serving|serving size/.test(l)) headerInfo.hasServing=true;
+      if(headerInfo.has100 && headerInfo.hasServing){
+        headerInfo.headerIndex=hi;
+        var p100=l.indexOf('100'); var ps=Math.min.apply(Math,['porsiyon','per serving','serving'].map(function(x){var z=l.indexOf(x);return z<0?9999:z;}));
+        headerInfo.first100=(p100>=0 && p100<ps);
+        headerInfo.second100=(p100>=0 && p100>ps);
+        break;
+      }
+    }
+    out.columnAmbiguous=headerInfo.has100 && headerInfo.hasServing && !(headerInfo.first100||headerInfo.second100);
+    if(headerInfo.has100 && headerInfo.hasServing) out.columnMode=headerInfo.first100?'100g-first':headerInfo.second100?'100g-second':'ambiguous';
+    else if(headerInfo.has100) out.columnMode='100g-only';
+    else if(headerInfo.hasServing) out.columnMode='serving-only';
+
+    // Bir satırda iki sayı varsa ve başlık 100 g sütununun sırasını açıkça
+    // gösteriyorsa yalnızca o sütun seçilir. Sıra doğrulanamıyorsa değer atılmaz.
+    function valuesAfterLabel(line,labelRe,unitRe){
+      var m=normalizeTr(line).match(labelRe); if(!m) return [];
+      var tail=normalizeTr(line).slice(m.index+m[0].length);
+      var re=new RegExp('([0-9]+(?:[.,][0-9]+)?)\\s*'+unitRe,'ig'), vals=[], mm;
+      while((mm=re.exec(tail))!==null) vals.push(parseFloat(mm[1].replace(',','.')));
+      return vals.filter(function(v){return isFinite(v);});
+    }
+    var defs=[
+      ['energyKcal',/(?:enerji|energy)/i,'(?:kcal|kkal)'],
+      ['energyKj',/(?:enerji|energy)/i,'kj'],
+      ['sugars',/(?:şekerler|sekerler|şeker|seker|sugars|sugar)/i,'g'],
+      ['saturatedFat',/(?:doymuş yağ|doymus yag|doymuş yağ asitleri|doymus yag asitleri|saturates|saturated fat)/i,'g'],
+      ['fat',/(?:yağ|yag|fat)/i,'g'],
+      ['salt',/(?:tuz|salt)/i,'g'],
+      ['sodium',/(?:sodyum|sodium)/i,'(?:mg|g)'],
+      ['proteins',/(?:protein|proteinler)/i,'g'],
+      ['fiber',/(?:lif|fiber|fibre)/i,'g']
+    ];
+    defs.forEach(function(def){
+      var key=def[0], vals=[];
+      for(var li=0;li<lines.length;li++){
+        vals=valuesAfterLabel(lines[li],def[1],def[2]);
+        if(vals.length) break;
+      }
+      if(!vals.length) return;
+      var value=null;
+      if(vals.length===1){
+        // Tek değer yalnızca 100g sütunu olduğu açıkça görüldüğünde güvenilir.
+        if(out.columnMode==='100g-only' || out.columnMode==='unknown') value=vals[0];
+        else if(out.columnMode==='serving-only') value=null;
+      }else if(vals.length>=2){
+        if(out.columnMode==='100g-first') value=vals[0];
+        else if(out.columnMode==='100g-second') value=vals[1];
+        else value=null;
+      }
+      if(value!=null) out[key]=value;
+    });
+    if(out.sodium!=null && out.salt==null) out.salt=out.sodium*2.5/1000;
+    ['energyKcal','energyKj','sugars','fat','saturatedFat','salt','proteins','fiber'].forEach(function(k){if(out[k]!=null) out.found.push(k);});
+    if(out.found.length>=6 && !out.columnAmbiguous) out.confidence='yüksek';
+    else if(out.found.length>=4 && !out.columnAmbiguous) out.confidence='orta';
+    else if(out.found.length>=4 && out.columnAmbiguous) out.confidence='düşük';
+    return out;
+  }
+
+  function thresholdPoints(v, thresholds){
+    if(v==null) return null;
+    var p=0;
+    for(var i=0;i<thresholds.length;i++){ if(v>thresholds[i]) p=i+1; else break; }
+    return p;
+  }
+
+  // Bu motor resmi Nutri-Score logosu yerine, OCR'dan yeterli ve yapısal olarak
+  // doğrulanmış 100 g/100 ml verisi geldiğinde güncel algoritmaya yakın bir
+  // TAHMİN üretir. Resmi barkod Nutri-Score'u her zaman tercih edilir.
+  // 100 g + porsiyon sütunları belirsizse hiçbir harf üretmez.
+  function estimateNutriScore(n, rawText){
+    if(!n) return null;
+    if(n.columnAmbiguous || n.columnMode==='serving-only') return {grade:null,score:null,confidence:'düşük',reason:'100 g sütunu doğrulanamadı',available:n.found?n.found.length:0,total:7,dualColumnRisk:true};
+    var energyKj=n.energyKj!=null?n.energyKj:(n.energyKcal!=null?n.energyKcal*4.184:null);
+    var available=['sugars','fat','saturatedFat','salt','proteins','fiber'].filter(function(k){return n[k]!=null;}).length+(energyKj!=null?1:0);
+    if(available<5) return {grade:null,score:null,confidence:'düşük',reason:'Yetersiz besin verisi',available:available,total:7};
+    var negative=thresholdPoints(energyKj,[335,670,1005,1340,1675,2010,2345,2680,3015,3350])+
+      thresholdPoints(n.sugars,[3.4,6.8,10,14,17,20,24,27,31,34,38,42,45,49,53,56,60,64])+ 
+      thresholdPoints(n.saturatedFat,[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20])+ 
+      thresholdPoints(n.salt,[0.2,0.4,0.6,0.8,1,1.2,1.4,1.6,1.8,2,2.2,2.4,2.6,2.8,3,3.2,3.4,3.6,3.8,4]);
+    var positive=(n.fiber!=null?thresholdPoints(n.fiber,[3,4.1,5.2,6.3,7.4]):0)+
+      (n.proteins!=null?thresholdPoints(n.proteins,[2.4,4.8,7.2,9.6,12,14,17]):0);
+    var norm=normalizeTr(rawText||'');
+    if(/(?:meyve|sebze|baklagil|fruit|vegetable|legume|mercimek|nohut|fasulye|findik|badem|ceviz)/.test(norm)) positive+=2;
+    var ns=negative-positive;
+    var grade=ns<=-1?'A':ns<=2?'B':ns<=10?'C':ns<=18?'D':'E';
+    return {grade:grade,score:ns,confidence:n.confidence==='yüksek'?'orta-yüksek':'orta',available:available,total:7,dualColumnRisk:false};
+  }
+
+  // Bir bileşenin gerçekten katkı maddesi olup olmadığını kategori adına bakarak
+  // tahmin etmek yerine güvenli/doğal bileşen kategorilerini ayrıca ayırıyoruz.
+  // Böylece 'Hurma / Tatlandırıcı' veya 'Doğal Şeker' gibi gıdalar katkı sayılmaz.
+  function isAdditiveEntry(m){
+    if(!m) return false;
+    // Kategori adından tahmin etmek yerine açık metadata kullanılır.
+    // Bal, hurma, stevia gibi gıda bileşenleri 'tatlandırıcı' kelimesi geçse
+    // bile katkı maddesi sayılmaz.
+    if(m.isFoodAdditive===true) return true;
+    if(m.isFoodIngredient===true) return false;
+    var c=normalizeTr(m.cat||'');
+    return ADDITIVE_CATEGORIES.test(c) && !/dogal|meyve|bitkisel bilesen|temel bilesen/.test(c);
+  }
+
+  function estimateNova(rawText, matched){
+    var norm = normalizeTr(rawText||'');
+    if (!norm) return null;
+    var tokenCount = countIngredientLikeTokens(rawText);
+    var additiveCount = matched.filter(isAdditiveEntry).length;
+    var industrialSignals = [
+      'maltodekstrin','modifiye nisasta','aroma verici','renklendirici','emulgator','emulsifier',
+      'yuksek fruktozlu misir surubu','glikoz surubu','invert seker','tatlandirici',
+      'hidrojene','kismen hidrojene','protein izolati','protein izolesi','fruktoz surubu'
+    ];
+    var signalCount = industrialSignals.filter(function(x){return norm.indexOf(normalizeTr(x))!==-1;}).length;
+    var riskyAdditive = matched.some(function(m){return m.tier==='risky' && /renklendirici|koruyucu|tatlandırıcı|antioksidan/i.test(m.cat);});
+    var nova = 1;
+    if (riskyAdditive || (additiveCount>=4 && signalCount>=2) || (tokenCount>=10 && signalCount>=2)) nova=4;
+    else if (additiveCount>=2 || signalCount>=1 || tokenCount>=8) nova=3;
+    else if (tokenCount>=4) nova=2;
+    return {group:nova, confidence:(signalCount+additiveCount>=2?'orta':'düşük'), tokenCount:tokenCount, additiveCount:additiveCount};
+  }
+
+  function getCategoryProfile(meta){
+    var x=normalizeTr(((meta&&meta.productName)||'')+' '+((meta&&meta.categoryText)||''));
+    var p={name:'genel',sugar:1,fat:1,salt:1,firstIngredient:1};
+    if(/çikolata|cikolata|kakao|chocolate/.test(x)) p={name:'çikolata',sugar:1.2,fat:1.0,salt:.8,firstIngredient:1.1};
+    else if(/biskuvi|bisküvi|kraker|gofret|kurabiye|cerez|cips|snack|atıştırmal/.test(x)) p={name:'atıştırmalık',sugar:1.1,fat:1.1,salt:1.15,firstIngredient:1.15};
+    else if(/yoğurt|yogurt|ayran|kefir|süt|sut|milk/.test(x)) p={name:'süt ürünü',sugar:1.0,fat:1.0,salt:.9,firstIngredient:1.0};
+    else if(/ekmek|sandviç|sandvic|lavaş|lavas|wrap/.test(x)) p={name:'ekmek',sugar:.9,fat:.9,salt:1.25,firstIngredient:1.2};
+    else if(/granola|müsli|musli|muesli|kahvaltılık gevrek|cereal/.test(x)) p={name:'granola',sugar:1.15,fat:1.0,salt:1.05,firstIngredient:1.1};
+    else if(/içecek|icecek|gazoz|kola|cola|meyve suyu|juice|drink/.test(x)) p={name:'icecek',sugar:1.35,fat:.5,salt:1.0,firstIngredient:1.0};
+    else if(/et|sucuk|salam|sosis|şarküteri|sarkuteri|jambon/.test(x)) p={name:'işlenmiş et',sugar:.7,fat:1.15,salt:1.35,firstIngredient:1.2};
+    return p;
+  }
+
+  /*
+    v9 PUANLAMA MOTORU
+    ------------------
+    Temiz etiket ile beslenme kalitesini birbirinden ayırır.
+    Ürün kategorisine göre besin sinyallerini ağırlıklandırır;
+    aşırı yüksek şeker/tuz/doymuş yağ gibi kırmızı çizgilerde
+    genel skoru sınırlar. Eksik veri puanı yapay biçimde yükseltmez.
+  */
+  function clampScore(v){ return Math.max(0, Math.min(99, Math.round(v))); }
+
+  function isNaturalIngredient(m){
+    return !!(m && m.isFoodIngredient===true) || !!(m && m.tier==='safe' && m.isFoodAdditive!==true &&
+      /temel|baklagil|sebze|meyve|hayvansal|kuruyemis|lif|tahil|sut urunu|protein|tohum|yag/i.test(m.cat||''));
+  }
+
+  function getNutritionQuality(n, profile){
+    if(!n) return {score:null,confidence:'yok',issues:[],positives:[]};
+    var issues=[], positives=[], penalty=0, bonus=0, available=0;
+    var category=profile&&profile.name||'genel';
+    var beverage=profile&&category==='icecek';
+    if(n.sugars!=null){
+      available++;
+      var s=n.sugars;
+      // 100 g / 100 ml: kategoriye göre sıkı eşikler.
+      var highSugar=beverage?[2.5,5,7.5,10,12.5,15]:[5,10,15,20,25,30,35];
+      if(s>highSugar[0]) penalty+=3;
+      if(s>highSugar[1]) penalty+=5;
+      if(s>highSugar[2]) penalty+=7;
+      if(s>highSugar[3]) penalty+=8;
+      if(s>highSugar[4]) penalty+=7;
+      if(s>highSugar[5]) penalty+=6;
+      if(s>=(beverage?7.5:15)) issues.push('Yüksek şeker');
+      else if(s>=(beverage?5:10)) issues.push('Şeker miktarı dikkat gerektiriyor');
+    }
+    if(n.saturatedFat!=null){
+      available++;
+      var sf=n.saturatedFat;
+      if(sf>3) penalty+=2;
+      if(sf>5) penalty+=4;
+      if(sf>7.5) penalty+=6;
+      if(sf>10) penalty+=7;
+      if(sf>15) penalty+=7;
+      if(sf>5) issues.push('Yüksek doymuş yağ');
+    }
+    if(n.salt!=null){
+      available++;
+      var sl=n.salt;
+      if(sl>0.5) penalty+=2;
+      if(sl>1) penalty+=4;
+      if(sl>1.5) penalty+=5;
+      if(sl>2) penalty+=6;
+      if(sl>3) penalty+=7;
+      if(sl>1.5) issues.push('Yüksek tuz');
+    }
+    if(n.energyKcal!=null){ available++; if(beverage && n.energyKcal>40) penalty+=3; if(n.energyKcal>500) penalty+=3; if(n.energyKcal>650) penalty+=4; }
+    if(n.fiber!=null){ available++; if(n.fiber>=3) bonus+=2; if(n.fiber>=6) bonus+=3; if(n.fiber>=10) bonus+=2; if(n.fiber>=6) positives.push('İyi lif kaynağı'); }
+    if(n.proteins!=null){ available++; if(n.proteins>=5) bonus+=1; if(n.proteins>=10) bonus+=2; if(n.proteins>=15) bonus+=1; if(n.proteins>=10) positives.push('Protein katkısı olumlu'); }
+    var conf=available>=6?'yüksek':available>=4?'orta':'düşük';
+    return {score:available===0?null:clampScore(70 + bonus - penalty),confidence:available===0?'yok':conf,issues:issues,positives:positives,penalty:penalty,bonus:bonus,available:available,beverage:beverage};
+  }
+
+  function getCleanLabelQuality(matched, pieces, profile, explicitPercentages){
+    var score=100, additiveCount=0, risky=0, caution=0, naturalCount=0, issues=[], positives=[];
+    (matched||[]).forEach(function(m){
+      if(m.tier==='risky') { risky++; score-=18 + (m.weight||0)*2; }
+      else if(m.tier==='caution') { caution++; score-=3 + Math.min(4,m.weight||0); }
+      if(isAdditiveEntry(m)) additiveCount++;
+      if(isNaturalIngredient(m)) naturalCount++;
+    });
+    if(additiveCount>=5) score-=8;
+    else if(additiveCount>=3) score-=4;
+    else if(additiveCount===2) score-=2;
+    if(risky) issues.push(risky+' riskli katkı/işlenmiş bileşen');
+    if(caution) issues.push(caution+' dikkat bileşeni');
+    if(additiveCount===0) positives.push('Belirgin katkı maddesi tespit edilmedi');
+    if(naturalCount>=3) positives.push('Temel gıda bileşenleri ağırlıklı');
+    if(pieces && pieces.length>18) score-=2;
+    if(pieces && pieces.length>28) score-=2;
+    // Yüzde sadece kanıt olarak kullanılır; yüzde olmayanlara değer atanmaz.
+    if(Array.isArray(explicitPercentages) && explicitPercentages.some(function(x){return x.pct>=20;})) positives.push('Bazı ana bileşenlerin oranı etikette belirtilmiş');
+    return {score:clampScore(score),additiveCount:additiveCount,risky:risky,caution:caution,naturalCount:naturalCount,issues:issues,positives:positives};
+  }
+
+  function getProcessingQuality(matched, novaEstimate, pieces){
+    var score=100, signals=0;
+    if(novaEstimate){
+      if(novaEstimate.group===4) score-=35;
+      else if(novaEstimate.group===3) score-=18;
+      else if(novaEstimate.group===2) score-=6;
+    }
+    var text=(pieces||[]).join(' ').toLowerCase();
+    ['maltodekstrin','modifiye nisasta','aroma verici','renklendirici','emulgator','glikoz surubu','invert seker','hidrojene','tatlandirici'].forEach(function(x){if(text.indexOf(x)!==-1){signals++;score-=3;}});
+    return {score:clampScore(score),signals:signals};
+  }
+
+  function applyNutritionCaps(score, nutrition, profile){
+    if(!nutrition) return {score:score,caps:[]};
+    var caps=[], cat=profile&&profile.name||'genel', beverage=cat==='icecek';
+    if(nutrition.sugars!=null){
+      if(beverage && nutrition.sugars>=10){score=Math.min(score,35);caps.push('Şekerli içecek kırmızı çizgisi');}
+      else if(beverage && nutrition.sugars>=7.5){score=Math.min(score,48);caps.push('Yüksek şekerli içecek');}
+      else if(!beverage && nutrition.sugars>=30){score=Math.min(score,45);caps.push('Çok yüksek şeker');}
+      else if(!beverage && nutrition.sugars>=20){score=Math.min(score,58);caps.push('Yüksek şeker');}
+    }
+    if(nutrition.saturatedFat!=null && nutrition.saturatedFat>=10){score=Math.min(score,62);caps.push('Yüksek doymuş yağ');}
+    if(nutrition.salt!=null && nutrition.salt>=2){score=Math.min(score,62);caps.push('Yüksek tuz');}
+    return {score:score,caps:caps};
+  }
+
+  function buildScoreBreakdown(clean,nutri,processing,overall,profile,caps){
+    return {cleanLabel:clean.score,nutrition:nutri&&nutri.score,processing:processing.score,overall:overall,category:profile.name,nutritionConfidence:nutri&&nutri.confidence,caps:caps||[],issues:[].concat(clean.issues||[],nutri&&nutri.issues||[]),positives:[].concat(clean.positives||[],nutri&&nutri.positives||[])};
+  }
+
+  function analyzeText(rawText, meta){
+    var raw=rawText||'', section=extractIngredientSection(raw), analysisText=section.text||'', norm=normalizeTr(analysisText), matched=[];
+    var profile=getCategoryProfile(meta||{});
+    for(var i=0;i<INGREDIENT_DB.length;i++){
+      var item=INGREDIENT_DB[i], hit=matchIngredientIntelligently(item,analysisText,norm);
+      if(hit) matched.push(enrichIngredientRecord(item,hit));
+    }
+    // DÜZELTME (v9.1): Aynı canonical ailede birden fazla kayıt eşleşirse artık
+    // "DB'deki ilk kayıt" değil, EN RİSKLİ kayıt kalır; böylece riskli bir katkı
+    // (örn. E951 Aspartam) daha az riskli bir aile üyesi tarafından gölgelenemez.
+    var bestByCanonical={}, TR_RANK={risky:0,caution:1,safe:2};
+    matched.forEach(function(m){var key=m.canonicalId||m.id,cur=bestByCanonical[key];if(!cur||TR_RANK[m.tier]<TR_RANK[cur.tier])bestByCanonical[key]=m;});
+    matched=matched.filter(function(m){return bestByCanonical[m.canonicalId||m.id]===m;});
+    matched.sort(function(a,b){var ar=a._matchConfidence==='yüksek'?2:1,br=b._matchConfidence==='yüksek'?2:1;return ar!==br?br-ar:String(b._matchedAlias||'').length-String(a._matchedAlias||'').length;});
+    var seenAliases={};
+    matched=matched.filter(function(m){var aliases=ingredientAliasList(m).map(normalizeTr).filter(function(a){return a.length>=5;});for(var i=0;i<aliases.length;i++)if(seenAliases[aliases[i]])return false;aliases.forEach(function(a){seenAliases[a]=true;});return true;});
+    var GENERIC_MATCH_IDS={kuruyemis:true,sutyogurt:true,kakao:true,un:true};
+    matched=matched.filter(function(item,idx,arr){var v=normalizeTr(item._matchedAlias||item.match[0]||'');if(!v)return true;return !arr.some(function(other,j){if(j===idx)return false;var ov=normalizeTr(other._matchedAlias||other.match[0]||'');if(!ov)return false;if(ov===v&&GENERIC_MATCH_IDS[item.id]&&!GENERIC_MATCH_IDS[other.id])return true;if(ov.length<=v.length)return false;if(ov.indexOf(v)!==-1)return true;if((item.id==='cevizYagi'&&other.id==='hindistanCeviziYagi')||(item.id==='ceviz'&&other.id==='hindistanCevizi'))return true;return false;});});
+    var CATCHALL_CATEGORY_IDS={koruyucu:'koruyucu',renklendirici:'renklendirici'};
+    matched=matched.filter(function(item){var catchallCat=CATCHALL_CATEGORY_IDS[item.id];if(!catchallCat)return true;return !matched.some(function(other){return other.id!==item.id&&normalizeTr(other.cat||'').indexOf(catchallCat)!==-1;});});
+    matched.sort(function(a,b){return TIER_RANK[a.tier]-TIER_RANK[b.tier];});
+
+    var pieces=section.pieces||analysisText.split(/[,;\n]+/).map(function(x){return x.trim();}).filter(Boolean);
+    var explicitPercentages=[];
+    pieces.forEach(function(piece){var pm=piece.match(/(?:^|[\s(])%\s*(\d{1,3}(?:[.,]\d+)?)\s*(?=\)|$|[,;])/);if(!pm)pm=piece.match(/(?:^|[\s(])(\d{1,3}(?:[.,]\d+)?)\s*%/);if(pm){var pct=parseFloat(pm[1].replace(',','.'));if(isFinite(pct)&&pct>=0&&pct<=100)explicitPercentages.push({piece:piece,pct:pct});}});
+
+    var nutrition=parseNutritionFromOCR(raw), nsEstimate=estimateNutriScore(nutrition,raw), novaEstimate=estimateNova(analysisText,matched);
+    var clean=getCleanLabelQuality(matched,pieces,profile,explicitPercentages);
+    var nutri=getNutritionQuality(nutrition,profile);
+    var processing=getProcessingQuality(matched,novaEstimate,pieces);
+
+    var verified=!!(meta&&meta.verifiedIngredients), strong=(section.foundHeader||verified)&&pieces.length>=2;
+    var enoughNutrition=nutrition&&nutrition.found.length>=5&&!nutrition.columnAmbiguous&&nutrition.columnMode!=='serving-only';
+    var dataPenalty=0;
+    if(!strong) dataPenalty+=8;
+    if(!nutrition||!enoughNutrition) dataPenalty+=4;
+    if(!strong&&!enoughNutrition) dataPenalty+=8;
+
+    // Ağırlıklar: besin profili en güçlü, ardından temiz etiket ve işlenmişlik.
+    var overall;
+    if(nutri.score!=null) overall=nutri.score*.45 + clean.score*.35 + processing.score*.20;
+    else overall=clean.score*.65 + processing.score*.35;
+    overall-=dataPenalty;
+
+    // Resmi Nutri-Score varsa harfi ayrıca gösteriyoruz; genel skoru yalnızca
+    // çok kötü D/E sonuçlarında sınırlı miktarda etkileriz.
+    if(nsEstimate&&nsEstimate.grade==='D'&&nsEstimate.confidence!=='düşük') overall-=5;
+    if(nsEstimate&&nsEstimate.grade==='E'&&nsEstimate.confidence!=='düşük') overall-=10;
+    if(novaEstimate&&novaEstimate.group===4) overall-=8;
+    else if(novaEstimate&&novaEstimate.group===3) overall-=3;
+
+    var cap=applyNutritionCaps(overall,nutrition,profile); overall=cap.score;
+    if(clean.risky>0) overall=Math.min(overall,59);
+    if(clean.risky>=2) overall=Math.min(overall,44);
+    if(nutri.score!=null && nutrition.sugars!=null && profile.name==='icecek' && nutrition.sugars>=7.5) overall=Math.min(overall,48);
+
+    var fuzzyMatches=matched.filter(function(m){return m._matchConfidence==='düşük';}).length;
+    if(fuzzyMatches>=2) overall=Math.min(overall,84);
+    if(fuzzyMatches>=4) overall=Math.min(overall,76);
+    if(!strong&&!enoughNutrition) overall=Math.min(overall,69);
+    // Besin tablosu yoksa genel sağlık skorunu 84 ile sınırla: temiz etiket
+    // yüksek olabilir, fakat şeker/tuz/doymuş yağ yükünü görmeden 90+ sağlık
+    // izlenimi vermek istemiyoruz. Ayrıntılı temiz etiket skoru ayrıca tutulur.
+    if(!enoughNutrition) overall=Math.min(overall,84);
+    if(section.confidence==='düşük'&&!verified) overall=Math.min(overall,59);
+    if(matched.length===0&&!enoughNutrition) overall=Math.min(overall,54);
+
+    overall=clampScore(overall);
+    var weak=!strong&&!enoughNutrition&&(matched.length===0);
+    var verdict=weak?'unknown':overall>=80?'safe':overall>=60?'caution':'risky';
+    var breakdown=buildScoreBreakdown(clean,nutri,processing,overall,profile,cap.caps);
+    return {matched:matched,score:overall,verdict:verdict,raw:raw,ingredientText:analysisText,nutrition:nutrition,nutriEstimate:nsEstimate,novaEstimate:novaEstimate,ingredientTokenCount:pieces.length,ingredientNaturalCount:clean.naturalCount,additiveCount:clean.additiveCount,explicitPercentages:explicitPercentages,percentEvidence:explicitPercentages.length>0,ocrEvidence:section,matchQuality:{exact:matched.filter(function(m){return m._matchMethod==='exact';}).length,morphology:matched.filter(function(m){return m._matchMethod==='morphology';}).length,fuzzy:fuzzyMatches},confidence:weak?'düşük':(verified?'yüksek':section.confidence),categoryProfile:profile,scoreBreakdown:breakdown,scoreIssues:breakdown.issues,scorePositives:breakdown.positives};
+  }
+
+
+  var VERDICT_META = {
+    safe:{label:'TEMİZ', desc:'Ürün genel olarak sade bir içerik listesine sahip görünüyor.'},
+    caution:{label:'DİKKAT', desc:"Ürün, ölçülü tüketilmesi önerilen bazı katkı maddeleri içeriyor."},
+    risky:{label:'RİSKLİ', desc:'Ürün, kaçınılması sıkça önerilen katkı maddeleri içeriyor.'},
+    unknown:{label:'BELİRSİZ', desc:'Bu ürünü güvenilir şekilde değerlendirmek için yeterli veri bulamadık. Fotoğrafı daha net ve yakından çekmeyi ya da içeriği elle yazmayı dene.'}
+  };
+
+  /* ========================================================
+     4) GEÇMİŞ (localStorage)
+     Not: Bu depolama tarayıcının localStorage'ını kullanır.
+     Uygulamayı APK'ya çevirdiğinde normal şekilde çalışır;
+     yalnızca Claude önizlemesi gibi bazı korumalı ortamlarda
+     kalıcı olmayabilir. Hata durumunda sessizce yok sayılır.
+     ======================================================== */
+  var HISTORY_KEY = 'temizetiket_history_v1';
+  function loadHistory(){
+    try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); }
+    catch(e){ return []; }
+  }
+  function saveHistoryEntry(entry){
+    try {
+      var h = loadHistory();
+      h.unshift(entry);
+      if (h.length>30) h.length = 30;
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(h));
+    } catch(e){ /* localStorage kullanılamıyor, sessizce geç */ }
+  }
+  function clearHistory(){
+    try { localStorage.removeItem(HISTORY_KEY); } catch(e){}
+  }
+
+  /* ========================================================
+     4b) KİŞİSEL PROFİL (diyet tercihi + alerjenler)
+     ======================================================== */
+  var PROFILE_KEY = 'temizetiket_profile_v1';
+  function loadProfile(){
+    try {
+      var raw = localStorage.getItem(PROFILE_KEY);
+      var p = raw ? JSON.parse(raw) : null;
+      return p && p.diet && p.allergen ? p : {diet:[], allergen:[]};
+    } catch(e){ return {diet:[], allergen:[]}; }
+  }
+  function saveProfile(profile){
+    try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); }
+    catch(e){ /* localStorage kullanılamıyor, sessizce geç */ }
+  }
+
+  var DIET_FLAG_MAP = { vegan:'not_vegan', vejetaryen:'not_vegetarian', glutensiz:'gluten', laktozsuz:'milk' };
+  var DIET_LABEL_MAP = { vegan:'Vegan', vejetaryen:'Vejetaryen', glutensiz:'Glütensiz', laktozsuz:'Laktozsuz' };
+  var ALLERGEN_LABEL_MAP = { gluten:'Gluten', milk:'Süt', egg:'Yumurta', soy:'Soya', nuts:'Kuruyemiş', sesame:'Susam' };
+
+  function checkProfileWarnings(matchedItems, profile){
+    var warnings = [];
+    if (!profile) return warnings;
+    (profile.diet || []).forEach(function(dietKey){
+      var flag = DIET_FLAG_MAP[dietKey];
+      if (!flag) return;
+      var offenders = matchedItems.filter(function(m){ return m.flags && m.flags.indexOf(flag)!==-1; });
+      if (offenders.length){
+        warnings.push(DIET_LABEL_MAP[dietKey] + ' tercihine uymayabilir: ' + offenders.map(function(o){return o.display;}).join(', '));
+      }
+    });
+    (profile.allergen || []).forEach(function(allKey){
+      var offenders = matchedItems.filter(function(m){ return m.flags && m.flags.indexOf(allKey)!==-1; });
+      if (offenders.length){
+        warnings.push((ALLERGEN_LABEL_MAP[allKey] || allKey) + ' alerjeni olabilir: ' + offenders.map(function(o){return o.display;}).join(', '));
+      }
+    });
+    return warnings;
+  }
+
+  /* ========================================================
+     5) EKRAN YÖNETİMİ
+     ======================================================== */
+  var SCREENS = ['home','manual','profile','barcode','loading','result','history','error'];
+  function showScreen(id){
+    SCREENS.forEach(function(s){
+      document.getElementById('screen-'+s).classList.toggle('active', s===id);
+    });
+    window.scrollTo(0,0);
+  }
+
+  /* ========================================================
+     6) SONUÇ / GEÇMİŞ RENDER
+     ======================================================== */
+  // Bazı veritabanı kayıtlarında (özellikle son eklenen geniş sözlükte)
+  // 'note' alanı boş kalmış olabilir. Bu, ekranda ham "undefined" yazısı
+  // olarak görünmesin diye kategoriye göre makul, dürüst bir açıklama üretir.
+  var CATEGORY_NOTE_FALLBACK = [
+    ['emulgator', 'Gıdalarda dokuyu iyileştirmek ve karışımın ayrışmasını önlemek için kullanılan bir emülgatördür; belirlenen kullanım miktarlarında genel olarak güvenli kabul edilir.'],
+    ['kivam arttirici', 'Ürüne kıvam/doku kazandırmak için kullanılan bir katkı maddesidir; genel olarak güvenli kabul edilir ama varlığı ürünün işlenmiş olduğuna dair bir göstergedir.'],
+    ['koruyucu', 'Ürünün raf ömrünü uzatmak için kullanılan bir koruyucudur; izin verilen miktarlarda genel olarak güvenli kabul edilir.'],
+    ['stabilizor', 'Ürünün kıvamını/dokusunu korumak için kullanılan bir stabilizördür, genel olarak güvenli kabul edilir.'],
+    ['kaplama', 'Gıdaların yüzeyini kaplamak/korumak için kullanılan bir maddedir, genel olarak güvenli kabul edilir.'],
+    ['asitlik', 'Ürünün asitlik dengesini ayarlamak için kullanılan bir katkı maddesidir, genel olarak güvenli kabul edilir.'],
+    ['hamur duzenleyici', 'Hamurun işlenme özelliklerini iyileştirmek için kullanılan bir katkı maddesidir.'],
+    ['kopurtucu', 'Ürüne köpük dokusu kazandırmak için kullanılan bir katkı maddesidir.'],
+    ['jellestirici', 'Ürüne jöle kıvamı kazandırmak için kullanılan doğal ya da yarı doğal bir maddedir.'],
+    ['renklendirici', 'Ürüne renk katmak için kullanılan bir renklendiricidir; spesifik türüne göre değerlendirme değişebilir.'],
+    ['gaz', 'Gıda işlemede paketleme ya da karbonatlaşma amacıyla kullanılan bir gazdır, genel olarak güvenli kabul edilir.'],
+    ['meyve', 'Doğal bir meyvedir, katkı maddesi değildir.'],
+    ['sebze', 'Doğal bir sebzedir, katkı maddesi değildir.'],
+    ['tahil', 'Doğal bir tahıl bileşenidir, katkı maddesi değildir.'],
+    ['nisasta', 'Doğal, işlenmemiş bir nişasta türüdür.'],
+    ['baklagil', 'Doğal bir baklagildir, katkı maddesi değildir.'],
+    ['kuruyemis', 'Doğal bir kuruyemiştir; yaygın bir alerjen olduğu için alerjisi olanların dikkat etmesi gerekir.'],
+    ['tohum', 'Doğal bir tohumdur, katkı maddesi değildir.'],
+    ['yag', 'Doğal bir bitkisel ya da hayvansal yağdır.'],
+    ['sut urunu', 'Doğal bir süt ürünüdür.'],
+    ['sut sekeri', 'Sütte doğal olarak bulunan bir şeker türüdür; laktoz intoleransı olanların dikkat etmesi gerekir.'],
+    ['baharat', 'Doğal bir baharat/çeşnidir, katkı maddesi değildir.'],
+    ['bitkisel icecek', 'Bitki kaynaklı, süt yerine tercih edilebilen doğal bir içecektir.'],
+    ['lif', 'Sindirimi destekleyen bir lif kaynağı/katkısıdır; yüksek miktarlarda bazı kişilerde sindirim rahatsızlığına yol açabilir.'],
+    ['protein', 'Yoğunlaştırılmış bir protein kaynağı/katkısıdır; genellikle işlenmiş gıdalarda kullanılır.'],
+    ['tatlandirici', 'Bir tatlandırıcı/şeker formudur; tüketim miktarına dikkat edilmesi önerilir.'],
+    ['aroma', 'Ürüne belirli bir tat/koku katmak için kullanılan bir aroma bileşenidir; ürünün yoğun işlendiğine dair bir göstergedir.'],
+    ['soya urunu', 'Soya kaynaklı doğal bir üründür; soya alerjisi olanların dikkat etmesi gerekir.'],
+    ['karbonhidrat', 'İşlenmiş bir karbonhidrat/dolgu maddesidir.'],
+    ['kabartici', 'Hamurun kabarmasını sağlayan bir maddedir, genel olarak güvenli kabul edilir.'],
+    ['fermantasyon', 'Doğal bir fermantasyon ajanıdır.'],
+    ['temel bilesen', 'Doğal bir gıda bileşenidir, katkı maddesi değildir.']
+  ];
+  function getDisplayNote(item){
+    if (item.note) return item.note;
+    var catNorm = normalizeTr(item.cat || '');
+    for (var i=0;i<CATEGORY_NOTE_FALLBACK.length;i++){
+      if (catNorm.indexOf(CATEGORY_NOTE_FALLBACK[i][0]) !== -1) return CATEGORY_NOTE_FALLBACK[i][1];
+    }
+    return item.tier==='safe'
+      ? 'Doğal/temel bir bileşendir, katkı maddesi değildir.'
+      : 'Bu madde hakkında ayrıntılı notumuz henüz yok; izin verilen kullanım miktarlarına göre değerlendirilir.';
+  }
+
+  function renderResult(analysis, productMeta){
+    var metaBox = document.getElementById('result-product-meta');
+    if (productMeta && (productMeta.productName || productMeta.barcode)){
+      metaBox.style.display = 'block';
+      document.getElementById('result-product-name').textContent = productMeta.productName || 'İsimsiz Ürün';
+      document.getElementById('result-product-brand').textContent = productMeta.brands || '';
+      document.getElementById('result-product-code').textContent = productMeta.barcode ? ('Barkod: '+productMeta.barcode) : '';
+    } else {
+      metaBox.style.display = 'none';
+    }
+
+    // Profil uyarıları (vegan/vejetaryen/glutensiz/laktozsuz + alerjenler)
+    var warnBanner = document.getElementById('result-warn-banner');
+    var warnList = document.getElementById('result-warn-list');
+    var warnings = checkProfileWarnings(analysis.matched, loadProfile());
+    if (warnings.length){
+      warnBanner.style.display = 'block';
+      warnList.innerHTML = warnings.map(function(w){ return '<div class="warn-banner__item">• '+escapeHtml(w)+'</div>'; }).join('');
+    } else {
+      warnBanner.style.display = 'none';
+      warnList.innerHTML = '';
+    }
+
+    var meta = VERDICT_META[analysis.verdict];
+    var nonSafeItems=(analysis.matched||[]).filter(function(m){return m.tier!=='safe';});
+    var displayDesc=meta.desc;
+    if(analysis.verdict==='caution' && nonSafeItems.length===0){
+      displayDesc='İçerik listesinde belirgin riskli katkı görülmedi; ancak besin verisi veya işlenmişlik gibi ek sinyaller nedeniyle ölçülü değerlendirme yapıldı.';
+    } else if(analysis.verdict==='caution' && nonSafeItems.length>0){
+      displayDesc='Üründe dikkat edilmesi gereken bazı bileşenler bulundu: '+nonSafeItems.slice(0,3).map(function(m){return m.display;}).join(', ')+'.';
+    }
+    var stamp = document.getElementById('result-stamp');
+    stamp.className = 'stamp stamp--'+analysis.verdict;
+    stamp.textContent = meta.label;
+    document.getElementById('result-score').textContent = analysis.verdict==='unknown' ? '—' : analysis.score;
+    var bd=analysis.scoreBreakdown;
+    var bdEl=document.getElementById('result-score-breakdown');
+    if(bdEl){ bdEl.innerHTML=bd ? ('Temiz etiket <b>'+bd.cleanLabel+'</b> · Beslenme <b>'+(bd.nutrition==null?'veri yok':bd.nutrition)+'</b> · İşlenmişlik <b>'+bd.processing+'</b>') : ''; }
+    document.getElementById('result-desc').textContent = displayDesc +
+      (analysis.confidence ? ' Veri güveni: '+analysis.confidence+'.' : (analysis.confidenceLabel ? ' Veri güveni: '+analysis.confidenceLabel+'.' : '')) +
+      (analysis.dataSource ? ' Kaynak: '+analysis.dataSource+'.' : '') +
+      (analysis.nutriEstimate && !productMeta ? ' Nutri-Score ve NOVA içerik listesinden tahmin edilmiştir.' : '');
+    if (analysis.missingData && analysis.missingData.length){
+      document.getElementById('result-desc').textContent += ' İçindekiler verisi bulunamadığı için bu bölüm eksik değerlendirildi.';
+    }
+    if (analysis.nutriEstimate && !analysis.nutriEstimate.grade && analysis.nutriEstimate.reason){
+      document.getElementById('result-desc').textContent += ' Tahmini Nutri-Score üretilemedi: '+analysis.nutriEstimate.reason+'.';
+    }
+
+    // Nutri-Score / NOVA: barkodda resmi veri, OCR/elle girişte tahmin.
+    var badgesBox=document.getElementById('result-badges');
+    badgesBox.innerHTML='';
+    var hasBadges=false;
+    var grade=(productMeta && productMeta.nutriScoreGrade) ? String(productMeta.nutriScoreGrade).toUpperCase() : '';
+    if(grade){
+      var gTier=(grade==='A'||grade==='B')?'safe':(grade==='C')?'caution':'risky';
+      badgesBox.innerHTML+='<span class="badge-pill badge-pill--'+gTier+'">Nutri-Score '+escapeHtml(grade)+'</span>';
+      hasBadges=true;
+    } else if(analysis.nutriEstimate && analysis.nutriEstimate.grade){
+      var eg=analysis.nutriEstimate.grade;
+      var egTier=(eg==='A'||eg==='B')?'safe':(eg==='C')?'caution':'risky';
+      var egLabel = analysis.nutriEstimate.confidence==='düşük'
+        ? 'Tahmini Nutri-Score '+escapeHtml(eg)+' (düşük güven)'
+        : 'Tahmini Nutri-Score '+escapeHtml(eg);
+      badgesBox.innerHTML+='<span class="badge-pill badge-pill--'+egTier+'">'+egLabel+'</span>';
+      hasBadges=true;
+    }
+    var nova=(productMeta && productMeta.novaGroup!=null)?productMeta.novaGroup:(analysis.novaEstimate?analysis.novaEstimate.group:null);
+    if(nova!=null){
+      var novaTier=nova<=2?'safe':(nova===3?'caution':'risky');
+      var novaLabel=nova===4?'NOVA 4 · Aşırı İşlenmiş':nova===3?'NOVA 3 · İşlenmiş':nova===2?'NOVA 2 · İşlenmiş':'NOVA 1 · Az İşlenmiş';
+      var novaPrefix=(productMeta && productMeta.novaGroup!=null)?'':'Tahmini ';
+      badgesBox.innerHTML+='<span class="badge-pill badge-pill--'+novaTier+'">'+escapeHtml(novaPrefix+novaLabel)+'</span>';
+      hasBadges=true;
+    }
+    badgesBox.style.display=hasBadges?'flex':'none';
+
+    // Besin değerleri tablosu (yalnızca barkod aramalarında, veri varsa)
+    var nutriWrap = document.getElementById('result-nutrition-wrap');
+    var nutriTable = document.getElementById('result-nutri-table');
+    var n = (productMeta && productMeta.nutriments) || analysis.nutrition;
+    if (n && (n.energy!=null || n.sugars!=null || n.fat!=null || n.saturatedFat!=null || n.salt!=null || n.proteins!=null || n.fiber!=null)){
+      var rows = [
+        ['Enerji', n.energy!=null ? Math.round(n.energy)+' kcal' : '—'],
+        ['Şeker', n.sugars!=null ? n.sugars.toFixed(1)+' g' : '—'],
+        ['Yağ', n.fat!=null ? n.fat.toFixed(1)+' g' : '—'],
+        ['  – Doymuş Yağ', n.saturatedFat!=null ? n.saturatedFat.toFixed(1)+' g' : '—'],
+        ['Tuz', n.salt!=null ? n.salt.toFixed(2)+' g' : '—'],
+        ['Protein', n.proteins!=null ? n.proteins.toFixed(1)+' g' : '—'],
+        ['Lif', n.fiber!=null ? n.fiber.toFixed(1)+' g' : '—']
+      ];
+      nutriTable.innerHTML = rows.map(function(r){
+        return '<tr><td>'+escapeHtml(r[0])+'</td><td>'+escapeHtml(r[1])+'</td></tr>';
+      }).join('');
+      nutriWrap.style.display = 'block';
+    } else {
+      nutriWrap.style.display = 'none';
+      nutriTable.innerHTML = '';
+    }
+
+    var list = document.getElementById('result-list');
+    list.innerHTML = '';
+    if (analysis.matched.length===0){
+      list.innerHTML = '<p class="empty-note">Herhangi bir katkı maddesi ya da bilinen bileşen eşleşmesi bulunamadı. Fotoğrafı daha net, iyi ışıkta ve yakından çekmeyi dene ya da içeriği elle yaz.</p>';
+    } else {
+      analysis.matched.forEach(function(item){
+        var row = document.createElement('div');
+        row.className = 'ing-row ing-row--'+item.tier;
+        row.innerHTML =
+          '<div class="ing-row__head">'+
+            '<span class="ing-dot"></span>'+
+            '<span class="ing-name">'+escapeHtml(item.display)+'</span>'+
+            '<span class="ing-cat">'+escapeHtml(item.cat)+'</span>'+
+          '</div>'+
+          '<p class="ing-note">'+escapeHtml(getDisplayNote(item))+'</p>';
+        list.appendChild(row);
+      });
+    }
+    document.getElementById('raw-text').textContent = analysis.raw.trim() || '(metin bulunamadı)';
+
+    // Alternatifler bölümü her yeni sonuçta sıfırlanır; barkod akışı ayrıca doldurur.
+    document.getElementById('result-alt-wrap').style.display = 'none';
+    document.getElementById('result-alt-list').innerHTML = '';
+  }
+
+  function verdictLabel(v){ return (VERDICT_META[v] || {label:v}).label; }
+
+  function renderHistory(){
+    var h = loadHistory();
+    var box = document.getElementById('history-list');
+    box.innerHTML = '';
+    if (h.length===0){
+      box.innerHTML = '<p class="empty-note">Henüz kayıtlı bir tarama yok.</p>';
+      return;
+    }
+    h.forEach(function(entry){
+      var row = document.createElement('div');
+      row.className = 'history-row history-row--'+entry.verdict;
+      var d = new Date(entry.ts);
+      var dateStr = d.toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+      var issuesStr = (entry.issues && entry.issues.length) ? entry.issues.join(', ') : '—';
+      var nameHtml = entry.productName ? '<div style="font-weight:700;font-size:.86rem;margin-top:6px;">'+escapeHtml(entry.productName)+'</div>' : '';
+      row.innerHTML =
+        '<div class="history-row__top">'+
+          '<span class="history-badge">'+verdictLabel(entry.verdict)+'</span>'+
+          '<span class="history-score">'+(entry.verdict==='unknown' ? '—' : entry.score)+'</span>'+
+          '<span class="history-date">'+dateStr+'</span>'+
+        '</div>'+
+        nameHtml+
+        '<div class="history-issues">'+escapeHtml(issuesStr)+'</div>';
+      box.appendChild(row);
+    });
+  }
+
+  /* ========================================================
+     7) GÖRÜNTÜ ÖN İŞLEME + OCR
+     ======================================================== */
+  function loadImageFromFile(file){
+    return new Promise(function(resolve, reject){
+      var reader = new FileReader();
+      reader.onload = function(){
+        var img = new Image();
+        img.onload = function(){ resolve(img); };
+        img.onerror = reject;
+        img.src = reader.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+
+  function preprocessImage(img){
+    var maxW = 2200;
+    var scale = Math.min(1, maxW / img.naturalWidth);
+    var w = Math.max(1, Math.round(img.naturalWidth * scale));
+    var h = Math.max(1, Math.round(img.naturalHeight * scale));
+    var canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    var ctx = canvas.getContext('2d', {willReadFrequently:true});
+    ctx.drawImage(img, 0, 0, w, h);
+    var imgData = ctx.getImageData(0,0,w,h);
+    var d = imgData.data, n=w*h;
+    var gray = new Uint8ClampedArray(n), min=255, max=0;
+    for (var i=0,pix=0;i<d.length;i+=4,pix++){
+      var g=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];
+      gray[pix]=g; if(g<min)min=g; if(g>max)max=g;
+    }
+    var range=Math.max(1,max-min);
+    for (var i2=0,p2=0;i2<d.length;i2+=4,p2++){
+      var v=((gray[p2]-min)/range)*255;
+      // Hafif kontrast eğrisi; ince yazıları ezmemek için sert threshold kullanmıyoruz.
+      v=Math.max(0,Math.min(255,((v-128)*1.18)+128));
+      d[i2]=d[i2+1]=d[i2+2]=v;
+    }
+    ctx.putImageData(imgData,0,0);
+    return canvas;
+  }
+
+  var STATUS_TR = {
+    'loading tesseract core': 'Motor yükleniyor',
+    'initializing tesseract': 'Hazırlanıyor',
+    'loading language traineddata': 'Dil verisi yükleniyor',
+    'initialized api': 'Başlatıldı',
+    'initializing api': 'Başlatılıyor',
+    'recognizing text': 'Metin okunuyor'
+  };
+  function updateProgress(m){
+    var label = STATUS_TR[m.status] || m.status || 'İşleniyor';
+    var pct = Math.round((m.progress || 0) * 100);
+    var fill = document.getElementById('progress-fill');
+    var lbl = document.getElementById('progress-label');
+    if (fill) fill.style.width = pct + '%';
+    if (lbl) lbl.textContent = label + ' · %' + pct;
+  }
+  function resetProgress(){
+    document.getElementById('progress-fill').style.width = '0%';
+    document.getElementById('progress-label').textContent = 'Hazırlanıyor…';
+  }
+
+
+  function makeOCRVariants(source){
+    var variants=[{name:'normal',canvas:source}];
+    function make(mode){
+      var c=document.createElement('canvas'); c.width=source.width; c.height=source.height;
+      var ctx=c.getContext('2d',{willReadFrequently:true}); ctx.drawImage(source,0,0);
+      var im=ctx.getImageData(0,0,c.width,c.height),d=im.data;
+      var min=255,max=0,sum=0;
+      for(var i=0;i<d.length;i+=4){var g=.299*d[i]+.587*d[i+1]+.114*d[i+2]; if(g<min)min=g;if(g>max)max=g;sum+=g;}
+      var mean=sum/(d.length/4),range=Math.max(1,max-min);
+      for(var j=0;j<d.length;j+=4){var gg=.299*d[j]+.587*d[j+1]+.114*d[j+2],v=gg;
+        if(mode==='contrast') v=((gg-128)*1.45)+128;
+        if(mode==='adaptive') v=gg<mean-18?0:gg>mean+18?255:((gg-mean)*4.2+128);
+        if(mode==='gray') v=gg;
+        v=Math.max(0,Math.min(255,v)); d[j]=d[j+1]=d[j+2]=v;
+      }
+      ctx.putImageData(im,0,0); return c;
+    }
+    variants.push({name:'kontrast',canvas:make('contrast')});
+    variants.push({name:'gri',canvas:make('gray')});
+    variants.push({name:'binarize',canvas:make('adaptive')});
+    return variants;
+  }
+
+  function repairOCRText(text){
+    return String(text||'').replace(/\u00a0/g,' ').replace(/[|¦]/g,'I').replace(/\s+/g,' ').replace(/\s*,\s*/g,', ').trim();
+  }
+
+  function scoreOCRCandidate(text,confidence){
+    var n=normalizeTr(text), sec=extractIngredientSection(text), score=(confidence||0)*.45;
+    if(sec.foundHeader) score+=35;
+    if(sec.pieces&&sec.pieces.length>=2) score+=Math.min(15,sec.pieces.length*2);
+    if(/(?:e\s*\d{3}|un|su|seker|tuz|yag|nisasta|aroma|koruyucu|renklendirici|emulgator|tatlandirici)/i.test(n)) score+=10;
+    if(/(?:enerji|protein|karbonhidrat|besin degerleri|nutrition facts)\s+\d+/i.test(n)) score-=8;
+    return score;
+  }
+
+  async function runOCRDetailed(canvas){
+    if(!window.Tesseract) throw new Error('OCR motoru yüklenemedi.');
+    var worker=await Tesseract.createWorker('tur+eng',1,{logger:updateProgress});
+    var candidates=[];
+    try{
+      await worker.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1',user_defined_dpi:'300'});
+      var variants=makeOCRVariants(canvas);
+      for(var i=0;i<variants.length;i++){
+        updateProgress({status:'recognizing text',progress:i/variants.length});
+        var r=await worker.recognize(variants[i].canvas), d=r&&r.data, words=d&&d.words||[];
+        var valid=words.filter(function(w){return w.text&&String(w.text).trim();});
+        var conf=valid.length?valid.reduce(function(a,w){return a+(Number(w.conf)||0);},0)/valid.length:0;
+        var text=valid.length?valid.map(function(w){return w.text;}).join(' '):(d&&d.text)||'';
+        text=repairOCRText(text);
+        candidates.push({text:text,confidence:conf,variant:variants[i].name,score:scoreOCRCandidate(text,conf)});
+      }
+    }finally{await worker.terminate();}
+    candidates.sort(function(a,b){return b.score-a.score;});
+    var best=candidates[0]||{text:'',confidence:0,variant:'',score:0};
+    var section=extractIngredientSection(best.text);
+    var finalText=section.text||best.text;
+    var confidence=Math.round(Math.max(0,Math.min(99,best.confidence + (section.foundHeader?10:0))));
+    return {text:finalText,raw:best.text,confidence:confidence,variant:best.variant,candidates:candidates,section:section};
+  }
+
+  async function runOCR(canvas){ return (await runOCRDetailed(canvas)).text; }
+
+
+  /* ========================================================
+     8) BARKOD OKUMA (ZXing) + OPEN FOOD FACTS SORGUSU
+     ======================================================== */
+  var zxingReader = null;
+  var barcodeHandled = false;
+  var barcodeStream = null;
+  var barcodeRaf = null;
+  var nativeBarcodeDetector = null;
+
+  function getBarcodeFormats(){
+    return ['ean_13','ean_8','upc_a','upc_e'];
+  }
+
+  function stopBarcodeScanner(){
+    if (barcodeRaf) { cancelAnimationFrame(barcodeRaf); barcodeRaf=null; }
+    if (zxingReader){ try{zxingReader.reset();}catch(e){} zxingReader=null; }
+    if (barcodeStream){ barcodeStream.getTracks().forEach(function(t){try{t.stop();}catch(e){}}); barcodeStream=null; }
+    var v=document.getElementById('barcode-video');
+    if(v){ try{v.pause();}catch(e){}; v.srcObject=null; }
+  }
+
+  function acceptDetectedBarcode(raw){
+    if(barcodeHandled) return;
+    var valid=normalizeBarcodeValue(raw);
+    if(!valid) return;
+    barcodeHandled=true;
+    stopBarcodeScanner();
+    onBarcodeDetected(valid);
+  }
+
+  async function startNativeBarcodeScanner(video,statusEl){
+    if(!('BarcodeDetector' in window)) return false;
+    try{
+      var supported = BarcodeDetector.getSupportedFormats ? await BarcodeDetector.getSupportedFormats() : [];
+      var formats=getBarcodeFormats().filter(function(f){return !supported.length || supported.indexOf(f)!==-1;});
+      if(!formats.length) return false;
+      nativeBarcodeDetector=new BarcodeDetector({formats:formats});
+      var scan=function(){
+        if(barcodeHandled || !video || video.readyState<2) return;
+        nativeBarcodeDetector.detect(video).then(function(codes){
+          if(codes && codes.length){
+            for(var i=0;i<codes.length;i++){
+              var raw=codes[i].rawValue || codes[i].displayValue || '';
+              if(normalizeBarcodeValue(raw)){ acceptDetectedBarcode(raw); return; }
+            }
+          }
+          barcodeRaf=requestAnimationFrame(scan);
+        }).catch(function(){ barcodeRaf=requestAnimationFrame(scan); });
+      };
+      statusEl.textContent='Barkodu çerçevenin içine al. Kamera otomatik odaklanıyor…';
+      barcodeRaf=requestAnimationFrame(scan);
+      return true;
+    }catch(e){ console.warn('Native BarcodeDetector kullanılamadı:',e); return false; }
+  }
+
+  async function startBarcodeScanner(){
+    barcodeHandled=false;
+    var statusEl=document.getElementById('barcode-status');
+    var videoEl=document.getElementById('barcode-video');
+    stopBarcodeScanner();
+    if(!window.isSecureContext){ statusEl.textContent='Kamera için HTTPS veya localhost gerekir. Barkodu elle girebilirsin.'; return; }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ statusEl.textContent='Bu tarayıcı kamera erişimini desteklemiyor. Barkodu elle girebilirsin.'; return; }
+
+    try{
+      // Önce doğrudan kamera akışını alıyoruz. Bu, ZXing'in cihaz seçimi sorunlarını azaltır.
+      barcodeStream=await navigator.mediaDevices.getUserMedia({
+        audio:false,
+        video:{facingMode:{ideal:'environment'},width:{ideal:1920,min:1280},height:{ideal:1080,min:720},focusMode:{ideal:'continuous'},zoom:{ideal:1}}
+      });
+      videoEl.setAttribute('playsinline','true');
+      videoEl.muted=true;
+      videoEl.srcObject=barcodeStream;
+      await videoEl.play();
+
+      if(await startNativeBarcodeScanner(videoEl,statusEl)) return;
+
+      // Fallback: ZXing. Kamera akışını doğrudan video elementine verdiğimiz için
+      // kütüphane tarafında deviceId/constraints kaynaklı sorunlar azalır.
+      if(typeof ZXing==='undefined'){
+        statusEl.textContent='Barkod motoru yüklenemedi. Barkodu elle girebilirsin.';
+        return;
+      }
+      try{
+        var hints=new Map();
+        if(ZXing.DecodeHintType && ZXing.DecodeHintType.POSSIBLE_FORMATS){
+          hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[ZXing.BarcodeFormat.EAN_13,ZXing.BarcodeFormat.EAN_8,ZXing.BarcodeFormat.UPC_A,ZXing.BarcodeFormat.UPC_E]);
+          if(ZXing.DecodeHintType.TRY_HARDER) hints.set(ZXing.DecodeHintType.TRY_HARDER,true);
+        }
+        zxingReader=new ZXing.BrowserMultiFormatReader(hints);
+        statusEl.textContent='Barkodu çerçevenin içine al. Telefonu sabit tut…';
+        if (typeof zxingReader.decodeFromVideoElement === 'function') {
+          zxingReader.decodeFromVideoElement(videoEl,function(result){
+            if(result) acceptDetectedBarcode(result.getText ? result.getText() : result.text);
+          });
+        } else {
+          // Eski ZXing sürümleri için son çare.
+          stopBarcodeScanner();
+          zxingReader=new ZXing.BrowserMultiFormatReader(hints);
+          zxingReader.decodeFromVideoDevice(undefined,videoEl,function(result){
+            if(result) acceptDetectedBarcode(result.getText ? result.getText() : result.text);
+          });
+        }
+      }catch(e){
+        console.error('ZXing fallback hatası:',e);
+        statusEl.textContent='Barkod otomatik okunamadı. Barkodu elle girebilirsin.';
+      }
+    }catch(e){
+      console.error('Kamera başlatma hatası:',e);
+      var reason=e&&e.name?e.name:'bilinmeyen hata';
+      statusEl.textContent=reason==='NotAllowedError'?'Kamera izni reddedildi. Ayarlardan izin ver veya barkodu elle gir.':'Kamera açılamadı. Barkodu elle girebilirsin.';
+    }
+  }
+
+  function validEAN13(d){if(!/^\d{13}$/.test(d))return false;var sum=0;for(var i=0;i<12;i++)sum+=+d[i]*(i%2?3:1);return ((10-sum%10)%10)==+d[12];}
+  function validEAN8(d){if(!/^\d{8}$/.test(d))return false;var sum=0;for(var i=0;i<7;i++)sum+=+d[i]*(i%2?3:1);return ((10-sum%10)%10)==+d[7];}
+  function validUPC(d){if(!/^\d{12}$/.test(d))return false;var sum=0;for(var i=0;i<11;i++)sum+=+d[i]*(i%2?1:3);return ((10-sum%10)%10)==+d[11];}
+  function expandUPCE(d){
+    if(!/^\d{8}$/.test(d))return null;
+    var ns=d[0],x=d.slice(1,7),z=x[5],u;
+    if(ns!=='0'&&ns!=='1')return null;
+    if(z<='2')u=ns+x[0]+x[1]+z+'0000'+x[2]+x[3]+x[4];
+    else if(z==='3')u=ns+x[0]+x[1]+x[2]+'00000'+x[3]+x[4];
+    else if(z==='4')u=ns+x[0]+x[1]+x[2]+x[3]+'00000'+x[4];
+    else u=ns+x[0]+x[1]+x[2]+x[3]+x[4]+'0000'+z;
+    var sum=0;for(var i=0;i<11;i++)sum+=+u[i]*(i%2?1:3);
+    return u+((10-sum%10)%10);
+  }
+  function validUPCE(d){var e=expandUPCE(d);return !!e && validUPC(e);}
+  function normalizeBarcodeValue(s){
+    var d=String(s||'').replace(/\D/g,'');
+    // 8 haneli EAN-8 / UPC-E'yi özellikle koruyoruz; 8 hane otomatik olarak reddedilmiyor.
+    if(validEAN13(d)||validEAN8(d)||validUPC(d))return d;
+    if(validUPCE(d))return d;
+    return null;
+  }
+  function barcodeLookupCandidates(code, allowRaw){
+    var d=String(code||'').replace(/\D/g,'');
+    if(allowRaw && d.length>=6 && d.length<=14) return [d];
+    var out=[];
+    if(validEAN13(d)||validEAN8(d)||validUPC(d)) out.push(d);
+    if(validUPCE(d)){ var expanded=expandUPCE(d); if(expanded && out.indexOf(expanded)<0) out.push(expanded); if(out.indexOf(d)<0) out.push(d); }
+    return out;
+  }
+
+  function onBarcodeDetected(code){ processBarcode(code); }
+
+
+  async function lookupProductByBarcode(barcode, options){
+    options=options||{};
+    var fields = 'product_name,brands,ingredients_text,ingredients_text_tr,ingredients_text_en,additives_tags,quantity,nutriments,nutriscore_grade,nutrition_grades,nova_group,categories_tags,allergens_tags,labels_tags,selected_images,images,image_ingredients_url,image_nutrition_url,image_front_url';
+    var candidates=barcodeLookupCandidates(barcode, !!options.allowRaw);
+    for(var i=0;i<candidates.length;i++){
+      var url='https://world.openfoodfacts.org/api/v2/product/'+encodeURIComponent(candidates[i])+'.json?fields='+fields;
+      var res=await fetch(url);
+      if(!res.ok) continue;
+      var data=await res.json();
+      if(data && data.status===1 && data.product){ data._lookupBarcode=candidates[i]; return data; }
+    }
+    return {status:0,product:null};
+  }
+
+  function buildAnalysisTextFromOFF(product){
+    var parts = [];
+    var ing = product.ingredients_text_tr || product.ingredients_text || product.ingredients_text_en || '';
+    if (ing) parts.push(ing);
+    if (Array.isArray(product.additives_tags) && product.additives_tags.length){
+      var codes = product.additives_tags.map(function(t){ return String(t).replace(/^[a-z]{2,3}:/,''); });
+      parts.push(codes.join(' '));
+    }
+    return parts.join(' , ');
+  }
+
+  function getOFFIngredientImageUrl(product){
+    if(!product) return '';
+    var si=product.selected_images;
+    var langs=['tr','en','fr','de','es','it'];
+    if(si && si.ingredients){
+      for(var i=0;i<langs.length;i++){
+        var lang=langs[i], obj=si.ingredients[lang];
+        if(obj){
+          if(obj.display) return obj.display;
+          if(obj.small) return obj.small;
+          if(obj.thumb) return obj.thumb;
+        }
+      }
+      var keys=Object.keys(si.ingredients);
+      if(keys.length){ var first=si.ingredients[keys[0]]; if(first) return first.display||first.small||first.thumb||''; }
+    }
+    return product.image_ingredients_url || '';
+  }
+
+  function getOFFNutritionImageUrl(product){
+    if(!product) return '';
+    var si=product.selected_images;
+    var langs=['tr','en','fr','de','es','it'];
+    if(si && si.nutrition){
+      for(var i=0;i<langs.length;i++){ var o=si.nutrition[langs[i]]; if(o) return o.display||o.small||o.thumb||''; }
+      var ks=Object.keys(si.nutrition); if(ks.length){var f=si.nutrition[ks[0]]; if(f) return f.display||f.small||f.thumb||'';}
+    }
+    return product.image_nutrition_url || '';
+  }
+
+  async function ocrRemoteImage(url){
+    if(!url) return '';
+    var worker=await Tesseract.createWorker('tur+eng',1,{logger:updateProgress});
+    try{
+      await worker.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1',user_defined_dpi:'300'});
+      var r=await worker.recognize(url), d=r&&r.data, w=d&&d.words;
+      return w&&w.length ? w.filter(function(x){return x.conf==null||x.conf>=42;}).map(function(x){return x.text;}).join(' ') : ((d&&d.text)||'');
+    }finally{ await worker.terminate(); }
+  }
+
+  async function enrichOFFWithIngredientOCR(product){
+    var existing=product.ingredients_text_tr||product.ingredients_text||product.ingredients_text_en||'';
+    if(existing && existing.trim().length>=12) return {text:existing,source:'Open Food Facts metni',imageUrl:''};
+    var url=getOFFIngredientImageUrl(product);
+    if(!url) return {text:'',source:'Besin tablosu/ürün verisi',imageUrl:''};
+    try{
+      updateProgress({status:'recognizing text',progress:0.05});
+      var text=await ocrRemoteImage(url);
+      var section=extractIngredientSection(text);
+      if(section && section.text && section.text.trim().length>=12){
+        return {text:section.text,source:'Open Food Facts içerik fotoğrafı + OCR',imageUrl:url,raw:text};
+      }
+    }catch(e){ console.warn('Open Food Facts içerik fotoğrafı OCR hatası:',e); }
+    return {text:'',source:'Besin tablosu/ürün verisi',imageUrl:url,raw:''};
+  }
+
+
+  function extractNutriments(product){
+    var n=product.nutriments;
+    if(!n || typeof n!=='object') return null;
+    function pick(){ for(var i=0;i<arguments.length;i++){var v=n[arguments[i]]; if(typeof v==='number') return v;} return null; }
+    return {
+      energy:pick('energy-kcal_100g','energy-kcal','energy_100g'),
+      energyKcal:pick('energy-kcal_100g','energy-kcal','energy_100g'), // DÜZELTME (v9.1): puanlama motoru 'energyKcal' alanını okuyor
+      energyKj:pick('energy-kj_100g','energy-kj'),
+      sugars:pick('sugars_100g','sugars'),
+      fat:pick('fat_100g','fat'),
+      saturatedFat:pick('saturated-fat_100g','saturated-fat'),
+      salt:pick('salt_100g','salt'),
+      sodium:pick('sodium_100g','sodium'),
+      proteins:pick('proteins_100g','proteins'),
+      fiber:pick('fiber_100g','fiber')
+    };
+  }
+
+  function mergeNutritionIntoAnalysis(analysis, product){
+    var n=extractNutriments(product);
+    if(!n) return analysis;
+    var estimate=estimateNutriScore(n,analysis.raw);
+    var profile=analysis.categoryProfile||getCategoryProfile({});
+    var nutri=getNutritionQuality(n,profile);
+    var bd=analysis.scoreBreakdown||{};
+    var cleanScore=bd.cleanLabel!=null?bd.cleanLabel:analysis.score;
+    var processingScore=bd.processing!=null?bd.processing:100;
+    var overall=nutri.score!=null ? (nutri.score*.45 + cleanScore*.35 + processingScore*.20) : analysis.score;
+    if(estimate&&estimate.grade==='C'&&estimate.confidence!=='düşük') overall-=2;
+    if(estimate&&estimate.grade==='D'&&estimate.confidence!=='düşük') overall-=6;
+    if(estimate&&estimate.grade==='E'&&estimate.confidence!=='düşük') overall-=12;
+    var cap=applyNutritionCaps(overall,n,profile);
+    overall=cap.score;
+    var newBd=Object.assign({},bd,{nutrition:nutri.score,overall:clampScore(overall),nutritionConfidence:nutri.confidence,caps:cap.caps,issues:[].concat(bd.issues||[],nutri.issues||[]),positives:[].concat(bd.positives||[],nutri.positives||[])});
+    return Object.assign({},analysis,{nutrition:n,nutriEstimate:estimate,score:clampScore(overall),scoreBreakdown:newBd,scoreIssues:newBd.issues,scorePositives:newBd.positives});
+  }
+
+  function applyNovaAdjustment(analysis, novaGroup){
+    if(typeof novaGroup!=='number') return analysis;
+    var penalty=novaGroup===4?8:novaGroup===3?3:0;
+    var newScore=clampScore(analysis.score-penalty);
+    if(analysis.scoreBreakdown){ analysis.scoreBreakdown.overall=newScore; }
+    var newVerdict=analysis.verdict;
+    if(newVerdict!=='unknown') newVerdict=newScore>=80?'safe':newScore>=60?'caution':'risky';
+    return Object.assign({},analysis,{score:newScore,verdict:newVerdict,novaEstimate:{group:novaGroup,confidence:'yüksek',source:'Open Food Facts'},scoreBreakdown:analysis.scoreBreakdown});
+  }
+
+
+  async function findAlternatives(product, currentBarcode){
+    if (!Array.isArray(product.categories_tags) || product.categories_tags.length===0) return [];
+    var lastTag = product.categories_tags[product.categories_tags.length-1];
+    var categorySlug = String(lastTag).replace(/^[a-z]{2,3}:/,'');
+    if (!categorySlug) return [];
+    var fields = 'code,product_name,brands,nutriscore_grade,nutrition_grades,nova_group';
+    var url = 'https://world.openfoodfacts.org/api/v2/search?categories_tags_en='+encodeURIComponent(categorySlug)+
+      '&fields='+fields+'&sort_by=unique_scans_n&page_size=20';
+    try {
+      var res = await fetch(url);
+      if (!res.ok) return [];
+      var data = await res.json();
+      var products = Array.isArray(data.products) ? data.products : [];
+      return products.filter(function(p){
+        if (!p || String(p.code)===String(currentBarcode)) return false;
+        var grade = (p.nutriscore_grade || p.nutrition_grades || '').toLowerCase();
+        var nova = p.nova_group;
+        var goodGrade = grade==='a' || grade==='b';
+        var goodNova = typeof nova==='number' && nova<=2;
+        return goodGrade || goodNova;
+      }).slice(0,3);
+    } catch(e){
+      console.error('Alternatif arama hatası:', e);
+      return [];
+    }
+  }
+
+  function renderAlternatives(list){
+    var wrap = document.getElementById('result-alt-wrap');
+    var box = document.getElementById('result-alt-list');
+    if (!list || list.length===0){
+      wrap.style.display = 'none';
+      box.innerHTML = '';
+      return;
+    }
+    box.innerHTML = list.map(function(p){
+      var grade = (p.nutriscore_grade || p.nutrition_grades || '').toUpperCase();
+      var nova = p.nova_group;
+      var badges = '';
+      if (grade) badges += '<span class="badge-pill badge-pill--safe" style="margin-right:6px;">Nutri-Score '+escapeHtml(grade)+'</span>';
+      if (typeof nova==='number') badges += '<span class="badge-pill badge-pill--safe">NOVA '+nova+'</span>';
+      return '<div class="alt-card">'+
+        '<div class="alt-card__name">'+escapeHtml(p.product_name || 'İsimsiz Ürün')+'</div>'+
+        '<div class="alt-card__brand">'+escapeHtml(p.brands || '')+'</div>'+
+        (badges ? '<div style="margin-top:8px;">'+badges+'</div>' : '')+
+        '</div>';
+    }).join('');
+    wrap.style.display = 'block';
+  }
+
+  function showErrorScreen(message){
+    document.getElementById('error-message').textContent = message;
+    showScreen('error');
+  }
+
+  async function processBarcode(rawCode, options){
+    options=options||{};
+    var cleaned=String(rawCode||'').replace(/\D/g,'');
+    var barcode = options.allowRaw ? (cleaned.length>=6 && cleaned.length<=14 ? cleaned : null) : normalizeBarcodeValue(cleaned);
+    if (!barcode){
+      showErrorScreen('Barkod numarası geçerli görünmüyor. Barkodun altındaki rakamları kontrol edip tekrar dene.');
+      return;
+    }
+    showScreen('loading');
+    document.getElementById('progress-fill').style.width = '40%';
+    document.getElementById('progress-label').textContent = 'Ürün aranıyor…';
+    try {
+      var data = await lookupProductByBarcode(barcode, options);
+      if (!data || data.status !== 1 || !data.product){
+        showErrorScreen('Bu barkod ('+barcode+') Open Food Facts veri tabanında bulunamadı. Ürünün içindekiler fotoğrafını çekmeyi ya da elle yazmayı deneyebilirsin.');
+        return;
+      }
+      var p = data.product;
+      var text = buildAnalysisTextFromOFF(p);
+      var enrichment = await enrichOFFWithIngredientOCR(p);
+      if(!text.trim() && enrichment.text) text = enrichment.text;
+      var analysis = analyzeText(text,{productName:p.product_name,categoryText:(Array.isArray(p.categories_tags)?p.categories_tags.join(' '):'')});
+      analysis = Object.assign({},analysis,{dataSource: text.trim() ? (p.ingredients_text_tr||p.ingredients_text||p.ingredients_text_en ? 'Open Food Facts ürün verisi' : (enrichment.source||'Open Food Facts')) : (enrichment.source||'Open Food Facts besin verisi'), ingredientImageUrl: enrichment.imageUrl||''});
+      analysis = mergeNutritionIntoAnalysis(analysis, p);
+      analysis = applyNovaAdjustment(analysis, p.nova_group);
+      // Güven skoru: içerik metni + besin verisi + resmi Nutri-Score/NOVA + fotoğraf OCR kanıtını ayrı değerlendir.
+      var hasIngredients=!!(text&&text.trim().length>=12);
+      var hasNutrition=!!(analysis.nutrition&&analysis.nutrition.found&&analysis.nutrition.found.length>=4);
+      var hasOfficialNutri=!!(p.nutriscore_grade||p.nutrition_grades);
+      var hasOfficialNova=typeof p.nova_group==='number';
+      var conf=28+(hasIngredients?30:0)+(hasNutrition?18:0)+(hasOfficialNutri?12:0)+(hasOfficialNova?8:0)+(enrichment.imageUrl&&!hasIngredients?4:0);
+      conf=Math.max(20,Math.min(98,conf));
+      analysis=Object.assign({},analysis,{confidenceLabel:conf+'%',confidenceScore:conf,missingData:(hasIngredients?[]:['İçindekiler listesi']),dataSource:analysis.dataSource});
+      if(!hasIngredients && hasNutrition) analysis=Object.assign({},analysis,{verdict:analysis.score>=55?'caution':'risky',confidence:conf+'%'});
+      var productMeta = {
+        productName: p.product_name,
+        brands: p.brands,
+        barcode: data._lookupBarcode || barcode,
+        nutriScoreGrade: p.nutriscore_grade || p.nutrition_grades || null,
+        novaGroup: typeof p.nova_group==='number' ? p.nova_group : null,
+        nutriments: extractNutriments(p),
+        ingredientImageUrl: enrichment.imageUrl || '',
+        dataSource: analysis.dataSource,
+        confidenceScore: analysis.confidenceScore
+      };
+      renderResult(analysis, productMeta);
+      saveHistoryEntry({
+        ts: Date.now(),
+        score: analysis.score,
+        verdict: analysis.verdict,
+        productName: p.product_name || null,
+        issues: analysis.matched.filter(function(m){return m.tier!=='safe';}).slice(0,3).map(function(m){return m.display;})
+      });
+      showScreen('result');
+
+      // Daha temiz alternatifler yalnızca dikkat/riskli ürünlerde ve arka planda aranır.
+      if (analysis.verdict==='caution' || analysis.verdict==='risky'){
+        document.getElementById('result-alt-wrap').style.display = 'block';
+        document.getElementById('result-alt-list').innerHTML = '<p class="alt-loading">Alternatifler aranıyor…</p>';
+        findAlternatives(p, barcode).then(renderAlternatives);
+      }
+    } catch(err){
+      console.error('Barkod arama hatası:', err);
+      showErrorScreen('Ürün aranırken bir sorun oluştu. İnternet bağlantını kontrol edip tekrar dene.');
+    }
+  }
+
+  /* ========================================================
+     9) OLAY BAĞLAMA
+     ======================================================== */
+  document.addEventListener('DOMContentLoaded', function(){
+
+    document.getElementById('btn-scan').addEventListener('click', function(){
+      document.getElementById('camera-input').click();
+    });
+    var gb=document.createElement('button'); gb.id='btn-gallery'; gb.className='btn btn-secondary'; gb.textContent='Fotoğraf Yükle'; var sb=document.getElementById('btn-scan'); if(sb&&sb.parentNode){sb.parentNode.insertBefore(gb,sb.nextSibling);gb.addEventListener('click',function(){document.getElementById('gallery-input').click();});}
+
+    document.getElementById('btn-manual').addEventListener('click', function(){
+      showScreen('manual');
+    });
+
+    document.getElementById('btn-history').addEventListener('click', function(){
+      renderHistory();
+      showScreen('history');
+    });
+
+    function renderProfileChips(){
+      var profile = loadProfile();
+      document.querySelectorAll('#diet-chips .chip').forEach(function(chip){
+        chip.classList.toggle('active', profile.diet.indexOf(chip.getAttribute('data-value'))!==-1);
+      });
+      document.querySelectorAll('#allergen-chips .chip').forEach(function(chip){
+        chip.classList.toggle('active', profile.allergen.indexOf(chip.getAttribute('data-value'))!==-1);
+      });
+    }
+
+    document.getElementById('btn-profile').addEventListener('click', function(){
+      document.getElementById('profile-saved-note').style.display = 'none';
+      renderProfileChips();
+      showScreen('profile');
+    });
+
+    document.querySelectorAll('.chip-group .chip').forEach(function(chip){
+      chip.addEventListener('click', function(){ chip.classList.toggle('active'); });
+    });
+
+    document.getElementById('btn-profile-save').addEventListener('click', function(){
+      var diet = Array.prototype.map.call(
+        document.querySelectorAll('#diet-chips .chip.active'),
+        function(c){ return c.getAttribute('data-value'); }
+      );
+      var allergen = Array.prototype.map.call(
+        document.querySelectorAll('#allergen-chips .chip.active'),
+        function(c){ return c.getAttribute('data-value'); }
+      );
+      saveProfile({diet:diet, allergen:allergen});
+      var note = document.getElementById('profile-saved-note');
+      note.style.display = 'block';
+    });
+
+    document.getElementById('btn-barcode').addEventListener('click', function(){
+      document.getElementById('barcode-manual-box').style.display = 'none';
+      document.getElementById('barcode-manual-input').value = '';
+      document.getElementById('barcode-status').textContent = 'Kamera başlatılıyor…';
+      showScreen('barcode');
+      startBarcodeScanner();
+    });
+
+    document.getElementById('btn-barcode-back').addEventListener('click', function(){
+      stopBarcodeScanner();
+      showScreen('home');
+    });
+
+    document.getElementById('btn-barcode-manual-toggle').addEventListener('click', function(){
+      document.getElementById('barcode-manual-box').style.display = 'block';
+      stopBarcodeScanner();
+      document.getElementById('barcode-status').textContent = 'Barkod numarasını elle girebilirsin.';
+      document.getElementById('barcode-manual-input').focus();
+    });
+
+    document.getElementById('btn-barcode-manual-search').addEventListener('click', function(){
+      var val = document.getElementById('barcode-manual-input').value;
+      var cleaned=String(val||'').replace(/\D/g,'');
+      if (cleaned.length < 6 || cleaned.length > 14){
+        document.getElementById('barcode-status').textContent = 'Barkod numarasını 6–14 rakam arasında gir.';
+        return;
+      }
+      document.getElementById('barcode-status').textContent = 'Barkod aranıyor…';
+      processBarcode(cleaned,{allowRaw:true});
+    });
+
+    document.querySelectorAll('[data-go]').forEach(function(btn){
+      btn.addEventListener('click', function(){ showScreen(btn.getAttribute('data-go')); });
+    });
+
+    document.getElementById('btn-about').addEventListener('click', function(){
+      document.getElementById('about-modal').classList.add('open');
+    });
+    document.getElementById('btn-close-about').addEventListener('click', function(){
+      document.getElementById('about-modal').classList.remove('open');
+    });
+
+    document.getElementById('btn-clear-history').addEventListener('click', function(){
+      if (confirm('Tüm tarama geçmişi silinsin mi?')){
+        clearHistory();
+        renderHistory();
+      }
+    });
+
+    document.getElementById('btn-manual-analyze').addEventListener('click', function(){
+      var text = document.getElementById('manual-text').value;
+      if (!text || !text.trim()){
+        document.getElementById('manual-text').focus();
+        return;
+      }
+      var analysis = analyzeText(text,{verifiedIngredients:true});
+      renderResult(analysis);
+      saveHistoryEntry({
+        ts: Date.now(),
+        score: analysis.score,
+        verdict: analysis.verdict,
+        issues: analysis.matched.filter(function(m){return m.tier!=='safe';}).slice(0,3).map(function(m){return m.display;})
+      });
+      showScreen('result');
+    });
+
+    var pendingOCRFile=null,cropState={};
+    function openCrop(file){pendingOCRFile=file;loadImageFromFile(file).then(function(img){document.getElementById('ocr-crop-image').src=img.src;document.getElementById('ocr-crop-modal').classList.add('open');document.getElementById('ocr-crop-selection').style.display='none';});}
+    function showOCRReview(result){
+      var modal=document.getElementById('ocr-review-modal');
+      document.getElementById('ocr-review-text').value=result.text||'';
+      document.getElementById('ocr-review-confidence').textContent='OCR güveni %'+(result.confidence||0);
+      document.getElementById('ocr-review-source').textContent='Çoklu okuma · '+(result.variant||'normal');
+      modal.classList.add('open');
+      window.__pendingOCRReview=result;
+    }
+    async function runSelectedCrop(){
+      var img=document.getElementById('ocr-crop-image'),sel=document.getElementById('ocr-crop-selection'),r=img.getBoundingClientRect(),sr=sel.getBoundingClientRect();
+      var c=document.createElement('canvas');
+      var sx=Math.max(0,(sr.left-r.left)*img.naturalWidth/r.width),sy=Math.max(0,(sr.top-r.top)*img.naturalHeight/r.height),sw=Math.min(img.naturalWidth-sx,sr.width*img.naturalWidth/r.width),sh=Math.min(img.naturalHeight-sy,sr.height*img.naturalHeight/r.height);
+      if(sw<30||sh<30){sx=0;sy=0;sw=img.naturalWidth;sh=img.naturalHeight;}
+      c.width=Math.round(sw);c.height=Math.round(sh);c.getContext('2d').drawImage(img,sx,sy,sw,sh,0,0,c.width,c.height);
+      document.getElementById('ocr-crop-modal').classList.remove('open');showScreen('loading');resetProgress();
+      try{var result=await runOCRDetailed(preprocessImageFromCanvas(c));showOCRReview(result);}catch(e){console.error(e);showErrorScreen('Fotoğraf okunamadı. Daha net, düz ve ışığı iyi bir görüntüyle tekrar dene.');}
+    }
+    function preprocessImageFromCanvas(c){var x=c.getContext('2d'),d=x.getImageData(0,0,c.width,c.height),p=d.data;for(var i=0;i<p.length;i+=4){var g=.299*p[i]+.587*p[i+1]+.114*p[i+2],v=Math.max(0,Math.min(255,(g-128)*1.35+128));p[i]=p[i+1]=p[i+2]=v;}x.putImageData(d,0,0);return c;}
+    var stage=document.getElementById('ocr-crop-stage');stage.addEventListener('pointerdown',function(e){var r=stage.getBoundingClientRect();cropState={sx:e.clientX-r.left,sy:e.clientY-r.top,drag:true};});stage.addEventListener('pointermove',function(e){if(!cropState.drag)return;var r=stage.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,s=document.getElementById('ocr-crop-selection');var a=Math.min(cropState.sx,x),b=Math.min(cropState.sy,y),w=Math.abs(x-cropState.sx),h=Math.abs(y-cropState.sy);Object.assign(s.style,{display:'block',left:a+'px',top:b+'px',width:w+'px',height:h+'px'});});['pointerup','pointercancel'].forEach(function(ev){stage.addEventListener(ev,function(){cropState.drag=false;});});
+    document.getElementById('btn-ocr-review-cancel').addEventListener('click',function(){window.__pendingOCRReview=null;document.getElementById('ocr-review-modal').classList.remove('open');showScreen('home');});
+    document.getElementById('btn-ocr-review-analyze').addEventListener('click',function(){
+      var text=document.getElementById('ocr-review-text').value.trim(); if(!text){return;}
+      document.getElementById('ocr-review-modal').classList.remove('open');
+      var a=analyzeText(text,{verifiedIngredients:true}); a=Object.assign({},a,{ocrConfidence:(window.__pendingOCRReview&&window.__pendingOCRReview.confidence)||0,dataSource:'Fotoğraf OCR + kullanıcı doğrulaması'});
+      if((a.ocrConfidence||0)<55 && a.verdict==='safe') a.verdict='caution';
+      renderResult(a); saveHistoryEntry({ts:Date.now(),score:a.score,verdict:a.verdict,issues:a.matched.filter(function(m){return m.tier!=='safe';}).slice(0,3).map(function(m){return m.display;})}); showScreen('result'); window.__pendingOCRReview=null;
+    });
+    document.getElementById('btn-crop-cancel').addEventListener('click',function(){pendingOCRFile=null;document.getElementById('ocr-crop-modal').classList.remove('open');});document.getElementById('btn-crop-analyze').addEventListener('click',runSelectedCrop);
+    document.getElementById('camera-input').addEventListener('change',function(e){var f=e.target.files[0];e.target.value='';if(f)openCrop(f);});document.getElementById('gallery-input').addEventListener('change',function(e){var f=e.target.files[0];e.target.value='';if(f)openCrop(f);});
+
+
+  });
+
+
+  /* ========================================================
+     9) REGRESSION TEST SUITE
+     Tasarımı değiştirmez. ?tests=1 ile çalıştırılabilir; sonuçlar
+     window.__CLEAN_LABEL_TESTS__ içine ve console'a yazılır.
+     ======================================================== */
+  function runCleanLabelRegressionTests(){
+    var tests=[];
+    function add(name,pass,detail){tests.push({name:name,pass:!!pass,detail:detail||''});}
+    function score(text){return analyzeText(text,{verifiedIngredients:true});}
+
+    var a=score('İçindekiler: Tam buğday unu, su, zeytinyağı, tuz, maya');
+    add('TR büyük İ başlığı bulunur', extractIngredientSection('İçindekiler: Tam buğday unu, su, zeytinyağı, tuz, maya').foundHeader===true);
+    add('Sade ürün yüksek puan bandında', a.score>=80, 'score='+a.score);
+    add('Sade üründe yapay katkı uyarısı yok', a.matched.filter(isAdditiveEntry).length===0, 'additives='+a.matched.filter(isAdditiveEntry).length);
+
+    var b=score('İçindekiler: şeker içermez, badem içermez, gluten içermez');
+    add('Negasyonlu şeker eşleşmez', !b.matched.some(function(x){return x.id==='seker';}));
+    add('Negasyonlu badem/kuruyemiş eşleşmez', !b.matched.some(function(x){return x.id==='kuruyemis';}));
+
+    var c=score('İçindekiler: Sodyum Benzoat, Benzoik Asit, E211');
+    var benzo=c.matched.filter(function(x){return x.canonicalId==='e210';});
+    add('Benzoat ailesi tek canonical kayıt', benzo.length===1, 'count='+benzo.length);
+
+    var d=score('Fındık (%36), Hurma Tozu, Shea Yağı, Süt tozu (Yağsız), Kakao Tozu (%68), Hindiba Kökü Lifi, Hindistan cevizi yağı');
+    add('Örnek temiz ürün 80+ bandında', d.score>=80, 'score='+d.score);
+    add('Yüzde olmayan bileşenler miktar varsayımı üretmez', !/varsay/.test(JSON.stringify(d)));
+    add('Fındık ve kakao ayrı yakalanır', d.matched.some(function(x){return x.id==='kuruyemis';}) && d.matched.some(function(x){return x.id==='kakaoTozu';}));
+
+    var n1=parseNutritionFromOCR('Besin Değerleri\n100 g\nEnerji 450 kcal\nYağ 20 g\nDoymuş yağ 8 g\nŞekerler 15 g\nProtein 8 g\nLif 5 g\nTuz 0.5 g');
+    add('Tek 100 g sütunu besin tablosu okunur', n1.columnMode==='100g-only' && n1.found.length>=6, JSON.stringify(n1));
+    var ns1=estimateNutriScore(n1,n1.raw||'100 g');
+    add('Yeterli 100 g verisinden tahmini Nutri-Score üretilebilir', !!ns1 && !!ns1.grade, JSON.stringify(ns1));
+
+    var n2=parseNutritionFromOCR('Besin Değerleri\n100 g\t1 porsiyon\nEnerji 450 kcal\t90 kcal\nYağ 20 g\t4 g\nDoymuş yağ 8 g\t1.6 g\nŞekerler 15 g\t3 g\nProtein 8 g\t1.6 g\nLif 5 g\t1 g\nTuz 0.5 g\t0.1 g');
+    add('100 g ve porsiyon sütunu açıkça ilk sütun olarak ayırt edilir', n2.columnMode==='100g-first' && !n2.columnAmbiguous, JSON.stringify(n2));
+    var n3=parseNutritionFromOCR('Besin Değerleri\n100 g\n1 porsiyon\nEnerji 450 kcal 90 kcal\nYağ 20 g 4 g\nŞekerler 15 g 3 g\nProtein 8 g 1.6 g');
+    var ns3=estimateNutriScore(n3,'100 g / porsiyon');
+    add('Sütun sırası belirsizse Nutri-Score üretilmez', !!ns3 && ns3.grade===null, JSON.stringify(ns3));
+
+    var e=score('İçindekiler: Bal, Hurma Tozu, Stevia, Pektin');
+    var naturalOnly=e.matched.filter(function(x){return x.id==='bal'||x.id==='hurma';});
+    add('Doğal tatlandırıcı gıda bileşenleri katkı sayılmaz', naturalOnly.length===2 && naturalOnly.every(function(x){return !isAdditiveEntry(x);}), 'additives='+e.matched.filter(isAdditiveEntry).map(function(x){return x.display;}).join(', '));
+    add('Pektin ve E960 gerçek katkı olarak sınıflanır', e.matched.some(function(x){return x.id==='e440';}) && e.matched.some(function(x){return x.id==='e960';}) && e.matched.filter(isAdditiveEntry).length===2); 
+
+    var en=score('Ingredients: whole wheat flour, water, olive oil, salt, yeast');
+    add('English ingredient list works', en.score>=80 && en.matched.length>=3, 'score='+en.score);
+    var enNeg=score('Ingredients: sugar free, no added sugar, without nuts');
+    add('English negation avoids false positives', !enNeg.matched.some(function(x){return x.id==='seker'||x.id==='kuruyemis';}));
+    var ocr=score('İçindekiler: aycicek yagi, bugday unu, tuz, maya');
+    add('OCR Turkish diacritic variants match', ocr.matched.some(function(x){return x.id==='aycicekyagi';}) || ocr.matched.some(function(x){return normalizeTr(x.display).indexOf('aycicek')!==-1;}));
+    var onlyServing=parseNutritionFromOCR('Besin Değerleri\n1 porsiyon\nEnerji 200 kcal\nŞekerler 4 g\nYağ 5 g\nProtein 3 g\nLif 2 g\nTuz 0.2 g');
+    add('Serving-only table is not treated as 100 g', onlyServing.columnMode==='serving-only' && estimateNutriScore(onlyServing,'1 porsiyon').grade===null);
+    var dup=score('İçindekiler: E211, Sodyum Benzoat, Sodium Benzoate');
+    add('Cross-language duplicate additive aliases collapse', dup.matched.filter(function(x){return x.canonicalId==='e210';}).length===1);
+
+
+    var cola=score('İçindekiler: Su, Şeker, Karbondioksit, Fosforik Asit, Karamel, Aroma');
+    cola.nutrition={energyKcal:42,sugars:10.6,fat:0,saturatedFat:0,salt:0,proteins:0,fiber:0,found:['energyKcal','sugars','fat','saturatedFat','salt','proteins'],columnMode:'100g-only',columnAmbiguous:false};
+    cola.categoryProfile=getCategoryProfile({productName:'Kola',categoryText:'gazli icecek'});
+    var colaQ=getNutritionQuality(cola.nutrition,cola.categoryProfile);
+    var colaCap=applyNutritionCaps(colaQ.score,cola.nutrition,cola.categoryProfile);
+    add('Yüksek şekerli kola sağlık skoru sert sınırlandırılır', colaCap.score<=48, 'cap='+colaCap.score);
+    var gran=score('İçindekiler: Yulaf, kuru üzüm, fındık, hurma püresi, ayçiçek yağı');
+    add('Sade granola yalnızca içerik sayısı nedeniyle cezalandırılmaz', gran.score>=75, 'score='+gran.score);
+    var colaMeta=getCategoryProfile({productName:'Kola',categoryText:'gazli icecek'});
+    var colaN={energyKcal:42,sugars:10.6,fat:0,saturatedFat:0,salt:0,proteins:0,fiber:0,found:['energyKcal','sugars','fat','saturatedFat','salt','proteins'],columnMode:'100g-only',columnAmbiguous:false};
+    var colaScore=applyNutritionCaps(getNutritionQuality(colaN,colaMeta).score,colaN,colaMeta).score;
+    add('Kola kategorisi yüksek şekeri sıkı sınırlar', colaMeta.name==='icecek' && colaScore<=48, 'score='+colaScore);
+    var gmeta=getCategoryProfile({productName:'Lifalif Granola',categoryText:'granola'});
+    add('Granola ayrı kategori olarak tanınır', gmeta.name==='granola');
+    add('Skor katmanları ayrı tutulur', !!d.scoreBreakdown && d.scoreBreakdown.cleanLabel!=null && d.scoreBreakdown.processing!=null);
+
+    var passed=tests.filter(function(x){return x.pass;}).length;
+    var report={passed:passed,total:tests.length,failed:tests.length-passed,tests:tests,timestamp:new Date().toISOString()};
+    window.__CLEAN_LABEL_TESTS__=report;
+    console.groupCollapsed('Clean Label regression tests: '+passed+'/'+tests.length);
+    tests.forEach(function(t){(t.pass?console.log:console.error).call(console,(t.pass?'✓ ':'✗ ')+t.name+(t.detail?' — '+t.detail:''));});
+    console.groupEnd();
+    if(new URLSearchParams(location.search).get('tests')==='1'){
+      var pre=document.createElement('pre'); pre.id='clean-label-test-report'; pre.style.cssText='position:fixed;inset:0;z-index:99999;background:#fff;color:#111;padding:16px;overflow:auto;font:14px/1.5 monospace;white-space:pre-wrap;';
+      pre.textContent=JSON.stringify(report,null,2); document.body.appendChild(pre);
+    }
+    return report;
+  }
+  if(new URLSearchParams(location.search).get('tests')==='1') setTimeout(runCleanLabelRegressionTests,1200);
+
+  // Test/QA erişimi: uygulama arayüzünü değiştirmez; yalnızca test modunda
+  // saf analiz fonksiyonlarını dışarı açar.
+  if(window.__CLEAN_LABEL_TEST_MODE__ || new URLSearchParams(location.search).get('tests')==='1'){
+    window.__CLEAN_LABEL_API__={
+      analyzeText:analyzeText,
+      extractIngredientSection:extractIngredientSection,
+      parseNutritionFromOCR:parseNutritionFromOCR,
+      estimateNutriScore:estimateNutriScore,
+      isAdditiveEntry:isAdditiveEntry,
+      getIngredientDB:function(){return INGREDIENT_DB.slice();}
+    };
+  }
+
+  // Çevrimdışı kullanım: OCR/barkod kütüphaneleri ilk yüklemeden sonra
+  // önbelleğe alınır. Barkodla ürün arama (Open Food Facts) her zaman
+  // internet gerektirir; service worker bunu bilerek önbelleklemez.
+  if ('serviceWorker' in navigator){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('./sw.js').catch(function(e){
+        console.warn('Service worker kaydı başarısız (çevrimdışı kullanım aktif olmayabilir):', e);
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
