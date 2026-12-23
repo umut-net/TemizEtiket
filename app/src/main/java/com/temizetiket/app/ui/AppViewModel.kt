@@ -54,10 +54,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val c: AppContainer = (app as TemizEtiketApp).container
 
     var screen by mutableStateOf<Screen>(Screen.Home)
-        private set
-    var aiSummary by mutableStateOf<AiSummary>(AiSummary.None)
-        private set
-    var profile by mutableStateOf(c.prefs.profile)
+private var _aiPreference by mutableStateOf(c.prefs.aiPreference)
+val aiPreference: AiPreference get() = _aiPreference
+
+private var _ocrCleanup by mutableStateOf(c.prefs.aiOcrCleanup)
+val ocrCleanup: Boolean get() = _ocrCleanup
         private set
     var aiPreference by mutableStateOf(c.prefs.aiPreference)
         private set
@@ -121,8 +122,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         aiSummary = AiSummary.Loading
         val facts = FactSheet.build(r.analysis, r.title, r.warnings)
         val out = c.ai.explain(facts)
-        aiSummary = if (out != null) AiSummary.Ready(out.text, out.backend)
-        else AiSummary.Failed("Yerel yapay zeka kullanılamıyor ya da ürettiği metin doğrulamadan geçemedi. Yukarıdaki puan ve açıklamalar bundan etkilenmez.")
+fun setAiPreference(p: AiPreference) {
+    c.prefs.aiPreference = p
+    _aiPreference = p
+}
+
+fun setOcrCleanup(v: Boolean) {
+    c.prefs.aiOcrCleanup = v
+    _ocrCleanup = v
+}
     }
 
     // ------------------------------------------------------------------ ayarlar
